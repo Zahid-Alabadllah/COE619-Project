@@ -1,0 +1,6 @@
+{
+  "declared_after": "Complete fixed-sequence MAE and all-overload counts. Before inspecting new-crossing warning outcomes.",
+  "purpose": "Avoid mistaking already-overloaded readings for proactive prediction success.",
+  "definition": "Score warning confusion separately only when current group CPU is at most99percent; target greater than99percent is a new crossing. Include false warnings when current and next CPU are below the limit.",
+  "unchanged": "Same inputs, fixed groups, models and buffer settings. No tuning or reranking based on this diagnostic. Keep original sequence_accuracy.json unchanged."
+}

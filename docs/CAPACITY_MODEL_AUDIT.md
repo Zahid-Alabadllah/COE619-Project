@@ -50,6 +50,16 @@ With settings frozen, the already inspected 20110409 day was evaluated next. Hea
 
 Across both days, six complete arms provide 90 policy runs, 180 zero power checks and 90 clean final-placement checks. Independent Python calculations exactly reproduce 89,788 OLS calculations and all recorded trend/persistence group buffers. These counts include repeated hypothetical planning calls, not distinct operational forecasts or migrations. Fresh independent validation remains necessary before recommending a final model.
 
+## Complete-sequence forecast check
+
+`sequence_accuracy.json` scores every eligible five-minute target in fixed consecutive groups of four and eight VMs, including final partial groups. Unlike a simulation-moment comparison, it does not drop targets because migrations changed the host membership. Capacity is fixed at 8,000 MIPS per host and 2,000 MIPS per VM. No CPU-sharing or forecast setting was tuned for this check.
+
+After counting the repeated synthetic day/night inputs only once, OLS has lower MAE and RMSE than persistence in all 18 fixed case/group-size comparisons. Relative MAE reduction ranges from 1.99% to 16.17%. These are overlapping group-size views of nine reused case inputs, not 18 statistically independent workloads or proof of general superiority.
+
+The follow-up `sequence_accuracy_onsets.json` separately scores new crossings, excluding readings already above 99%. For the first heavy day with eight-VM groups, unbuffered OLS anticipates 21 of 51 crossings with 16 false warnings. The trend buffer anticipates 50 of 51 with 39 false warnings. Persistence with the same buffer anticipates 49 of 51 with 38 false warnings. On the second heavy day, all three catch both crossings with no false warning. Day/night trend-buffer catches all three crossings but produces 15 false warnings, versus 14 for persistence-buffer. Four-VM groups also show unnecessary buffered warnings where physical overload opportunities are absent. This explains the energy cost of conservative risk control and prevents crediting mostly persistent overload readings as successful early warnings.
+
+The point-accuracy result is promising on these inputs; the buffer's value remains a false-alarm/performance tradeoff. Next work should test the frozen design on truly independent inputs and assess a documented service objective before changing its conservatism. Do not select a margin merely because it makes these energy figures look better.
+
 ## Reproduction and safeguards
 
 Use `scripts/research/run_fluid_checks.ps1` for physical sharing, migration ownership, disk reservation, power-gap and numeric planner fixtures. Use `scripts/research/run_forecast_validation.ps1` with the recorded properties in each run's `run.json` for complete comparisons. `check_run_invariants.py` rejects nonzero power/placement failures; `check_capacity_model.py` independently replays issued trend and group-buffer calculations and checks unchanged THR/IQR controls.

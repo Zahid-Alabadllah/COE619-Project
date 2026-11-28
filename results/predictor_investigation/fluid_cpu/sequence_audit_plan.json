@@ -1,0 +1,10 @@
+{
+  "declared_after": "Six complete coherent simulator arms and causal replay. Before measuring these full fixed-sequence outcomes.",
+  "purpose": "Separate one-step point accuracy from risk-warning utility; do not infer better average CPU accuracy from lower sampled simulation loss.",
+  "inputs": "Already inspected20110420and20110409fixed manifests, all five cases, no new reserved data.",
+  "groups": "Consecutive VM IDs in fixed groups of4and8, retaining final partial group;8000MIPSphysical,2000MIPSperVM. Group4original nominal boundary,group8CPUsharing boundary. No group search.",
+  "models": "Persistence, frozen OLS10, and each with identical max positive residual20/min10 buffer.300second horizon; no changes to parameters.",
+  "causality": "Issued at t from observations through t. Error calibration uses targets strictly before t. Score every target from issue index11through286, no migration-dependent matching.",
+  "metrics": "MAE/RMSEpoint error;99percent warning TP/FP/FN/TN, precision/recall with undefined values left null. Guard upper bound is a risk estimate, not an unbiased point predictor.",
+  "reporting": "Keep all cases, distinguish repeated synthetic data and reused inputs, retain every exception. No energy claim from this replay."
+}
