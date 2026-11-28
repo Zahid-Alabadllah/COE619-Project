@@ -1,0 +1,16 @@
+{
+  "base_commit": "4cd43dd",
+  "hypothesis": "Evacuate a host earlier when its frozen summed per-VM five-minute forecast is below the existing35%underload threshold, even if currentCPU is still above35%, provided the entire group fits current destination demand/resource limits.",
+  "difference_from_prior_scalein": "Numeric planner controls source eligibility separately from destination exclusions; per-VM histories survive migrations. Earlier library-level source-only experiments used host forecasts and a physically mutating underload path.",
+  "control": "Same numeric current-demand source/destination planner and observations. Candidate adds forecast-only source eligibility for LR; it never vetoes currently eligible sources and never changes destinations, thresholds, physical filters or model parameters.",
+  "inputs": "Same five inspected April cases,24h mixed jobs; no scaling or new reserved traces.",
+  "acceptance": [
+    "THR/IQR unchanged across arms",
+    "equal jobs/window",
+    "zero recorded power/final placement violations",
+    "evaluate energy,migrations,sampled shortfall and separate migration-cost correction",
+    "distinguish added forecast effect from shared policy changes",
+    "report negative results"
+  ],
+  "recorded_utc": "2026-11-28T17:36:27.438310+00:00"
+}

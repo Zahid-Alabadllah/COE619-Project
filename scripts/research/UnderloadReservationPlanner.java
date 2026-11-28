@@ -8,34 +8,159 @@ import org.cloudsimplus.vms.Vm;
 /** Research-only numeric reservations: never create or destroy a physical VM while planning. */
 public final class UnderloadReservationPlanner {
     private UnderloadReservationPlanner() { }
+    private static final Map<Vm, VmForecast> learners = new IdentityHashMap<>();
+    private static Object learnerSimulation;
+    private static final class VmForecast {
+        final PredictiveLinearRegressionPolicy.RobustPairs model = new PredictiveLinearRegressionPolicy.RobustPairs();
+        int processed;
+        double previousTime=Double.NaN, previousValue, previousRaw;
+        double forecast(Vm vm, double now) {
+            var points=ConsolidationExperiment.vmDemandObservations(vm);
+            while(processed<points.size() && points.get(processed).time()<now-1e-6) {
+                var p=points.get(processed++);
+                if(Double.isFinite(previousTime) && Math.abs(p.time()-previousTime-300)<=1)
+                    model.observe(p.time(),previousValue,p.fraction(),previousRaw);
+                var prediction=model.predict(p.time(),p.fraction());
+                previousTime=p.time();previousValue=p.fraction();previousRaw=prediction[0];
+            }
+            double latest=Boolean.getBoolean("coe619.fluidCpu")?ConsolidationExperiment.rawVmDemand(vm,now)/vm.getTotalMipsCapacity():vm.getCpuPercentRequested();
+            double[] output=model.predict(now,latest);
+            System.out.printf(java.util.Locale.ROOT,"VM_GROUP_FORECAST time=%s vm=%d latest=%s raw=%s forecast=%s processed=%d lastPast=%s%n",
+                now,vm.getId(),latest,output[0],output[1],processed,previousTime);
+            return output[1]*vm.getTotalMipsCapacity();
+        }
+    }
     private static final class Room {
-        double reservedCpu, allocatedCpu;
+        double reservedCpu, allocatedCpu, demandCpu;
         long ram, bw, storage;
+        final List<Vm> members=new ArrayList<>();
         Room(Host host) {
+            members.addAll(host.getVmList());
             reservedCpu = host.getVmList().stream().mapToDouble(Vm::getTotalCpuMipsRequested).sum();
-            allocatedCpu = host.getVmList().stream().mapToDouble(host::getTotalAllocatedMipsForVm).sum();
+            allocatedCpu = Boolean.getBoolean("coe619.fluidCpu")?host.getCpuMipsUtilization():host.getVmList().stream().mapToDouble(host::getTotalAllocatedMipsForVm).sum();
+            if (Boolean.getBoolean("coe619.underloadDemandAdmission"))
+                demandCpu = host.getVmList().stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
             ram = host.getRam().getAvailableResource();
             bw = host.getBw().getAvailableResource();
             storage = host.getStorage().getAvailableResource();
         }
         Room(Room original) {
-            reservedCpu=original.reservedCpu; allocatedCpu=original.allocatedCpu;
+            members.addAll(original.members);
+            reservedCpu=original.reservedCpu; allocatedCpu=original.allocatedCpu; demandCpu=original.demandCpu;
             ram=original.ram; bw=original.bw; storage=original.storage;
         }
         void reserve(Vm vm) {
+            members.add(vm);
             reservedCpu += vm.getTotalCpuMipsRequested();
-            allocatedCpu += vm.getTotalCpuMipsRequested();
+            allocatedCpu += Boolean.getBoolean("coe619.fluidCpu")?demand(vm):vm.getTotalCpuMipsRequested();
+            if (Boolean.getBoolean("coe619.underloadDemandAdmission")) demandCpu += demand(vm);
             ram -= vm.getRam().getCapacity(); bw -= vm.getBw().getCapacity();
             storage -= vm.getStorage().getCapacity();
         }
     }
+    private static double demand(Vm vm) {
+        if(Boolean.getBoolean("coe619.fluidCpu"))return ConsolidationExperiment.rawVmDemand(vm,vm.getSimulation().clock());
+        return vm.getCpuPercentRequested() * vm.getTotalMipsCapacity();
+    }
+    private static boolean eligibleSource(VmAllocationPolicyMigrationAbstract policy, Host host, Room room) {
+        if(Boolean.getBoolean("coe619.globalPacking"))return true;
+        double capacity=host.getTotalMipsCapacity();
+        double current=(Boolean.getBoolean("coe619.underloadDemandSources")?room.demandCpu:room.reservedCpu)/capacity;
+        double threshold=policy.getUnderUtilizationThreshold();
+        if(current<threshold)return true;
+        if(!Boolean.getBoolean("coe619.earlySourceForecast") || !(policy instanceof PredictiveLinearRegressionPolicy))return false;
+        double predicted=0;
+        for(Vm vm:room.members)predicted+=learners.computeIfAbsent(vm,ignored->new VmForecast()).forecast(vm,host.getSimulation().clock());
+        predicted/=capacity;
+        System.out.printf(java.util.Locale.ROOT,"SOURCE_FORECAST time=%s host=%d current=%s forecast=%s threshold=%s early=%s%n",
+            host.getSimulation().clock(),host.getId(),current,predicted,threshold,predicted<threshold);
+        return predicted<threshold;
+    }
     private static boolean transferring(Host host) {
         return !host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty();
+    }
+    public static double riskForecast(Vm vm, Host host) {
+        if(learnerSimulation!=host.getSimulation()) {learners.clear();learnerSimulation=host.getSimulation();}
+        if(System.getProperty("coe619.riskMode","").equals("persistence_guard"))
+            return ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
+        if(System.getProperty("coe619.riskMode","").startsWith("trend")) {
+            double now=host.getSimulation().clock();
+            double latest=ConsolidationExperiment.rawVmDemand(vm,now)/vm.getTotalMipsCapacity();
+            List<double[]> samples=new ArrayList<>();samples.add(new double[]{now,latest});
+            var observed=ConsolidationExperiment.vmDemandObservations(vm);
+            for(int i=observed.size()-1;i>=0 && samples.size()<10;i--) {
+                var point=observed.get(i);
+                if(point.time()<now-1e-6 && samples.get(samples.size()-1)[0]-point.time()>=300-1e-6)
+                    samples.add(new double[]{point.time(),point.fraction()});
+            }
+            double estimate=latest;
+            if(samples.size()==10) {
+                double mt=0,mu=0;for(var p:samples){mt+=p[0];mu+=p[1];}mt/=10;mu/=10;
+                double covariance=0,variance=0;for(var p:samples){covariance+=(p[0]-mt)*(p[1]-mu);variance+=(p[0]-mt)*(p[0]-mt);}
+                estimate=Math.max(0,Math.min(1,mu+(variance>0?covariance/variance:0)*(now+300-mt)));
+            }
+            String input=samples.stream().map(p->p[0]+":"+p[1]).collect(java.util.stream.Collectors.joining(";"));
+            System.out.printf(java.util.Locale.ROOT,"VM_TREND_FORECAST time=%s vm=%d estimate=%s samples=%s%n",now,vm.getId(),estimate,input);
+            return estimate*vm.getTotalMipsCapacity();
+        }
+        return learners.computeIfAbsent(vm,ignored->new VmForecast()).forecast(vm,host.getSimulation().clock());
+    }
+    private static double pastTrend(List<ConsolidationExperiment.VmDemandPoint> points,int issueIndex) {
+        if(System.getProperty("coe619.riskMode","").equals("persistence_guard"))return points.get(issueIndex).fraction();
+        var latest=points.get(issueIndex);List<ConsolidationExperiment.VmDemandPoint> window=new ArrayList<>();window.add(latest);
+        for(int i=issueIndex-1;i>=0 && window.size()<10;i--)
+            if(window.get(window.size()-1).time()-points.get(i).time()>=300-1e-6)window.add(points.get(i));
+        if(window.size()<10)return latest.fraction();
+        double mt=0,mu=0;for(var p:window){mt+=p.time();mu+=p.fraction();}mt/=10;mu/=10;
+        double xy=0,xx=0;for(var p:window){xy+=(p.time()-mt)*(p.fraction()-mu);xx+=(p.time()-mt)*(p.time()-mt);}
+        return Math.max(0,Math.min(1,mu+(xx>0?xy/xx:0)*(latest.time()+300-mt)));
+    }
+    public static double groupRiskForecast(Host host,Collection<Vm> members) {
+        List<Vm> ordered=members.stream().distinct().sorted(Comparator.comparingLong(Vm::getId)).toList();
+        double point=0,nominal=0;for(Vm vm:ordered){point+=riskForecast(vm,host);nominal+=vm.getTotalMipsCapacity();}
+        if(!Set.of("trend_guard","persistence_guard").contains(System.getProperty("coe619.riskMode","")) || ordered.isEmpty())return point;
+        List<List<ConsolidationExperiment.VmDemandPoint>> histories=ordered.stream().map(ConsolidationExperiment::vmDemandObservations).toList();
+        double now=host.getSimulation().clock(),margin=0,newest=Double.NaN;int count=0;
+        var reference=histories.get(0);
+        for(int j=reference.size()-1;j>0 && count<20;j--) {
+            double target=reference.get(j).time();if(target>=now-1e-6)continue;
+            double error=0;boolean available=true;
+            for(int v=0;v<ordered.size();v++) {
+                var points=histories.get(v);int match=-1;
+                for(int k=points.size()-1;k>0;k--)if(points.get(k).time()==target){match=k;break;}
+                if(match<1 || Math.abs(points.get(match).time()-points.get(match-1).time()-300)>1){available=false;break;}
+                error+=ordered.get(v).getTotalMipsCapacity()*(points.get(match).fraction()-pastTrend(points,match-1));
+            }
+            if(available){margin=Math.max(margin,error);count++;if(!Double.isFinite(newest))newest=target;}
+        }
+        if(count<10)margin=0;
+        double bound=Math.min(nominal,point+margin);
+        String ids=ordered.stream().map(vm->Long.toString(vm.getId())).collect(java.util.stream.Collectors.joining(";"));
+        System.out.printf(java.util.Locale.ROOT,"GROUP_FORECAST_RISK time=%s host=%d vms=%s point=%s margin=%s bound=%s pairs=%d newest=%s%n",now,host.getId(),ids,point,margin,bound,count,newest);
+        return bound;
+    }
+    private static boolean futureFits(VmAllocationPolicyMigrationAbstract policy,Host host,Collection<Vm> members,Vm candidate) {
+        if(!(policy instanceof ResearchRiskPolicy) || System.getProperty("coe619.riskMode","current").equals("current"))return true;
+        Set<Vm> unique=Collections.newSetFromMap(new IdentityHashMap<>());unique.addAll(members);unique.add(candidate);
+        double future=groupRiskForecast(host,unique);
+        future/=host.getTotalMipsCapacity();
+        boolean safe=future<=ConsolidationExperiment.resolvedUpperThreshold(policy,host);
+        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe);
+        return safe;
+    }
+    public static double prospectiveRawCpu(VmAllocationPolicyMigrationAbstract policy,Host host,Vm candidate,Vm temporary) {
+        double fraction=ConsolidationExperiment.prospectiveRawCpu(policy,host,candidate,temporary);
+        if(!Double.isFinite(fraction))return fraction;
+        List<Vm> members=new ArrayList<>(host.getVmList());members.addAll(host.getVmsMigratingIn());members.removeIf(vm->vm==temporary);
+        return futureFits(policy,host,members,candidate)?fraction:Double.POSITIVE_INFINITY;
     }
     /** Returns whether an eligible underloaded source was found. Map updates are atomic on success. */
     public static boolean plan(VmAllocationPolicyMigrationAbstract policy, Set<Host> overloaded,
                                Map<Vm, Host> existing) {
         validatePlacement(policy);
+        if((Boolean.getBoolean("coe619.vmGroupAdmission") || Boolean.getBoolean("coe619.earlySourceForecast")) && learnerSimulation!=policy.getDatacenter().getSimulation()) {
+            learners.clear();learnerSimulation=policy.getDatacenter().getSimulation();
+        }
         boolean audit=Boolean.getBoolean("coe619.auditPlanning");
         String before=audit?physicalState(policy):null;
         try { return planInternal(policy,overloaded,existing); }
@@ -49,6 +174,10 @@ public final class UnderloadReservationPlanner {
     private static void validatePlacement(VmAllocationPolicyMigrationAbstract policy) {
         Map<Vm,Integer> counts=new IdentityHashMap<>();
         for(Host host:policy.getDatacenter().getHostList()) {
+            if(Boolean.getBoolean("coe619.fluidCpu")) {
+                for(Vm vm:host.getVmsMigratingOut())
+                    if(!vm.isInMigration() || vm.getHost()!=host)throw new IllegalStateException("Stale outgoing migration roster time="+host.getSimulation().clock()+" vm="+vm.getId()+" source="+host.getId()+" owner="+vm.getHost().getId()+" flag="+vm.isInMigration()+" incoming="+policy.getDatacenter().getHostList().stream().filter(h->h.getVmsMigratingIn().contains(vm)).map(Host::getId).toList());
+            }
             Set<Vm> unique=Collections.newSetFromMap(new IdentityHashMap<>());
             for(Vm vm:host.getVmList()) {
                 if(!unique.add(vm)) throw new IllegalStateException("Duplicate VM within physical host before planning");
@@ -110,7 +239,7 @@ public final class UnderloadReservationPlanner {
         while (true) {
             Host source = hosts.stream()
                 .filter(h -> !ignoredSources.contains(h) && !h.getVmList().isEmpty())
-                .filter(h -> rooms.get(h).reservedCpu / h.getTotalMipsCapacity() < policy.getUnderUtilizationThreshold())
+                .filter(h -> eligibleSource(policy,h,rooms.get(h)))
                 .min(Comparator.comparingDouble(Host::getCpuPercentUtilization).thenComparingLong(Host::getId))
                 .orElse(Host.NULL);
             if (source == Host.NULL) break;
@@ -130,12 +259,48 @@ public final class UnderloadReservationPlanner {
                     Room room = trial.get(target);
                     if (ignoredTargets.contains(target) || target == vm.getHost() || !target.isSuitableForVm(vm)) continue;
                     double capacity = target.getTotalMipsCapacity();
-                    if (room.reservedCpu / capacity < policy.getUnderUtilizationThreshold()) continue;
+                    if (!Boolean.getBoolean("coe619.globalPacking") && room.reservedCpu / capacity < policy.getUnderUtilizationThreshold()) continue;
                     double cpu = vm.getTotalCpuMipsRequested();
-                    if (room.reservedCpu + cpu > capacity + 1e-9 || room.ram < vm.getRam().getCapacity()
+                    if (room.reservedCpu + cpu > capacity*(Boolean.getBoolean("coe619.fluidCpu")?2:1) + 1e-9 || room.ram < vm.getRam().getCapacity()
                         || room.bw < vm.getBw().getCapacity() || room.storage < vm.getStorage().getCapacity()) continue;
-                    if ((room.reservedCpu + cpu) / capacity > policy.getOverUtilizationThreshold(target)) continue;
-                    double cost = target.getPowerModel().getPower((room.allocatedCpu + cpu) / capacity)
+                    double admittedCpu = Boolean.getBoolean("coe619.underloadDemandAdmission")
+                        ? room.demandCpu + demand(vm) : room.reservedCpu + cpu;
+                    if(Boolean.getBoolean("coe619.vmGroupAdmission") && policy instanceof PredictiveLinearRegressionPolicy) {
+                        double now=target.getSimulation().clock();
+                        double predicted=0;
+                        for(Vm member:room.members) predicted+=learners.computeIfAbsent(member,ignored->new VmForecast()).forecast(member,now);
+                        predicted+=learners.computeIfAbsent(vm,ignored->new VmForecast()).forecast(vm,now);
+                        double prospective=Math.max(admittedCpu,predicted);
+                        System.out.printf(java.util.Locale.ROOT,"VM_GROUP_ADMISSION time=%s host=%d vm=%d members=%d current=%s forecast=%s veto=%s%n",
+                            now,target.getId(),vm.getId(),room.members.size()+1,admittedCpu/capacity,predicted/capacity,
+                            admittedCpu/capacity<=ConsolidationExperiment.resolvedUpperThreshold(policy,target) && prospective/capacity>ConsolidationExperiment.resolvedUpperThreshold(policy,target));
+                        admittedCpu=prospective;
+                    }
+                    if (Boolean.getBoolean("coe619.predictiveUnderloadAdmission")
+                        && policy instanceof PredictiveLinearRegressionPolicy predictive) {
+                        double forecast = predictive.currentPlanningForecast(target);
+                        System.out.printf(java.util.Locale.ROOT,"ADMISSION_FORECAST_CHECK time=%s host=%d vm=%d available=%s current=%s forecast=%s%n",
+                            target.getSimulation().clock(),target.getId(),vm.getId(),Double.isFinite(forecast),admittedCpu/capacity,forecast);
+                        if (Double.isFinite(forecast)) {
+                            // The incoming VMs retain their current demand in both controls.
+                            // Only the existing target group's already-issued forecast differs.
+                            double originalDemand = target.getVmList().stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
+                            double projected = Math.max(room.demandCpu, forecast * capacity + room.demandCpu - originalDemand) + demand(vm);
+                            if (admittedCpu / capacity <= ConsolidationExperiment.resolvedUpperThreshold(policy,target)
+                                && projected / capacity > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) {
+                                System.out.printf(java.util.Locale.ROOT,"ADMISSION_FORECAST_VETO time=%s host=%d vm=%d current=%s projected=%s forecast=%s%n",
+                                    target.getSimulation().clock(),target.getId(),vm.getId(),admittedCpu/capacity,projected/capacity,forecast);
+                            }
+                            admittedCpu = projected;
+                        }
+                    }
+                    if (admittedCpu / capacity > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) continue;
+                    if(!futureFits(policy,target,room.members,vm))continue;
+                    double powerFraction=(room.allocatedCpu+(Boolean.getBoolean("coe619.fluidCpu")?demand(vm):cpu))/capacity;
+                    if(powerFraction>1+1e-9)throw new IllegalStateException("Prospective power exceeds physical CPU: "+powerFraction
+                        +" time="+target.getSimulation().clock()+" host="+target.getId()+" allocated="+room.allocatedCpu+" demand="+room.demandCpu+" candidate="+demand(vm)
+                        +" members="+room.members.stream().map(v->v.getId()+":"+demand(v)+":"+v.getTotalCpuMipsUtilization()).toList());
+                    double cost = target.getPowerModel().getPower(Math.min(1,powerFraction))
                         - target.getPowerModel().getPower();
                     if (cost < bestCost) { bestCost=cost; best=target; }
                 }

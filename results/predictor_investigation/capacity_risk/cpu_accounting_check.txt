@@ -1,0 +1,3 @@
+PASS: 50% CPU job on a 2000MIPS VM requests1000MIPS of nominal work.
+PASS: granting1800MIPS reduces both requested-API and delivered work to900MIPS.
+PASS: legacy comparison reports0 shortfall; raw demand minus delivered work reports100MIPS.

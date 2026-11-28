@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-28T17:45:38.007241+00:00",
+  "factors": [
+    0.75,
+    1.25,
+    1.5
+  ],
+  "reference_factor": 1,
+  "transformation": "CPU percentages multiplied by fixed factor and capped at100; same VM/host counts, order and per-PE job lengths.",
+  "scope": "Sensitivity only, not unmodified PlanetLab or fresh validation. No factor selection after results.",
+  "arms": [
+    "reactive99",
+    "robust99 forecast guard"
+  ],
+  "model": "Frozen, no tuning",
+  "primary": "Per-case energy and saturation/sampled shortfall, with identical controls and original baselines",
+  "inputs": []
+}

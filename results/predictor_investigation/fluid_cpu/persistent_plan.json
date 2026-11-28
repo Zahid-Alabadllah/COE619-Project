@@ -1,0 +1,9 @@
+{
+ "base_commit":"4cd43dd","parent_protocol":"fluid_cpu/plan.json",
+ "scope":"Primary persistent-VM CPU-sharing comparison; preceding mixed-job midpoint runs are preliminary validation only.",
+ "workloads":"Original five fixed trace assignments, zero-order hold of each300sCPUreading, represented as absolute desiredMIPSpervCPU. Same host/VMcounts,2:1nominal CPUlimit and hardotherresources.",
+ "jobs":"AllVMs run1e9MI/PE jobs (no synthetic short-job finishes). Exact synchronous0..86400observation. Both policies must retain every unfinished VM.",
+ "policies":"Shared fair fluidCPUandnumericraw-demandpacking. THR80,IQRoriginalsafety.75,andLR99reactivecontrol versusLR99currentORfrozen per-VM robust forecast99. Same thresholds and inputs acrossarms; distinguish admission from forecast effect.",
+ "metric":"Energy,saturation,migrations,finished-jobcounts and sampled nominal raw demand minus delivered work. Same-clock observations, not delayed listener stamps. Samples approximate losses; don't claim exact integral or a paper reproduction.",
+ "acceptance":["all CPU/resources and migration ownership guards pass", "THR/IQR identical acrossarms", "same work/window", "independent causal replay", "retain all five cases, no parameter tuning or selective stress-case claim", "original artifacts and reserved files frozen"]
+}

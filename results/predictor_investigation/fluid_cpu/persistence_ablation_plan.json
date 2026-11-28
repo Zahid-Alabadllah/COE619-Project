@@ -1,0 +1,8 @@
+{
+  "purpose": "Separate the contribution of the time-trend forecast from a recent-error safety margin.",
+  "declared_after": "Completed fluid_disk_guard and fluid_disk_current five-case development comparisons, before running persistence_guard.",
+  "data": "The same five already inspected 20110420 workload groups. These are development ablations, not fresh validation.",
+  "change": "Replace each per-VM OLS point forecast with the current CPU value and reconstruct past residuals using that same persistence forecast. Keep the largest-positive-error buffer, last20 resolved pairs, min10 pairs, 99% threshold, all resources, scheduling and CPU-sharing physics unchanged.",
+  "tests": "All five cases; THR/IQR rows must remain identical; independent causal group-buffer replay; power, placement, exact window and actual work progress checks.",
+  "interpretation": "If persistence plus the same safety buffer matches or beats OLS plus buffer, credit risk control rather than the time-trend model. Keep all outcomes. No threshold or buffer tuning."
+}

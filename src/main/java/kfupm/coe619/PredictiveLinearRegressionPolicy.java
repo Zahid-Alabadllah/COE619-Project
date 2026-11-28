@@ -384,6 +384,22 @@ public class PredictiveLinearRegressionPolicy extends VmAllocationPolicyMigratio
         pending.clear();
     }
 
+    // Research admission experiment: reuse an already-issued forecast without fitting,
+    // updating the learner or accepting stale/post-migration predictions.
+    double currentPlanningForecast(final Host host) {
+        if (!Boolean.getBoolean("coe619.predictiveUnderloadAdmission")
+            || !host.isActive() || !host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty()) return Double.NaN;
+        final List<? extends Vm> original = originalPlanningVms.get(host.getId());
+        if (original == null || original.size() != host.getVmList().size()
+            || !original.containsAll(host.getVmList())) return Double.NaN;
+        final double due = host.getSimulation().clock() + horizonSeconds;
+        for (final Pending item : pending.getOrDefault(host.getId(), List.of())) {
+            if (Math.abs(item.target() - due) < 1e-6
+                && item.generation() == generation.getOrDefault(host.getId(), 0L)) return item.estimate();
+        }
+        return Double.NaN;
+    }
+
     /** Number of times a forecast was computed. */
     public long getPredictionCount() {
         return predictionCount;

@@ -44,10 +44,10 @@ import java.util.stream.Stream;
  *       actually save idle power. The original baselines never power hosts off.</li>
  *   <li>PDM denominator: total length of the VM's finished cloudlets; if none finished (full-day
  *       PlanetLab runs), VM MIPS capacity x VM execution time is used instead.</li>
- *   <li>Unmet demand: once per scheduling interval, each running VM's trace demand
- *       (trace utilization x VM MIPS) is compared with the CPU its host actually gave it; the
- *       shortfall is summed and reported as a fraction of total demand. This captures CPU
- *       throttling that SLATAH (time at 100% host allocation) can miss.</li>
+ *   <li>Legacy unmet demand compares the framework requested-CPU API with its VM allocation.
+ *       These values can hide losses because requested CPU depends on the granted share.
+ *       The opt-in fluid study instead samples nominal trace demand minus delivered work
+ *       after host updates. Neither is an exact continuous performance-loss integral.</li>
  * </ul>
  *
  * <p>Run with {@code -Dcoe619.trace=true} to print migrations and host power events.</p>
@@ -57,7 +57,7 @@ public final class ConsolidationExperiment {
     public enum Policy { THR, IQR, LR }
 
     /** Do not power down an empty destination while a VM is on its way to it. */
-    static final class MigrationAwareHost extends HostSimple {
+    static class MigrationAwareHost extends HostSimple {
         MigrationAwareHost(long ram, long bandwidth, long storage, List<Pe> pes) {
             super(ram, bandwidth, storage, pes);
         }
@@ -152,6 +152,7 @@ public final class ConsolidationExperiment {
     private int inactiveWorkSamples;
 
     // Demand sampling (once per scheduling interval): MIPS x seconds summed over all VMs.
+    private final List<String> nominalCpuAudit = new ArrayList<>();
     private double demandMipsSeconds;
     private double unmetMipsSeconds;
     private double nextSample = SCHEDULING_INTERVAL;
@@ -174,7 +175,7 @@ public final class ConsolidationExperiment {
         if (Boolean.getBoolean("coe619.evaluateForecast")) {
             System.out.println("CASE_START scenario=" + config.scenario() + " policy=" + config.policy());
         }
-        final boolean boundedObservation = Boolean.getBoolean("coe619.mixedJobs");
+        final boolean boundedObservation = boundedWindow();
         if (!boundedObservation) simulation.terminateAt(config.durationSeconds());
 
         final DatacenterSimple dc = createDatacenter();
@@ -205,13 +206,13 @@ public final class ConsolidationExperiment {
         simulation.addOnClockTickListener(info -> {
             // The framework drains pending events after terminateAt. New experimental
             // migrations must not create further work outside their measurement window.
-            if (Boolean.getBoolean("coe619.mixedJobs")
+            if (boundedWindow()
                 && info.getTime() >= config.durationSeconds() && dc.isMigrationsEnabled()) {
                 dc.disableMigrations();
                 System.out.printf(Locale.ROOT, "MIGRATION_HORIZON_REACHED time=%.3f limit=%.3f%n",
                     info.getTime(), config.durationSeconds());
             }
-            sampleDemand(info.getTime());
+            if(!Boolean.getBoolean("coe619.fluidCpu"))sampleDemand(Boolean.getBoolean("coe619.exactWindow")?simulation.clock():info.getTime());
         });
 
         if (boundedObservation) {
@@ -245,19 +246,78 @@ public final class ConsolidationExperiment {
         auditPlacement();
         exportForecastObservations();
         exportMigrationMetricAudit();
+        exportNominalCpuAudit();
         return computeResult(dc, cloudlets);
+    }
+
+    private void exportNominalCpuAudit() {
+        final String directory=System.getProperty("coe619.nominalCpuAuditDirectory");
+        if(directory==null)return;
+        final List<String> rows=new ArrayList<>();
+        rows.add("listener_time,observation_time,vm,raw_at_listener_mips,raw_demand_mips,delivered_work_mips,legacy_demand_mips,legacy_allocation_mips,weight_seconds,migrating,legacy_skipped");
+        rows.addAll(nominalCpuAudit);
+        try {
+            Path output=Path.of(directory).resolve(config.scenario()+"-"+config.policy()+"-samples.csv");
+            Files.createDirectories(output.getParent());Files.write(output,rows);
+        } catch(IOException ex){throw new IllegalStateException("Cannot export nominal CPU audit",ex);}
+    }
+    public static double rawVmDemand(Vm vm,double time) {
+        double sum=0;
+        for(var execution:vm.getCloudletScheduler().getCloudletExecList())sum+=rawJobDemand(execution.getCloudlet(),vm,time);
+        return sum;
+    }
+    public static double rawExecutingCpuFraction(Host host) {
+        return host.getVmList().stream().filter(vm->vm.getHost()==host && vm.isCreated() && !host.getVmsMigratingIn().contains(vm))
+            .sorted(java.util.Comparator.comparingLong(Vm::getId)).mapToDouble(vm->rawVmDemand(vm,host.getSimulation().clock())).sum()/host.getTotalMipsCapacity();
+    }
+    private static double rawJobDemand(Cloudlet job,Vm vm,double time) {
+        double value=job.getUtilizationModelCpu().getUtilization(time);
+        if(job.getUtilizationModelCpu().getUnit()!=org.cloudsimplus.utilizationmodels.UtilizationModel.Unit.ABSOLUTE)value*=vm.getMips();
+        return value*job.getPesNumber();
+    }
+    /** Requested demand for overload destination tests, excluding the temporary clone. */
+    public static double resolvedUpperThreshold(VmAllocationPolicyMigration policy,Host host) {
+        for(int depth=0;depth<8;depth++) {
+            double value=policy.getOverUtilizationThreshold(host);
+            if(value==Double.MAX_VALUE && policy instanceof org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationDynamicUpperThreshold dynamic) {
+                policy=dynamic.getFallbackVmAllocationPolicy();continue;
+            }
+            if(!Double.isFinite(value) || value<0 || value>1)throw new IllegalStateException("Invalid effective CPU threshold: "+value);
+            return value;
+        }
+        throw new IllegalStateException("Cyclic threshold fallback");
+    }
+    public static double prospectiveRawCpu(VmAllocationPolicyMigration policy,Host host,Vm candidate,Vm temporary) {
+        double sum=0;boolean present=false;
+        java.util.Set<Vm> desired=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        desired.addAll(host.getVmList());desired.addAll(host.getVmsMigratingIn());
+        for(Vm vm:desired.stream().sorted(java.util.Comparator.comparingLong(Vm::getId)).toList()) {
+            if(vm==temporary)continue;
+            sum+=rawVmDemand(vm,host.getSimulation().clock());if(vm==candidate)present=true;
+        }
+        if(!present)sum+=rawVmDemand(candidate,host.getSimulation().clock());
+        double fraction=sum/host.getTotalMipsCapacity();
+        return fraction>resolvedUpperThreshold(policy,host)?Double.POSITIVE_INFINITY:fraction;
+    }
+    public static double rawPowerAfterAllocation(Host host,Vm candidate) {
+        java.util.Set<Vm> desired=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        desired.addAll(host.getVmList());desired.addAll(host.getVmsMigratingIn());desired.add(candidate);
+        double sum=desired.stream().sorted(java.util.Comparator.comparingLong(Vm::getId)).mapToDouble(vm->rawVmDemand(vm,host.getSimulation().clock())).sum();
+        double fraction=sum/host.getTotalMipsCapacity();
+        if(fraction>1+1e-9)throw new IllegalStateException("Unsafe fluid power proposal: "+fraction);
+        return Math.min(1,fraction);
     }
 
     /** Observation only: audit migration costs and VM timing without changing stored metrics. */
     private void exportMigrationMetricAudit() {
         final String directory = System.getProperty("coe619.metricAuditDirectory");
         if (directory == null) return;
-        if (!Boolean.getBoolean("coe619.mixedJobs")) {
+        if (!boundedWindow()) {
             throw new IllegalStateException("Migration metric audit requires exact-window observation");
         }
         final double end = Math.min(simulation.clock(), config.durationSeconds());
         final List<String> rows = new ArrayList<>();
-        rows.add("vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi");
+        rows.add("vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi,progress_mi");
         for (int i = 0; i < vms.size(); i++) {
             final Vm vm = vms.get(i);
             final Cloudlet job = cloudletList.get(i);
@@ -272,7 +332,7 @@ public final class ConsolidationExperiment {
             rows.add(vm.getId() + "," + trace + "," + vm.getTotalMipsCapacity() + "," + job.getExecStartTime()
                 + "," + job.getFinishTime() + "," + job.getStatus() + "," + vm.getStartTime() + "," + vm.getStopTime()
                 + "," + vm.getTotalExecutionTime() + "," + migrationTime.getOrDefault(vm, 0.0)
-                + "," + pendingSeconds + "," + end + "," + finishedWork + "," + legacyDenominator + "," + job.getTotalLength());
+                + "," + pendingSeconds + "," + end + "," + finishedWork + "," + legacyDenominator + "," + job.getTotalLength() + "," + job.getFinishedLengthSoFar()*job.getPesNumber());
         }
         try {
             final Path output = Path.of(directory).resolve(config.scenario() + "-" + config.policy() + "-vms.csv");
@@ -298,14 +358,15 @@ public final class ConsolidationExperiment {
                 reserved += vm.getTotalMipsCapacity();
                 if (vm.getHost() != host && !host.getVmsMigratingIn().contains(vm)) wrongHost++;
             }
-            if (reserved > host.getTotalMipsCapacity() + 1e-9) overCapacity++;
+            if (reserved > host.getTotalMipsCapacity()*(Boolean.getBoolean("coe619.fluidCpu")?2:1) + 1e-9
+                || host.getCpuMipsUtilization()>host.getTotalMipsCapacity()+1e-6) overCapacity++;
         }
         for (int i = 0; i < vms.size(); i++) {
             final Vm vm = vms.get(i);
             final int count = copies.getOrDefault(vm, 0);
             if (count > 1 && !vm.isInMigration()) crossHost++;
             // Graceful termination intentionally destroys unfinished VMs; exact-window observation does not.
-            if (Boolean.getBoolean("coe619.mixedJobs")
+            if (boundedWindow()
                 && cloudletList.get(i).getStatus() != Cloudlet.Status.SUCCESS && count == 0) missing++;
         }
         System.out.printf(Locale.ROOT,
@@ -357,21 +418,47 @@ public final class ConsolidationExperiment {
      * its host actually allocated. Guarded so the cost is one pass over the VMs per interval,
      * not per clock tick.
      */
+    private static boolean boundedWindow(){return Boolean.getBoolean("coe619.mixedJobs") || Boolean.getBoolean("coe619.exactWindow");}
+    public record VmDemandPoint(double time, double fraction) { }
+    private static final Map<Vm, List<VmDemandPoint>> researchVmDemand = new java.util.IdentityHashMap<>();
+    public static List<VmDemandPoint> vmDemandObservations(Vm vm) {
+        return List.copyOf(researchVmDemand.getOrDefault(vm, List.of()));
+    }
+
     private void sampleDemand(final double now) {
         if (now < nextSample) {
             return;
         }
         nextSample += SCHEDULING_INTERVAL;
-        final double sampleSeconds = Boolean.getBoolean("coe619.mixedJobs")
+        final double sampleSeconds = boundedWindow()
             ? Math.max(0, Math.min(SCHEDULING_INTERVAL, config.durationSeconds() - now)) : SCHEDULING_INTERVAL;
         for (int i = 0; i < vms.size(); i++) {
             final Vm vm = vms.get(i);
             final Cloudlet c = cloudletList.get(i);
+            if(System.getProperty("coe619.nominalCpuAuditDirectory")!=null && c.getStatus()==Cloudlet.Status.INEXEC) {
+                boolean skipped=vm.getHost()==Host.NULL;
+                double observedAt=simulation.clock();
+                double rawAtListener=rawJobDemand(c,vm,now);
+                double raw=rawJobDemand(c,vm,observedAt);
+                double delivered=!skipped && vm.getHost().isActive() && vm.isCreated()?vm.getTotalCpuMipsUtilization(observedAt):0;
+                double legacyDemand=vm.getCpuPercentRequested()*vm.getTotalMipsCapacity();
+                double allocation=skipped?0:vm.getHost().getVmScheduler().getTotalAllocatedMipsForVm(vm);
+                nominalCpuAudit.add(now+","+observedAt+","+vm.getId()+","+rawAtListener+","+raw+","+delivered+","+legacyDemand+","+allocation+","+sampleSeconds+","+vm.isInMigration()+","+skipped);
+            }
             if (c.getStatus() != Cloudlet.Status.INEXEC || vm.getHost() == Host.NULL) {
                 continue;
             }
-            final double demand = vm.getCpuPercentRequested() * vm.getTotalMipsCapacity();
-            final double allocated = vm.getHost().getVmScheduler().getTotalAllocatedMipsForVm(vm);
+            final double demand = Boolean.getBoolean("coe619.fluidCpu")?rawJobDemand(c,vm,simulation.clock()):vm.getCpuPercentRequested() * vm.getTotalMipsCapacity();
+            if (Boolean.getBoolean("coe619.collectVmDemand")) {
+                var points = researchVmDemand.computeIfAbsent(vm, ignored -> new ArrayList<>());
+                double observedAt=simulation.clock();
+                if (points.isEmpty() || observedAt - points.get(points.size()-1).time() >= SCHEDULING_INTERVAL - 1e-6) {
+                    double observedDemand=Boolean.getBoolean("coe619.fluidCpu")?rawJobDemand(c,vm,observedAt):demand;
+                    points.add(new VmDemandPoint(observedAt, observedDemand / vm.getTotalMipsCapacity()));
+                    System.out.printf(Locale.ROOT,"VM_DEMAND_SAMPLE time=%s listener=%s vm=%d fraction=%s%n",observedAt,now,vm.getId(),observedDemand/vm.getTotalMipsCapacity());
+                }
+            }
+            final double allocated = Boolean.getBoolean("coe619.fluidCpu")?vm.getTotalCpuMipsUtilization(simulation.clock()):vm.getHost().getVmScheduler().getTotalAllocatedMipsForVm(vm);
             if (Boolean.getBoolean("coe619.auditPower") && !vm.getHost().isActive() && demand > 1e-9 && allocated > 1e-9) {
                 inactiveWorkSamples++;
                 if (inactiveWorkSamples <= 8) {
@@ -391,7 +478,7 @@ public final class ConsolidationExperiment {
         int activeHosts = 0;
         double activeSeconds = 0;
         int inactiveCpuEntries = 0;
-        final boolean boundedWindow = Boolean.getBoolean("coe619.mixedJobs");
+        final boolean boundedWindow = boundedWindow();
         for (final Host host : hosts) {
             // The framework exposes a LinkedList: indexed access would be quadratic.
             final List<HostStateHistoryEntry> h = new ArrayList<>(host.getStateHistory());
@@ -414,7 +501,9 @@ public final class ConsolidationExperiment {
                 final double uCurr = curr.active() ? HostCpuUtilization.fractionOfCapacity(host, curr) : uPrev;
                 final double uEnd = boundedWindow && curr.time() > config.durationSeconds()
                     ? uPrev + (uCurr - uPrev) * dt / (curr.time() - prev.time()) : uCurr;
-                energy += host.getPowerModel().getPower((uPrev + uEnd) / 2.0) * dt;
+                double averageUtilization=(uPrev+uEnd)/2.0;
+                if(averageUtilization>1+1e-9)throw new IllegalStateException("Recorded CPU work exceeded physical capacity: "+averageUtilization);
+                energy += host.getPowerModel().getPower(Math.min(1,averageUtilization)) * dt;
                 active += dt;
                 if (uPrev >= SATURATION) {
                     saturated += dt;
@@ -476,10 +565,18 @@ public final class ConsolidationExperiment {
             for (int j = 0; j < HOST_PES; j++) {
                 pes.add(new PeSimple(HOST_MIPS));
             }
-            final Host host = new MigrationAwareHost(HOST_RAM, HOST_BW, HOST_STORAGE, pes);
+            final Host host;
+            if(Boolean.getBoolean("coe619.fluidCpu")) {
+                try {host=(Host)Class.forName("kfupm.coe619.FluidHost").getConstructor(long.class,long.class,long.class,List.class)
+                    .newInstance((long)HOST_RAM,HOST_BW,HOST_STORAGE,pes);}
+                catch(ReflectiveOperationException ex){throw new IllegalStateException("Prepare fluid host classes",ex);}
+            } else host=new MigrationAwareHost(HOST_RAM,HOST_BW,HOST_STORAGE,pes);
             host.setRamProvisioner(new HostLocalResourceProvisioner(host.getRamProvisioner().getPmResource()));
             host.setBwProvisioner(new HostLocalResourceProvisioner(host.getBwProvisioner().getPmResource()));
-            host.setVmScheduler(new VmSchedulerTimeShared());
+            if(Boolean.getBoolean("coe619.fluidCpu")) {
+                try {host.setVmScheduler((org.cloudsimplus.schedulers.vm.VmScheduler)Class.forName("kfupm.coe619.FluidVmScheduler").getConstructor().newInstance());}
+                catch(ReflectiveOperationException ex){throw new IllegalStateException("Prepare fluid scheduler",ex);}
+            } else host.setVmScheduler(new VmSchedulerTimeShared());
             host.setPowerModel(new PowerModelHostSimple(250, 175));
             host.setStateHistoryEnabled(true);
             if (config.idleShutdownSeconds() >= 0) {
@@ -488,7 +585,11 @@ public final class ConsolidationExperiment {
             hosts.add(host);
         }
 
-        final DatacenterSimple dc = new DatacenterSimple(simulation, hosts);
+        final DatacenterSimple dc;
+        if(Boolean.getBoolean("coe619.fluidCpu")) {
+            try {dc=(DatacenterSimple)Class.forName("kfupm.coe619.FluidDatacenter").getConstructor(CloudSimPlus.class,List.class).newInstance(simulation,hosts);}
+            catch(ReflectiveOperationException ex){throw new IllegalStateException("Prepare fluid datacenter",ex);}
+        } else dc=new DatacenterSimple(simulation,hosts);
         allocationPolicy = createPolicy(config.policy());
         // Diagnostic environment only: isolate forecasting from the CloudSim 8.0.0
         // underloaded-host immutable-map defect. Applies to every policy equally.
@@ -501,6 +602,13 @@ public final class ConsolidationExperiment {
                 .filter(h -> h.isSuitableForVm(vm))
                 .findFirst());
         dc.setVmAllocationPolicy(allocationPolicy);
+        if(Boolean.getBoolean("coe619.fluidCpu")) {
+            hosts.get(hosts.size()-1).addOnUpdateProcessingListener(info->{
+                if(cloudletList.isEmpty())return;
+                if(simulation.clock()<1 && cloudletList.stream().anyMatch(job->job.getStatus()!=Cloudlet.Status.INEXEC && job.getStatus()!=Cloudlet.Status.SUCCESS))return;
+                sampleDemand(simulation.clock());
+            });
+        }
         if (System.getProperty("coe619.forecastAuditDirectory") != null && config.policy() == Policy.LR) {
             for (final Host host : hosts) {
                 final List<PowerObservation> events = new ArrayList<>();
@@ -516,9 +624,16 @@ public final class ConsolidationExperiment {
         }
         dc.setSchedulingInterval(SCHEDULING_INTERVAL);
         dc.addOnVmMigrationFinishListener(info -> {
+            if(Boolean.getBoolean("coe619.fluidCpu") && !info.isMigrationSuccessful())
+                throw new IllegalStateException("Fluid migration failed; this run is invalid");
             final Vm vm = info.getVm();
             final Double start = migrationStart.remove(vm);
             final Host source = migrationSource.remove(vm);
+            if(Boolean.getBoolean("coe619.fluidCpu") && info.isMigrationSuccessful() && source!=null) {
+                boolean stale=source.getVmsMigratingOut().contains(vm);
+                source.removeVmMigratingOut(vm);
+                System.out.printf(Locale.ROOT,"MIGRATION_ROSTER_REPAIR time=%s source=%d vm=%d removed=%s%n",info.getTime(),source.getId(),vm.getId(),stale);
+            }
             if (info.isMigrationSuccessful() && allocationPolicy instanceof PredictiveLinearRegressionPolicy lr) {
                 if (source != null) lr.resetAfterMigration(source, info.getTime());
                 lr.resetAfterMigration(vm.getHost(), info.getTime());
@@ -545,6 +660,11 @@ public final class ConsolidationExperiment {
     }
 
     static VmAllocationPolicyMigration createPolicy(final Policy policy) {
+        if(policy==Policy.LR && System.getProperty("coe619.riskMode")!=null) {
+            try {
+                return (VmAllocationPolicyMigration)Class.forName("kfupm.coe619.ResearchRiskPolicy").getConstructor().newInstance();
+            } catch(ReflectiveOperationException ex) {throw new IllegalStateException("Prepare the isolated research risk policy first",ex);}
+        }
         return switch (policy) {
             case THR -> new VmAllocationPolicyMigrationStaticThreshold(
                 new VmSelectionPolicyMinimumMigrationTime(), UPPER_THRESHOLD);
@@ -579,6 +699,7 @@ public final class ConsolidationExperiment {
     }
 
     private void createVms() {
+        if (Boolean.getBoolean("coe619.collectVmDemand")) researchVmDemand.clear();
         for (int i = 0; i < config.vms(); i++) {
             final Vm vm = new VmSimple(VM_MIPS, VM_PES);
             vm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_STORAGE);
@@ -598,6 +719,15 @@ public final class ConsolidationExperiment {
                 ? 5_000_000 : config.cloudletLength();
             final Cloudlet c = new CloudletSimple(length, VM_PES);
             c.setUtilizationModelCpu(new UtilizationModelPlanetLab(trace.toString(), SCHEDULING_INTERVAL));
+            if(Boolean.getBoolean("coe619.fluidCpu")) {
+                final double[] held;
+                try {held=java.util.Arrays.stream(Files.readString(trace).trim().split("\\s+")).mapToDouble(Double::parseDouble).map(v->v*VM_MIPS/100).toArray();}
+                catch(IOException ex){throw new IllegalStateException("Cannot read held workload",ex);}
+                if(held.length!=288 || java.util.Arrays.stream(held).anyMatch(v->v<0 || v>VM_MIPS))throw new IllegalStateException("Invalid held CPU trace");
+                c.setUtilizationModelCpu(new org.cloudsimplus.utilizationmodels.UtilizationModelAbstract(org.cloudsimplus.utilizationmodels.UtilizationModel.Unit.ABSOLUTE) {
+                    @Override protected double getUtilizationInternal(double time){return held[(int)(Math.floor(time/SCHEDULING_INTERVAL)%held.length)];}
+                });
+            }
             list.add(c);
         }
         return list;

@@ -1,0 +1,8 @@
+{
+ "parent":"fluid_cpu/persistent_plan.json","base_commit":"4cd43dd",
+ "motivation":"AR1 robust/persistence does not explicitly encode direction of time trend and still gives0early overload warnings on corrected persistent diurnal. Test original unweighted time-trend method on per-VM raw demand, not allocated host CPU.",
+ "frozen_method":"Latest10CPUreadings at least300sapart, including current observed demand; OLS with actual timestamps atissue+300s; per-VM output clipped0..1. Warmup/current-value fallback until10points. No parameter tuning.",
+ "controls":"Same coherent fluid physics, fixed held traces, persistent24h jobs,99%capacity risk and numericpacking; same forecastguard for source detection and prospective destination admission. Compare against reactive99, robust99,THR80,IQR.",
+ "corrections":"All models measured after host updates; CPUshares refreshed after hypothetical planning; completed outgoing migration roster cleared. Earlier fluid runs missing these corrections are preliminary only.",
+ "scope":"Development diagnosis on same fixed cases, not fresh validation. Evaluate all cases ifsmoke passes and independently replay every trendforecast."
+}

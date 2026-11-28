@@ -1,0 +1,17 @@
+PASS: 50% CPU job on a 2000MIPS VM requests1000MIPS of nominal work.
+PASS: granting1800MIPS reduces both requested-API and delivered work to900MIPS.
+PASS: legacy comparison reports0 shortfall; raw demand minus delivered work reports100MIPS.
+PASS:16000MIPS desired work is shared fairly as1000MIPS/VM; physical total stays8000.
+PASS:after demand falls, all4000MIPS of desired work is served without artificial double scaling.
+PASS:RAM-transfer destination executes0CPU; source retains ownership with10%work penalty.
+PASS:paired source/destination rosters restore an in-flight migration flag.
+PASS:150 incoming reservation cycles do not leak disk capacity.
+PASS:pending destination remains on; a truly empty host still shuts down; deadline restored.
+PASS: successful planning leaves residency, resources, PE state, VM state and lifetime unchanged; repeatable.
+PASS: reserved CPU and exact threshold boundary match library semantics.
+PASS: incomplete source evacuation is atomic for CPU, RAM, bandwidth and storage.
+PASS: excluded targets and existing incoming migrations are left alone.
+PASS: shared reservations account for prior overload plans and multiple source groups.
+PASS: injected exception after a staged group leaves state and output map unchanged.
+PASS: already-invalid duplicate residency is rejected before planning.
+PASS: optional current-demand admission accepts idle fourth VM but rejects physical fifth.

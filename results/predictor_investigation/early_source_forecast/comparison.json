@@ -1,0 +1,7 @@
+{
+  "source_checks": 1751,
+  "early_eligibility_checks": 82,
+  "csv_identical": true,
+  "predictive_energy_advantage": false,
+  "limitation": "Repeated checks are not independent migrations; changing eligibility did not change executed aggregate results."
+}

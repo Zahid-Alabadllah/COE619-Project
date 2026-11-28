@@ -9,3 +9,10 @@ research_classes=root/"target/meeting-build/classes/kfupm/coe619"
 for path in research_classes.glob("UnderloadReservationPlanner*.class"):
     assert path.resolve().is_relative_to((root/"target").resolve())
     path.unlink()
+for path in research_classes.glob("ResearchRiskPolicy*.class"):
+    assert path.resolve().is_relative_to((root/"target").resolve())
+    path.unlink()
+for pattern in ("FluidVmScheduler*.class","FluidHost*.class","FluidDatacenter*.class","FluidSchedulerCheck*.class","CpuAccountingCheck*.class"):
+    for path in research_classes.glob(pattern):
+        assert path.resolve().is_relative_to((root/"target").resolve())
+        path.unlink()

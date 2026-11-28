@@ -1,0 +1,9 @@
+{
+ "base_commit":"4cd43dd",
+ "hypothesis":"A predictive policy may use tighter packing than conservative80%thresholds while forecasting near-capacity risk. Compare the prediction guard with an otherwise identical reactive99%policy to separate packing gains from forecast contribution.",
+ "shared_packing_change":"All active non-transferring source hosts may be evacuated if every VM fits another active destination under current CPU/RAM/BW/storage limits; no minimum destination occupancy. Same change for THR,IQR,LR and both arms.",
+ "arms":"LR current99%reactive versus LR robust per-VM forecast99%or current99%trigger. THR80%and original IQR detection/destination thresholds remain and must match across arms.",
+ "choice":"99%is a fixed research choice retaining1%capacity margin, not a standard or learned optimum. No parameter search. Mean CPU forecasts are not probabilistic guarantees.",
+ "inputs":"First same five inspected April cases,24h mixed jobs; original benchmark remains unchanged. Any stress scaling will require a separate pre-run plan.",
+ "acceptance":["equal jobs/window", "zero observed power/placement violations", "compare energy,migrations,saturation,sampled shortfall and corrected-cost companion", "separate tighter packing from forecasting via99%ablation", "no general superiority claim without validation", "no new reserved data"]
+}

@@ -11,6 +11,11 @@ public class MutableMigrationMapPatch {
   int[] changes={0};
   final boolean stable=args.length>2 && Boolean.parseBoolean(args[2]);
   final boolean readOnly=args.length>3 && Boolean.parseBoolean(args[3]);
+  final boolean fluid=args.length>4 && Boolean.parseBoolean(args[4]);
+  int[] demandSites={0};
+  int[] powerSites={0};
+  int[] detectionSites={0};
+  int[] transferRestoreSites={0};
   int[] readOnlySites={0};
   int[] orderedMaps={0};
   int[] orderedHosts={0};
@@ -28,6 +33,24 @@ public class MutableMigrationMapPatch {
      next.visitInsn(Opcodes.RETURN);next.visitMaxs(0,0);next.visitEnd();return null;
     }
     return new MethodVisitor(Opcodes.ASM9,next) {
+     int temporaryLocal=-1;
+     @Override public void visitInsn(int opcode) {
+      if(fluid && name.equals("restoreAllocation") && opcode==Opcodes.RETURN) {
+       super.visitVarInsn(Opcodes.ALOAD,0);
+       super.visitMethodInsn(Opcodes.INVOKESTATIC,"kfupm/coe619/FluidVmScheduler","restoreTransferFlags","(Lorg/cloudsimplus/allocationpolicies/migration/VmAllocationPolicyMigrationAbstract;)V",false);
+       transferRestoreSites[0]++;
+      }
+      if(fluid && name.equals("getOptimizedAllocationMap") && opcode==Opcodes.ARETURN) {
+       super.visitInsn(Opcodes.DUP);
+       super.visitVarInsn(Opcodes.ALOAD,0);
+       super.visitMethodInsn(Opcodes.INVOKESTATIC,"kfupm/coe619/FluidVmScheduler","refreshAfterPlanning","(Ljava/util/Map;Lorg/cloudsimplus/allocationpolicies/migration/VmAllocationPolicyMigrationAbstract;)V",false);
+      }
+      super.visitInsn(opcode);
+     }
+     @Override public void visitVarInsn(int opcode,int variable) {
+      if(fluid && name.equals("isNotHostOverloadedAfterAllocation") && opcode==Opcodes.ASTORE && temporaryLocal<0)temporaryLocal=variable;
+      super.visitVarInsn(opcode,variable);
+     }
      @Override public void visitCode() {
       super.visitCode();
       if(stable && name.equals("getMigrationMapFromOverloadedHosts")) {
@@ -48,7 +71,18 @@ public class MutableMigrationMapPatch {
       } else super.visitTypeInsn(opcode,type);
      }
      @Override public void visitMethodInsn(int opcode,String owner,String method,String descriptor,boolean itf) {
-      if(name.equals("getMigrationMapFromOverloadedHosts") && opcode==Opcodes.INVOKESTATIC && owner.equals("java/util/Collections") && method.equals("emptyMap") && descriptor.equals("()Ljava/util/Map;")) {
+      if(fluid && name.equals("isOverloaded") && method.equals("getCpuPercentUtilization") && descriptor.equals("()D")) {
+       super.visitMethodInsn(Opcodes.INVOKESTATIC,"kfupm/coe619/ConsolidationExperiment","rawExecutingCpuFraction","(Lorg/cloudsimplus/hosts/Host;)D",false);detectionSites[0]++;
+      } else if(fluid && name.equals("isNotHostOverloadedAfterAllocation") && method.equals("getHostCpuPercentRequested") && descriptor.equals("(Lorg/cloudsimplus/hosts/Host;)D")) {
+       if(temporaryLocal!=3)throw new IllegalStateException("Unexpected temporary VM local");
+       super.visitVarInsn(Opcodes.ALOAD,2);super.visitVarInsn(Opcodes.ALOAD,3);
+       super.visitMethodInsn(Opcodes.INVOKESTATIC,"kfupm/coe619/UnderloadReservationPlanner","prospectiveRawCpu","(Lorg/cloudsimplus/allocationpolicies/migration/VmAllocationPolicyMigrationAbstract;Lorg/cloudsimplus/hosts/Host;Lorg/cloudsimplus/vms/Vm;Lorg/cloudsimplus/vms/Vm;)D",false);
+       demandSites[0]++;
+      } else if(fluid && name.equals("getPowerAfterAllocation") && method.equals("getMaxUtilizationAfterAllocation") && descriptor.equals("(Lorg/cloudsimplus/hosts/Host;Lorg/cloudsimplus/vms/Vm;)D")) {
+       // Existing stack: this,host,candidate. Remove only the receiver below both arguments.
+       super.visitInsn(Opcodes.DUP2_X1);super.visitInsn(Opcodes.POP2);super.visitInsn(Opcodes.POP);
+       super.visitMethodInsn(Opcodes.INVOKESTATIC,"kfupm/coe619/ConsolidationExperiment","rawPowerAfterAllocation",descriptor,false);powerSites[0]++;
+      } else if(name.equals("getMigrationMapFromOverloadedHosts") && opcode==Opcodes.INVOKESTATIC && owner.equals("java/util/Collections") && method.equals("emptyMap") && descriptor.equals("()Ljava/util/Map;")) {
        final String map=stable?"java/util/LinkedHashMap":"java/util/HashMap";
        super.visitTypeInsn(Opcodes.NEW,map);
        super.visitInsn(Opcodes.DUP);
@@ -64,6 +98,10 @@ public class MutableMigrationMapPatch {
   if(changes[0]!=1) throw new IllegalStateException("Expected exactly one known defective return path, found "+changes[0]);
   if(stable && (orderedMaps[0]!=4 || orderedHosts[0]!=1)) throw new IllegalStateException("Unexpected planning sites: maps="+orderedMaps[0]+" hosts="+orderedHosts[0]);
   if(readOnly && readOnlySites[0]!=1) throw new IllegalStateException("Unexpected underload planning site count: "+readOnlySites[0]);
+  if(fluid && demandSites[0]!=1)throw new IllegalStateException("Unexpected demand admission sites: "+demandSites[0]);
+  if(fluid && powerSites[0]!=1)throw new IllegalStateException("Unexpected fluid power sites: "+powerSites[0]);
+  if(fluid && detectionSites[0]!=1)throw new IllegalStateException("Unexpected raw-demand detection sites: "+detectionSites[0]);
+  if(fluid && transferRestoreSites[0]!=1)throw new IllegalStateException("Unexpected migration restoration sites: "+transferRestoreSites[0]);
   Path output=Path.of(args[1]).resolve(entry);
   Files.createDirectories(output.getParent());Files.write(output,writer.toByteArray());
   System.out.println("Applied one mutable-map repair to generated runtime classes; original dependency jar unchanged.");

@@ -62,6 +62,11 @@ def main():
     candidates += [target/'forecast-20110420-mixed_scalein_forecast.log']
     candidates += [target/n for n in ('cloudsimplus-8.5.7-sources.jar', 'underload_final_build.log', 'underload_default_isolation.log')]
     candidates += [target/n for n in ('underload_demand_build.log', 'admission_verification.txt', 'underload_verify.log')]
+    # Only dispose fluid diagnostic logs after an evidence copy exists.
+    diagnostics=CODE/'results/predictor_investigation/fluid_cpu/diagnostics'
+    if diagnostics.exists():
+        candidates += [target/p.name[:-3] for p in diagnostics.glob('*.gz')]
+    candidates += [target/n for n in ('HostSimple.java','Policy.java','DatacenterSimple.java','capacity-comparison.txt','capacity-cross-day.txt')]
     candidates += [p for p in (CODE/"docs").rglob("*") if p.is_file() and p.suffix in (".aux",".out",".log",".toc",".fls",".fdb_latexmk")]
     candidates += [CODE/n for n in ("target-demo.log","target-stats.log","fixed-workloads.log","fixed-repeat.log","fixed-stats.log","source-cleanup-verification.log","source-compile-check.log","five-files-check.log")]
     total=0

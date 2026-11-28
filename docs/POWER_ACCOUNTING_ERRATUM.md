@@ -63,3 +63,6 @@ The historical model/data changes already tested are documented in TREND_MEAN_FO
 - scripts/research/MigrationPowerRegression.java
 
 PR2 PDF, report CSV and prior meeting files remain frozen records. Their energy interpretations need this qualification and later revision when the user provides the report template. Do not present their old rankings as the current validated outcome.
+# Experimental CPU-sharing qualification, 29 November 2026
+
+The opt-in fluid study revealed an additional planning-to-migration power gap: an allocation refresh could switch an empty selected destination off before incoming migration registration. Every earlier fluid result must be treated as preliminary or invalid, including `fluid_raw_diurnal_guard`; its audit records hundreds of off-host CPU samples. Those figures are not validated savings. The first coherent comparison uses `fluid_disk_current`, `fluid_disk_guard` and `fluid_disk_persistence`, each with zero off-host CPU samples/history entries and clean final placement checks. These experiments also repair incoming disk reservation leakage and migration-state bookkeeping. They do not replace the original benchmark or PR2. See [the model and measurement audit](CAPACITY_MODEL_AUDIT.md). Ordinary non-fluid default rows remain exactly compatible with the prior corrected default.

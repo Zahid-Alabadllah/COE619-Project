@@ -1,0 +1,238 @@
+{
+  "day": "20110409",
+  "rows": [
+    {
+      "case": "diurnal",
+      "arm": "THR",
+      "energy_kwh": 9.567684,
+      "migrations": 31,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 694809008.0
+    },
+    {
+      "case": "diurnal",
+      "arm": "IQR",
+      "energy_kwh": 9.713187,
+      "migrations": 36,
+      "sampled_nominal_shortfall_percent": 0.0008642895838,
+      "saturation": 1.693439318e-05,
+      "progress_mi": 694793828.0
+    },
+    {
+      "case": "diurnal",
+      "arm": "fluid_frozen_current",
+      "energy_kwh": 8.166978,
+      "migrations": 12,
+      "sampled_nominal_shortfall_percent": 0.07087174586999999,
+      "saturation": 0.000144472435,
+      "progress_mi": 694318176.0
+    },
+    {
+      "case": "diurnal",
+      "arm": "fluid_frozen_guard",
+      "energy_kwh": 8.634465,
+      "migrations": 15,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 694802566.0
+    },
+    {
+      "case": "diurnal",
+      "arm": "fluid_frozen_persistence",
+      "energy_kwh": 8.998976,
+      "migrations": 52,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 694781916.0
+    },
+    {
+      "case": "real_a",
+      "arm": "THR",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_a",
+      "arm": "IQR",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_a",
+      "arm": "fluid_frozen_current",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_a",
+      "arm": "fluid_frozen_guard",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_a",
+      "arm": "fluid_frozen_persistence",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_b",
+      "arm": "THR",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_b",
+      "arm": "IQR",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_b",
+      "arm": "fluid_frozen_current",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_b",
+      "arm": "fluid_frozen_guard",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_b",
+      "arm": "fluid_frozen_persistence",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_c",
+      "arm": "THR",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "real_c",
+      "arm": "IQR",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "real_c",
+      "arm": "fluid_frozen_current",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "real_c",
+      "arm": "fluid_frozen_guard",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "real_c",
+      "arm": "fluid_frozen_persistence",
+      "energy_kwh": 13.66039,
+      "migrations": 1,
+      "sampled_nominal_shortfall_percent": 0.0,
+      "saturation": 0.0,
+      "progress_mi": 407211692.0
+    },
+    {
+      "case": "heavy",
+      "arm": "THR",
+      "energy_kwh": 24.609028,
+      "migrations": 362,
+      "sampled_nominal_shortfall_percent": 0.04426862122,
+      "saturation": 1.48637427e-05,
+      "progress_mi": 2011974346.0
+    },
+    {
+      "case": "heavy",
+      "arm": "IQR",
+      "energy_kwh": 22.821098,
+      "migrations": 201,
+      "sampled_nominal_shortfall_percent": 0.1884407525,
+      "saturation": 9.281659816e-05,
+      "progress_mi": 2009017946.0
+    },
+    {
+      "case": "heavy",
+      "arm": "fluid_frozen_current",
+      "energy_kwh": 21.510114,
+      "migrations": 320,
+      "sampled_nominal_shortfall_percent": 1.308314632,
+      "saturation": 0.002320971861,
+      "progress_mi": 1986438948.0
+    },
+    {
+      "case": "heavy",
+      "arm": "fluid_frozen_guard",
+      "energy_kwh": 23.325542,
+      "migrations": 123,
+      "sampled_nominal_shortfall_percent": 0.08823813014,
+      "saturation": 0.0008441888099,
+      "progress_mi": 2011149742.0
+    },
+    {
+      "case": "heavy",
+      "arm": "fluid_frozen_persistence",
+      "energy_kwh": 24.529832,
+      "migrations": 298,
+      "sampled_nominal_shortfall_percent": 0.1088768792,
+      "saturation": 0.0008366039974,
+      "progress_mi": 2010577810.0
+    }
+  ],
+  "reactive_controls_identical": true,
+  "all_jobs_retained": true,
+  "scope": "Already inspected inputs; frozen-policy experiment, not fresh independent data.",
+  "caveats": [
+    "Sampled shortfall is not a continuous integral.",
+    "Legacy PDM/SLAV/ESV are not valid performance proof.",
+    "Energy improvement versus THR/IQR includes shared policy changes; compare forecasting-off arm."
+  ]
+}

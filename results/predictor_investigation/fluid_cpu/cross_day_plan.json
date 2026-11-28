@@ -1,0 +1,18 @@
+{
+  "declared_utc": "2026-11-28T23:45:46.266676+00:00",
+  "development_day": "20110420",
+  "cross_day": "20110409",
+  "scope": "Previously inspected data, new frozen-policy cross-day evaluation, not untouched independent validation. All five cases; diurnal synthetic case is reused exactly.",
+  "candidate": "trend_guard: OLS10 plus maximum of last20 resolved group residuals, min10,99percent,300second horizon",
+  "controls": "current99,THR80,IQR; all sharing, resources, power, observation rules identical",
+  "no_retuning": true,
+  "source_sha256": {
+    "scripts/research/UnderloadReservationPlanner.java": "b7ebd9ea3fd2b535a1c2c0a39f2b0fc414cb358bb44664e31ba43d725105d963",
+    "scripts/research/FluidVmScheduler.java": "5bc7620d91b3124c64ae0a457b2f7f4cd41006c5bbb58857d3784c2a21202273",
+    "scripts/research/FluidHost.java": "6fae266c7eccf6b5d301c57a7cf5753546a1fb46f7e9c4ac9c1425634e5b494d",
+    "scripts/research/FluidDatacenter.java": "9e635bd6b78e9078e419c485fb182a13bbc609c7647a43f7fd1f2a9b8010bd0d",
+    "scripts/research/ResearchRiskPolicy.java": "9a220dabced311de8b3c78d113857315179415456a91f209799e22441ce1c2de",
+    "scripts/framework/MutableMigrationMapPatch.java": "bf4f13f933ab37a8551622d9bfbab27e62f485646782ab6fa960a8be2fc6caab",
+    "src/main/java/kfupm/coe619/ConsolidationExperiment.java": "c2fe77a0866b0bb75c5808f66236780523e87b6f7028562505b89d1e6ca9f171"
+  }
+}

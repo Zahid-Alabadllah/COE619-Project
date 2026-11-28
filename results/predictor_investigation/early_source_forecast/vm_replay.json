@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "zero_power_checks": 30,
+    "clean_final_placement_checks": 15,
+    "vm_forecasts": 5662
+  },
+  "max_replay_difference": 0.0,
+  "forecasts_differing_from_persistence": 3967,
+  "past_only_training_verified": true,
+  "control_csv_identical": true,
+  "predictive_energy_advantage": false
+}

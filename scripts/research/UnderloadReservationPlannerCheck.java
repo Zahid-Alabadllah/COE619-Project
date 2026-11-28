@@ -114,6 +114,16 @@ public final class UnderloadReservationPlannerCheck {
         catch(IllegalStateException ex) {require(ex.getMessage().contains("Duplicate VM"),"Wrong invalid-state failure");threw=true;}
         require(threw && map.isEmpty() && before.equals(snapshot(f)),"Invalid input should be rejected without modification");
         System.out.println("PASS: already-invalid duplicate residency is rejected before planning.");
+        System.setProperty("coe619.underloadDemandAdmission","true");
+        try {
+            f=fixture(1,3);before=snapshot(f);map=new LinkedHashMap<>();
+            UnderloadReservationPlanner.plan(f.policy(),Set.of(),map);
+            require(map.size()==1 && before.equals(snapshot(f)),"Idle fourth VM should fit without mutation under demand admission");
+            f=fixture(1,4);before=snapshot(f);map=new LinkedHashMap<>();
+            UnderloadReservationPlanner.plan(f.policy(),Set.of(),map);
+            require(map.isEmpty() && before.equals(snapshot(f)),"Demand admission must still reject fifth VM at physical limit");
+        } finally {System.clearProperty("coe619.underloadDemandAdmission");}
+        System.out.println("PASS: optional current-demand admission accepts idle fourth VM but rejects physical fifth.");
         if(args.length>0 && args[0].equals("public")) {
             f=fixture(1,2);before=snapshot(f);map=f.policy().getOptimizedAllocationMap(f.vms());
             require(map.size()==1 && before.equals(snapshot(f)) && f.policy().isUnderloaded(),"Patched public dispatch failed");

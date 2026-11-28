@@ -1,0 +1,6 @@
+{
+  "default_rows_identical": 15,
+  "zero_power_checks": 30,
+  "clean_final_placements": 15,
+  "fluid_cpu_enabled": false
+}

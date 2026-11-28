@@ -1,0 +1,117 @@
+[
+  {
+    "run": "fluid_disk_current",
+    "status": "Coherent CPU-sharing comparison; see invariants and independent replay.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_disk_guard",
+    "status": "Coherent CPU-sharing comparison; see invariants and independent replay.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_disk_persistence",
+    "status": "Coherent CPU-sharing comparison; see invariants and independent replay.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_diurnal_current",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_diurnal_postupdate_current",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_diurnal_postupdate_predictive",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_diurnal_predictive",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_diurnal_trend",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_heavy_current",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  },
+  {
+    "run": "fluid_heavy_current_boundary",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  },
+  {
+    "run": "fluid_heavy_current_fallback",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  },
+  {
+    "run": "fluid_heavy_current_validated",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_heavy_power_debug",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  },
+  {
+    "run": "fluid_persistent_diurnal_current",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_persistent_diurnal_guarded",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_persistent_diurnal_predictive",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_persistent_diurnal_roster_current",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_power_current",
+    "status": "Intermediate diurnal power smoke only; not the full final protocol.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_power_guard",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  },
+  {
+    "run": "fluid_raw_diurnal_current",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_raw_diurnal_guard",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": true
+  },
+  {
+    "run": "fluid_transfer_diagnosis",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  },
+  {
+    "run": "fluid_transfer_guard",
+    "status": "PRELIMINARY OR INVALID: superseded physics, power failures, migration/storage failures or incomplete run. Do not claim energy savings.",
+    "has_csv": false
+  }
+]

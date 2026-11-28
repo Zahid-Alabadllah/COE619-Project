@@ -1,0 +1,9 @@
+vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi,progress_mi
+0,"src\main\resources\planetlab\diurnal\trace_0.txt",2000.0,0.1,-1.0,INEXEC,21603.3768,21603.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,88783666
+1,"src\main\resources\planetlab\diurnal\trace_1.txt",2000.0,0.1,-1.0,INEXEC,64803.3768,64803.3768,0.0,6.553599999999278,0.0,86400.0,0.0,0.0,2000000000,86373432
+2,"src\main\resources\planetlab\diurnal\trace_2.txt",2000.0,0.1,-1.0,INEXEC,24903.3768,24903.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,86937728
+3,"src\main\resources\planetlab\diurnal\trace_3.txt",2000.0,0.1,-1.0,INEXEC,27003.3768,27003.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,87588554
+4,"src\main\resources\planetlab\diurnal\trace_4.txt",2000.0,0.1,-1.0,INEXEC,33303.3768,33303.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,86213256
+5,"src\main\resources\planetlab\diurnal\trace_5.txt",2000.0,0.1,-1.0,INEXEC,64503.3768,64503.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,86926856
+6,"src\main\resources\planetlab\diurnal\trace_6.txt",2000.0,0.1,-1.0,INEXEC,64503.3768,64503.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,86401468
+7,"src\main\resources\planetlab\diurnal\trace_7.txt",2000.0,0.1,-1.0,INEXEC,64503.3768,64503.3768,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000,85586434

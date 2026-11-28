@@ -1,0 +1,10 @@
+{
+ "base_commit":"4cd43dd",
+ "authorization":"User explicitly chose separate controlled CPU sharing study and removed quota reserve.",
+ "model":"Aggregate fluid CPU pool,2:1maximum nominal vCPU capacity; each VM still fits per-core capacity; RAM/BW/storage hard-limited. Under contention allocate each active VM a proportional share of raw requested work, conserving host physical MIPS. Outgoing migration applies10%work reduction, incoming VM executes only at source until ownership transfer.",
+ "representation":"PlanetLab fractions converted to absolute per-vCPU desired MIPS, avoiding multiplication by an already reduced VM allocation. Raw demand samples use actual simulation observation time, not delayed clock-listener timestamp.",
+ "reference":"Beloglazov and Buyya2012Section3 explicitly assumes oversubscribed hosts; our fluid implementation and2:1limit are project modeling choices, not a reproduction of their simulator.",
+ "protocol":"Same five fixed inspected workloads, host/VM counts,24h job mix. Same CPU-sharing and numeric current-demand packing for THR80,IQR,and LR99. LR current99ablation versus current99 OR frozen per-VM robust forecast99. Full energy, raw sampled shortfall, saturation and jobs reported; no superiority if work/performance differ.",
+ "acceptance":["physical CPU work never exceeds host capacity at completed updates", "CPU owner unique during migration", "no missing/duplicate VMs", "preserve resource constraints", "equal input jobs/window", "independent forecast replay after timestamp fix", "report all cases and negative results", "original benchmark and PR2 frozen"],
+ "validation":"Fixtures first, then three-policy diurnal and heavy smoke, then full matrix only if audits pass. No new reserved traces or parameter tuning."
+}

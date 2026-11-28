@@ -1,0 +1,9 @@
+{
+ "parent":"fluid_cpu/persistent_plan.json","base_commit":"4cd43dd",
+ "physics_revision":"Coherent fluid CPU study: raw-demand overload detection for ALL policies, completed outgoing roster cleanup, dynamic allocation after arrivals/planning, held300straces, post-host-update CPU observations and exact86400swindow.",
+ "motivation":"The point forecasts remain below99%before noisy jumps. Evaluate a fixed empirical safety buffer based on recent forecast underestimation rather than selecting another threshold.",
+ "candidate":"Per-VM10-point unweighted time-trend atissue+300, summed over proposed/current VMgroup. Add largest positive aggregate forecast residual from last20 common resolved300sVM-observation pairs. At least10pairs; otherwise0buffer. Previous rolling forecasts reconstructed only from data available at their historical issue time. No future labels at currentissue.",
+ "risk_limit":"Current99%hard trigger OR buffered forecast99%; same buffered check prevents unsafe destination repacking. Buffer is an empirical heuristic, not a probabilistic guarantee. Group bound cannot exceed total nominal VMcapacity.",
+ "controls":"Current99, unbufferedtrend99, robust99, THR80, IQRunder SAME raw-demand, resources, CPUsharing and observation rules. Only forecast guard differs between reactive/predictive arms.",
+ "acceptance":["all physicalCPU/ownership/roster/power/placement guards pass", "same jobs and exactwindow", "THR/IQR identical across arms", "independent full forecast/buffer replay with strict time checks", "energy, sampledshortfall,saturation,migrations,actualMIprogress all retained", "all five cases, no parameter search or selective winning-case claim", "fresh validation only after settings frozen"]
+}

@@ -1,0 +1,9 @@
+vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi
+0,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\77bec1566e15eb1675c4.txt",2000.0,0.1,18481.364,SUCCESS,0.0,18482.364,18482.364,0.0,0.0,86400.0,1.0E7,1.0E7,10000000
+1,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\bd888f50ecfce06792da.txt",2000.0,0.1,20964.730000000003,SUCCESS,0.0,20965.730000000003,20965.730000000003,0.0,0.0,86400.0,1.0E7,1.0E7,10000000
+2,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\d17e544596438cacd401.txt",2000.0,0.1,19621.325024875623,SUCCESS,0.0,19622.325024875623,19622.325024875623,0.0,0.0,86400.0,1.0E7,1.0E7,10000000
+3,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\c98e7912231a46436880.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000
+4,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\6ca1ebd55812a9dafbdd.txt",2000.0,0.1,18779.445333333333,SUCCESS,0.0,18780.445333333333,18780.445333333333,0.0,0.0,86400.0,1.0E7,1.0E7,10000000
+5,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\ba8272d2ceda5ff7fbad.txt",2000.0,0.1,20100.325024875623,SUCCESS,0.0,20101.325024875623,20101.325024875623,0.0,0.0,86400.0,1.0E7,1.0E7,10000000
+6,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\30d02947146343eae4c5.txt",2000.0,0.1,19289.886028368797,SUCCESS,0.0,19290.886028368797,19290.886028368797,0.0,0.0,86400.0,1.0E7,1.0E7,10000000
+7,"results\predictor_investigation\capacity_risk\load_sensitivity\scale_150\traces\73abfd1ebcb3c673d1fc.txt",2000.0,0.1,-1.0,INEXEC,19625.711824875623,19625.711824875623,0.0,3.276799999999639,0.0,86400.0,0.0,0.0,2000000000

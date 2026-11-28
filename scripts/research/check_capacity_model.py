@@ -1,0 +1,144 @@
+"""Independent raw-demand/trend-buffer replay for the isolated fluid CPU study."""
+import argparse
+import csv
+import gzip
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+CODE=Path(__file__).resolve().parents[2]
+
+
+def fields(line):
+    return dict(item.split('=',1) for item in line.split()[1:])
+
+
+def trend(points):
+    if len(points)<10:return points[0][1]
+    mt=sum(p[0] for p in points)/len(points);mu=sum(p[1] for p in points)/len(points)
+    xx=sum((p[0]-mt)**2 for p in points)
+    xy=sum((p[0]-mt)*(p[1]-mu) for p in points)
+    return max(0.,min(1.,mu+(xy/xx if xx else 0)*(points[0][0]+300-mt)))
+
+
+def window(history,issue,value):
+    chosen=[(issue,value)]
+    for p in reversed(history):
+        if p[0]<issue-1e-6 and chosen[-1][0]-p[0]>=300-1e-6:chosen.append(p)
+        if len(chosen)==10:break
+    return chosen
+
+
+def near(actual,expected,label):
+    assert abs(actual-expected)<=max(1e-7,abs(expected)*1e-10),(label,actual,expected)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run',type=Path);parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--control',type=Path)
+    args=parser.parse_args()
+    rows=list(csv.DictReader((args.run/'experiments.csv').open()))
+    metadata=json.loads((args.run/'run.json').read_text(encoding='utf-8-sig'))
+    assert metadata['fluid_cpu'] and metadata['observation_mode']=='synchronous_exact_window'
+    assert metadata['risk_mode'] in ('current','trend','trend_guard','persistence_guard'),'Unsupported model replay'
+    estimate_points=lambda points:points[0][1] if metadata['risk_mode']=='persistence_guard' else trend(points)
+    inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
+    past=[];group_scores=[];max_difference=0.;last_group={}
+    for line in gzip.open(args.run/'simulation.log.gz','rt'):
+        if line.startswith('CASE_START '):
+            state=fields(line);case=state['scenario'];policy=state['policy'];observations=defaultdict(list);last_group={}
+            vm_rows=list(csv.DictReader((args.run/'metric_audit'/f'{case}-{policy}-vms.csv').open()))
+            assert all(v['job_status']=='INEXEC' for v in vm_rows),'This verifier expects persistent jobs'
+            capacities={v['vm']:float(v['capacity_mips']) for v in vm_rows}
+            inputs={v['vm']:list(map(float,(CODE/v['trace']).read_text().split())) for v in vm_rows}
+        elif line.startswith('VM_DEMAND_SAMPLE '):
+            p=fields(line);time=float(p['time']);value=float(p['fraction']);vm=p['vm']
+            near(value,inputs[vm][int(time//300)%288]/100,'observed raw input')
+            if observations[vm]:assert time-observations[vm][-1][0]>=300-1e-6
+            observations[vm].append((time,value));counts['raw_samples']+=1
+        elif line.startswith('VM_TREND_FORECAST '):
+            p=fields(line);time=float(p['time']);vm=p['vm']
+            samples=[tuple(map(float,item.split(':'))) for item in p['samples'].split(';')]
+            assert len(samples)<=10 and samples[0][0]==time
+            near(samples[0][1],inputs[vm][int(time//300)%288]/100,'current raw input')
+            for old in samples[1:]:
+                assert old[0]<time-1e-6 and old in observations[vm]
+            assert all(a[0]-b[0]>=300-1e-6 for a,b in zip(samples,samples[1:]))
+            estimate=trend(samples);difference=abs(estimate-float(p['estimate']))
+            max_difference=max(max_difference,difference);near(estimate,float(p['estimate']),'OLS replay')
+            counts['trend_forecasts']+=1
+        elif line.startswith('GROUP_FORECAST_RISK '):
+            p=fields(line);time=float(p['time']);ids=p['vms'].split(';')
+            point=0.
+            for vm in ids:
+                value=inputs[vm][int(time//300)%288]/100
+                point+=capacities[vm]*estimate_points(window(observations[vm],time,value))
+            margin=0.;pairs=0;newest=None
+            reference=observations[ids[0]]
+            for target,_ in reversed(reference):
+                if pairs>=20:break
+                if target>=time-1e-6:continue
+                error=0.;available=True
+                for vm in ids:
+                    history=observations[vm];matches=[i for i,pair in enumerate(history) if pair[0]==target]
+                    if not matches or matches[0]<1:available=False;break
+                    i=matches[0];previous=history[i-1]
+                    if abs(target-previous[0]-300)>1:available=False;break
+                    estimate=estimate_points(window(history[:i],previous[0],previous[1]))
+                    error+=capacities[vm]*(history[i][1]-estimate)
+                if available:
+                    margin=max(margin,error);pairs+=1
+                    if newest is None:newest=target
+            if pairs<10:margin=0.
+            bound=min(sum(capacities[v] for v in ids),point+margin)
+            near(float(p['point']),point,'group point');near(float(p['margin']),margin,'past-error margin')
+            near(float(p['bound']),bound,'group bound');assert int(p['pairs'])==pairs
+            if pairs:assert float(p['newest'])<time-1e-6
+            last_group[p['host'],p['time']]=(ids,bound);counts['group_guards']+=1
+            if time+300<86400:
+                actual=sum(capacities[v]*inputs[v][int((time+300)//300)%288]/100 for v in ids)
+                group_scores.append((point,actual,bound))
+        elif line.startswith('CAPACITY_RISK '):
+            p=fields(line)
+            assert (p['warning']=='true')==(float(p['forecast'])>.99)
+            counts['overload_warnings']+=p['warning']=='true'
+        elif line.startswith('DESTINATION_RISK '):
+            p=fields(line);assert (p['accepted']=='true')==(float(p['forecast'])<=.99)
+            counts['destination_rejections']+=p['accepted']=='false'
+        elif line.startswith(('POWER_AUDIT ','POWER_HISTORY_AUDIT ')):
+            assert line.strip().endswith('=0');counts['zero_power_checks']+=1
+        elif line.startswith('PLACEMENT_AUDIT '):
+            for key in ('repeatedEntries','crossHostWithoutMigration','wrongHost','overCapacity','missingUnfinished','residentNotCreated'):assert f'{key}=0' in line
+            counts['clean_placement_checks']+=1
+    assert counts['zero_power_checks']==2*len(rows) and counts['clean_placement_checks']==len(rows)
+    if metadata['risk_mode'] in ('trend_guard','persistence_guard'):assert counts['group_guards']>0
+    assert all(float(row['end_time_s'])==86400 and row['vms']==row['vms_created'] and row['cloudlets_finished']=='0' for row in rows)
+    metrics=[]
+    for row in rows:
+        path=args.run/'nominal_cpu_audit'/f"{row['scenario']}-{row['policy']}-samples.csv"
+        raw=loss=0.
+        for sample in csv.DictReader(path.open()):
+            desired=float(sample['raw_demand_mips']);delivered=float(sample['delivered_work_mips']);weight=float(sample['weight_seconds'])
+            assert 0<=delivered<=desired+1e-6
+            assert sample['listener_time']==sample['observation_time']
+            raw+=desired*weight;loss+=max(0,desired-delivered)*weight
+        computed=loss/raw if raw else 0.
+        near(float(row['unmet_demand']),computed,'sampled nominal shortfall')
+        vm_rows=list(csv.DictReader((args.run/'metric_audit'/f"{row['scenario']}-{row['policy']}-vms.csv").open()))
+        metrics.append(dict(case=row['scenario'],policy=row['policy'],energy_kwh=float(row['energy_kwh']),
+            sampled_nominal_shortfall=computed,saturation=float(row['slatah']),migrations=int(row['migrations']),
+            progress_mi=sum(float(v['progress_mi']) for v in vm_rows)))
+    if args.control:
+        old=list(csv.DictReader((args.control/'experiments.csv').open()));assert len(old)==len(rows)
+        for before,after in zip(old,rows):
+            if after['policy']!='LR':assert before==after,'Reactive baselines changed across arms'
+    result=dict(counts=counts,max_trend_replay_difference=max_difference,metrics=metrics,
+        forecast_scoring_scope='Issued hypothetical VMgroups under fixed membership; reused inputs, not fresh validation or operational future-host accuracy.',
+        historical_targets_strictly_before_issue=True,all_jobs_retained=True)
+    args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(counts=counts,max_difference=max_difference),indent=2))
+
+
+if __name__=='__main__':main()
