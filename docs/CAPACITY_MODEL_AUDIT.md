@@ -77,6 +77,8 @@ There are no 99% overload targets in this cohort under either fixed grouping. OL
 
 The current conclusion is narrower than the earlier reused-data success: OLS improves those PlanetLab/day-night comparisons but does not generalize to this Bitbrains cohort. The simple fallback reduces that weakness without solving it. Further work must distinguish mostly steady low-CPU workloads from trend-driven ones and use another frozen evaluation; this cohort is now examined and cannot be called untouched again.
 
+An offline timing sensitivity then allowed the selector to use the newly completed error at the current issue time. This is causal because that CPU reading is already a model input; a future-perturbation fixture confirms later observations cannot affect earlier forecasts. It improves 5 of 20 case/group-size views and worsens 15. On the now-examined Bitbrains cohort MAE falls to 0.249219/0.436010 percentage points, still above persistence. No Java change was made and the variant was not promoted. Its plan and all results remain in `available_error_plan.json` and `available_error_results.json`. This is a development sensitivity after holdout inspection, not another independent validation.
+
 ## Reproduction and safeguards
 
 Use `scripts/research/run_fluid_checks.ps1` for physical sharing, migration ownership, disk reservation, power-gap and numeric planner fixtures. Use `scripts/research/run_forecast_validation.ps1` with the recorded properties in each run's `run.json` for complete comparisons. `check_run_invariants.py` rejects nonzero power/placement failures; `check_capacity_model.py` independently replays issued trend and group-buffer calculations and checks unchanged THR/IQR controls.

@@ -1,0 +1,7 @@
+{
+  "declared_utc": "2026-11-29T00:46:05.463665+00:00",
+  "scope": "Development sensitivity on already examined inputs, including Bitbrains. Not a second independent validation.",
+  "change": "Same OLS/persistence perVMselector and20/min10 settings; include the forecast error whose target is the current known CPU reading. Strict future targets excluded. No Java or energy claim.",
+  "causal_argument": "The current raw CPU reading is already used to fit OLS and is available at issue. A forecast issued one reading earlier can be scored now.",
+  "source_sha256": "eafd161bf60774e6e79f754fa5cf196629a4cf4c0e85b133a4002b33a1b7be13"
+}
