@@ -1,5 +1,7 @@
 # CPU sharing and predictive risk study
 
+**Latest qualification, temporal audit:** a controlled step fixture shows the original fluid workload can apply a new CPU reading retrospectively to elapsed work. At a 300-second rise from 500 to 1,500 MIPS, expected prior work is 149,950 MI but the framework reports 449,750 MI. The demand model must distinguish elapsed-interval execution from current observations. Earlier fluid runs remain historical allocation/power comparisons, not final time-consistent energy/performance validation. Forecast replay and zero-off-host checks alone do not establish that elapsed work was correct. A time-consistent revision is required before promoting the candidate.
+
 This is an opt-in research experiment. It is separate from PR2 and the original benchmark. PR2 and `results/experiments.csv` remain historical records.
 
 ## Why the original setup gave prediction little room
@@ -115,6 +117,14 @@ An offered-work audit integrates each held trace from the cloudlet's real start 
 In heavy oracle output, sampled shortfall is zero but the offered-work gap is 0.017430%. Zero sampled shortfall therefore does not mean zero loss. Candidate heavy offered-work gaps are 0.108532%/0.139536%, versus IQR 0.238767%/0.193834%, with the same stated numerical limitations. `offered_work_audit.json` preserves every signed result.
 
 Our IQR baseline computes its spread from all active-host allocated-CPU history entries, with two-entry warmup and 80% fallback. Entries are event-driven, not guaranteed evenly spaced five-minute samples. The fluid study uses raw desired CPU for every policy's current overload check; the IQR history still measures delivered utilization. These are explicit implementation choices, not a claim to reproduce every detail of Beloglazov and Buyya's evaluation. Baselines remain unchanged in this sensitivity; a future sampling-controlled baseline comparison should be labeled separately.
+
+## Frozen cross-provider simulation before the temporal repair
+
+The next untouched Bitbrains block, files after the first 640, supplied 76 VMs on 2013-08-13 selected only by file order and completeness. Model/physics hashes were frozen before reading outcomes. Three complete 15-policy batches compare current99, trend-q90 and persistence-q90, with THR/IQR repeated unchanged. All power/placement and causal calculation checks pass. The remaining unparsed reserve is 482 VM files.
+
+Three provider groups tie with no moves. In provider group C the trend candidate uses 14.558273 kWh and 37 moves, versus THR 14.325328/12 and IQR 14.412689/31. Current99 uses 14.310625/4; same-margin persistence uses 14.573655/41. Sampled shortfall is identical, 0.169162%, across all these policies. This does not confirm the development energy gain. Group D uses the legacy `heavy` configuration slot but was not selected for high CPU load; summaries and metadata explicitly label the provider groups. The repeated synthetic case is not fresh validation.
+
+The identical burst-loss measurement prompted the temporal fixture described at the top. Treat these data as the frozen pre-repair outcome, retain their source/provenance and do not retune the cohort while calling it untouched. The numerical 90% margin also has only 86.89% descriptive coverage on one issue-selected development group set; it is not a 90% guarantee.
 
 ## Reproduction and safeguards
 

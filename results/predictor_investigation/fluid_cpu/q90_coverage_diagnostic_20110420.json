@@ -1,0 +1,159 @@
+{
+  "counts": {
+    "raw_samples": 72324,
+    "zero_power_checks": 30,
+    "clean_placement_checks": 15,
+    "trend_forecasts": 41507,
+    "group_guards": 7262,
+    "overload_warnings": 46,
+    "destination_rejections": 966
+  },
+  "max_trend_replay_difference": 0.0,
+  "metrics": [
+    {
+      "case": "diurnal",
+      "policy": "THR",
+      "energy_kwh": 9.567684,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 31,
+      "progress_mi": 694809008.0
+    },
+    {
+      "case": "diurnal",
+      "policy": "IQR",
+      "energy_kwh": 9.713187,
+      "sampled_nominal_shortfall": 8.642895837513177e-06,
+      "saturation": 1.693439318e-05,
+      "migrations": 36,
+      "progress_mi": 694793828.0
+    },
+    {
+      "case": "diurnal",
+      "policy": "LR",
+      "energy_kwh": 8.284303,
+      "sampled_nominal_shortfall": 0.0001642150209127543,
+      "saturation": 2.294677871e-05,
+      "migrations": 10,
+      "progress_mi": 694689594.0
+    },
+    {
+      "case": "real_a",
+      "policy": "THR",
+      "energy_kwh": 13.482953,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 339059366.0
+    },
+    {
+      "case": "real_a",
+      "policy": "IQR",
+      "energy_kwh": 13.482953,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 339059366.0
+    },
+    {
+      "case": "real_a",
+      "policy": "LR",
+      "energy_kwh": 13.482953,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 339059366.0
+    },
+    {
+      "case": "real_b",
+      "policy": "THR",
+      "energy_kwh": 13.595359,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 382223272.0
+    },
+    {
+      "case": "real_b",
+      "policy": "IQR",
+      "energy_kwh": 13.595359,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 382223272.0
+    },
+    {
+      "case": "real_b",
+      "policy": "LR",
+      "energy_kwh": 13.595359,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 382223272.0
+    },
+    {
+      "case": "real_c",
+      "policy": "THR",
+      "energy_kwh": 13.782297,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 454007596.0
+    },
+    {
+      "case": "real_c",
+      "policy": "IQR",
+      "energy_kwh": 13.782297,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 454007596.0
+    },
+    {
+      "case": "real_c",
+      "policy": "LR",
+      "energy_kwh": 13.782297,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 454007596.0
+    },
+    {
+      "case": "heavy",
+      "policy": "THR",
+      "energy_kwh": 21.661912,
+      "sampled_nominal_shortfall": 0.0007884682375998793,
+      "saturation": 8.978252616e-06,
+      "migrations": 246,
+      "progress_mi": 1778370286.0
+    },
+    {
+      "case": "heavy",
+      "policy": "IQR",
+      "energy_kwh": 21.155694,
+      "sampled_nominal_shortfall": 0.0022808051164906386,
+      "saturation": 0.0001066557229,
+      "migrations": 299,
+      "progress_mi": 1775594056.0
+    },
+    {
+      "case": "heavy",
+      "policy": "LR",
+      "energy_kwh": 20.800857,
+      "sampled_nominal_shortfall": 0.0011031787358693587,
+      "saturation": 0.0001851037845,
+      "migrations": 124,
+      "progress_mi": 1777912046.0
+    }
+  ],
+  "issued_group_coverage": {
+    "unique_issued_groups": 7125,
+    "upper_bound_misses": 934,
+    "empirical_coverage": 0.8689122807017544,
+    "point_mae_mips": 543.3813333333333,
+    "scope": "Descriptive coverage of issue-selected hypothetical VM groups under fixed membership, deduplicated. Not a nominal confidence guarantee, full-sequence sample or actual post-migration host outcome."
+  },
+  "forecast_scoring_scope": "Issued hypothetical VMgroups under fixed membership, not unbiased operational future-host accuracy. Data provenance is in run.json.",
+  "historical_targets_strictly_before_issue": true,
+  "all_jobs_retained": true
+}

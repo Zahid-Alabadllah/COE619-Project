@@ -45,7 +45,7 @@ def main():
     assert metadata['risk_mode'] in ('current','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
     estimate_points=lambda points:points[0][1] if metadata['risk_mode'].startswith('persistence_') else trend(points)
     inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
-    past=[];group_scores=[];max_difference=0.;last_group={}
+    group_scores={};max_difference=0.;last_group={}
     for line in gzip.open(args.run/'simulation.log.gz','rt'):
         if line.startswith('CASE_START '):
             state=fields(line);case=state['scenario'];policy=state['policy'];observations=defaultdict(list);last_group={}
@@ -100,7 +100,10 @@ def main():
             last_group[p['host'],p['time']]=(ids,bound);counts['group_guards']+=1
             if time+300<86400:
                 actual=sum(capacities[v]*inputs[v][int((time+300)//300)%288]/100 for v in ids)
-                group_scores.append((point,actual,bound))
+                key=(case,policy,time,tuple(ids))
+                if key in group_scores:
+                    for before,after in zip(group_scores[key],(point,actual,bound)):near(before,after,'repeated group estimate')
+                group_scores[key]=(point,actual,bound)
         elif line.startswith('CAPACITY_RISK '):
             p=fields(line)
             assert (p['warning']=='true')==(float(p['forecast'])>.99)
@@ -135,8 +138,13 @@ def main():
         old=list(csv.DictReader((args.control/'experiments.csv').open()));assert len(old)==len(rows)
         for before,after in zip(old,rows):
             if after['policy']!='LR':assert before==after,'Reactive baselines changed across arms'
-    result=dict(counts=counts,max_trend_replay_difference=max_difference,metrics=metrics,
-        forecast_scoring_scope='Issued hypothetical VMgroups under fixed membership; reused inputs, not fresh validation or operational future-host accuracy.',
+    scored=list(group_scores.values())
+    coverage=dict(unique_issued_groups=len(scored),upper_bound_misses=sum(actual>bound+1e-7 for _,actual,bound in scored),
+        empirical_coverage=sum(actual<=bound+1e-7 for _,actual,bound in scored)/len(scored) if scored else None,
+        point_mae_mips=sum(abs(actual-point) for point,actual,_ in scored)/len(scored) if scored else None,
+        scope='Descriptive coverage of issue-selected hypothetical VM groups under fixed membership, deduplicated. Not a nominal confidence guarantee, full-sequence sample or actual post-migration host outcome.')
+    result=dict(counts=counts,max_trend_replay_difference=max_difference,metrics=metrics,issued_group_coverage=coverage,
+        forecast_scoring_scope='Issued hypothetical VMgroups under fixed membership, not unbiased operational future-host accuracy. Data provenance is in run.json.',
         historical_targets_strictly_before_issue=True,all_jobs_retained=True)
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=counts,max_difference=max_difference),indent=2))

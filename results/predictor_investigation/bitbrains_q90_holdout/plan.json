@@ -1,0 +1,24 @@
+{
+  "declared_utc": "2026-11-29T09:17:55.127314+00:00",
+  "scope": "First simulation/forecast-outcome use of disjoint VM block from previously examined provider, not a new provider. All predictor and physical settings frozen before reading cohort.",
+  "source": "https://atlarge-research.com/gwa-t-12/",
+  "archive_sha256": "11313f528a0cbcbe57e63162f8ae5a41a9c7e7c1a79872e294ff3c5bbaa2e671",
+  "skip_numeric_files": 640,
+  "inspection_limit": 128,
+  "selection": "First76eligiblefileswithin numericIDs641..768, earliest common complete UTCday, file order/completeness only. No CPU-level selection or stress scaling.",
+  "primary_candidate": "trend_q90: same OLS10+empirical90thpercentile,last20/min10,99percentrisklimit,300secondhorizon.",
+  "controls": "current99 and persistence_q90, plus THR80/IQR repeated in each batch; exact86400window,2:1nominalCPUsharing,allotherresourceshard.",
+  "groups": "Consecutive20/20/20/16VMs. Legacyreal_a/real_b/real_c/heavy configuration slots map to provider groupsA/B/C/D; heavy is NOT a high-load selection. Repeated syntheticdiurnal is a compatibility control, not newvalidation.",
+  "metrics": "Allcases:energy,shortfall,saturation,migrations,progress;fullcausalreplay,power/placement,unchangedreactivebaselines. No retuning after outcomes. No claimofuniversalenergywin.",
+  "frozen_source_sha256": {
+    "scripts/research/prepare_bitbrains_simulation.py": "ffdde46aa828d61383ea8eb49302ce994a5cc8fce31a6cd84b43f634c2cdbf7b",
+    "scripts/research/validate_bitbrains.py": "c7d6ffb319a206835ff1257afc39d110490e504ec47ba323fb90cc13ff6b8390",
+    "scripts/research/UnderloadReservationPlanner.java": "5fa9a628770065364e969aa26cfadfb21eb1cd7d09c5e90449f5da12130006ec",
+    "scripts/research/ResearchRiskPolicy.java": "9a220dabced311de8b3c78d113857315179415456a91f209799e22441ce1c2de",
+    "scripts/research/FluidVmScheduler.java": "5bc7620d91b3124c64ae0a457b2f7f4cd41006c5bbb58857d3784c2a21202273",
+    "scripts/research/FluidHost.java": "6fae266c7eccf6b5d301c57a7cf5753546a1fb46f7e9c4ac9c1425634e5b494d",
+    "scripts/research/FluidDatacenter.java": "9e635bd6b78e9078e419c485fb182a13bbc609c7647a43f7fd1f2a9b8010bd0d",
+    "scripts/framework/MutableMigrationMapPatch.java": "bf4f13f933ab37a8551622d9bfbab27e62f485646782ab6fa960a8be2fc6caab",
+    "src/main/java/kfupm/coe619/ConsolidationExperiment.java": "7195044fc9b52859041c7e7a6ac3d2bc6449364d26881e6fe920ecb1fa51532b"
+  }
+}

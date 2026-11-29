@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory=$true)][ValidatePattern('^2011[0-9]{4}$')][string]$Day,
+    [Parameter(Mandatory=$true)][ValidatePattern('^20[0-9]{6}$')][string]$Day,
     [ValidateSet('online','half','control','online_guard','mean_guard','robust_guard')][string]$Model = 'online',
     [string]$Label = '',
     [switch]$StablePlanning,
@@ -122,6 +122,9 @@ try {
         cpu_observation_stage=$(if($FluidCpu){'after_completed_host_updates'}else{'legacy_clock_listener'})
         overload_signal=$(if($FluidCpu){'unconstrained_executing_vm_cpu_demand'}else{'allocated_cpu'})
         workload_manifests=$WorkloadManifests
+        workload_provenance_file="$root/provenance.json"
+        workload_provenance_sha256=(Get-FileHash -LiteralPath "$root/provenance.json" -Algorithm SHA256).Hash
+        case_labels=(Get-Content -LiteralPath "$root/provenance.json" -Raw | ConvertFrom-Json).case_labels
         predictive_underload_admission=$PredictiveUnderloadAdmission.IsPresent
         metric_audit=$AuditMetrics.IsPresent
         nominal_cpu_audit=$AuditCpuDemand.IsPresent
@@ -148,6 +151,12 @@ try {
         $summaryPath="$output/summary.md"
         $summaryText=Get-Content -LiteralPath $summaryPath -Raw
         Set-Content -LiteralPath $summaryPath -Value ("NON-CAUSAL ORACLE DIAGNOSTIC. LR rows use actual future trace values, not a usable predictor or valid predictive superiority result.`n`n"+$summaryText) -Encoding utf8
+    }
+    $provenance=Get-Content -LiteralPath "$root/provenance.json" -Raw | ConvertFrom-Json
+    if($provenance.kind -eq 'bitbrains_fluid_simulation') {
+        $summaryPath="$output/summary.md"
+        $summaryText=Get-Content -LiteralPath $summaryPath -Raw
+        Set-Content -LiteralPath $summaryPath -Value ("BITBRAINS VM COHORT: real_a/b/c/heavy are fixed configuration slots, not PlanetLab or heavy-load selections. 'heavy' is provider groupD. Diurnal repeats the old synthetic control.`n`n"+$summaryText) -Encoding utf8
     }
     Write-Output "Completed $Day $Label; frozen report and CSV verified"
 } finally {
