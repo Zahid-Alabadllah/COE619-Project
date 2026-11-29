@@ -89,6 +89,33 @@ In `fluid_oracle_window_diagnostic`, the heavy oracle row uses 19.152267 kWh ver
 
 This demonstrates useful ideal-information headroom in the setup. It does not prove an implementable predictor can infer those future values. The causal trend-buffer result remains 21.286396 kWh on heavy load and does not beat IQR there. Next work should target the gap between causal forecasts and this explicitly labeled diagnostic, especially inaccurate warnings and destination choices, while retaining the independent-cohort failure. Never put an oracle row in a presentation as the project's predictive-policy result.
 
+## One margin sensitivity: promising operating point, not universal dominance
+
+The empirical 90th-percentile margin replaces the largest recent underprediction with the nearest-rank 90th percentile. With twenty errors this ignores the two largest. OLS, history length, current 99% trigger, destination guard and all physical rules remain unchanged. This single exploratory choice is not a confidence guarantee, a service standard or an optimized quantile. No quantile grid was searched.
+
+| Heavy input | Policy | Energy kWh | Sampled shortfall % | Migrations |
+|---|---|---:|---:|---:|
+| 20110420 | THR | 21.661912 | 0.078847 | 246 |
+| 20110420 | IQR | 21.155694 | 0.228081 | 299 |
+| 20110420 | Trend + empirical margin | 20.800857 | 0.110318 | 124 |
+| 20110409 | THR | 24.609028 | 0.044269 | 362 |
+| 20110409 | IQR | 22.821098 | 0.188441 | 201 |
+| 20110409 | Trend + empirical margin | 22.371754 | 0.136395 | 82 |
+
+The candidate uses 1.68% and 1.97% less energy than IQR and has lower sampled shortfall, but higher saturation. It also uses less energy and makes fewer moves than THR, with greater shortfall. On day/night it uses 8.284303 kWh and ten moves, but sampled shortfall rises to 0.016422%, worse than both baselines. Quiet real cases tie. All inputs are reused development data.
+
+The same-margin persistence ablation uses 20.994870/22.340427 kWh on the two heavy inputs. Trend therefore reduces energy on the first but slightly increases it on the second, while reducing sampled shortfall and migrations on both. Forecast contribution is mixed; do not attribute the entire saving versus THR/IQR to forecasting. The four new batches have 60 policy runs, 120 zero power checks and 60 clean final placements. Independent OLS/quantile calculations replay exactly and THR/IQR controls are unchanged.
+
+A simple mean of the last ten readings was also tested offline on all examined inputs, without changing Java. It improves error on the real PlanetLab groups but worsens day/night and the examined Bitbrains cohort (MAE 0.537226/0.976916 points versus persistence 0.239139/0.414365). It was not promoted as a general solution.
+
+### Measurement and baseline qualifications
+
+An offered-work audit integrates each held trace from the cloudlet's real start to the exact end and compares that offered MI with framework job progress. The signed gap includes migration, contention and numerical/discretization effects. It is our diagnostic, not published PDM or a universal SLA definition. Across 135 checked runs, 29 aggregate gaps are slightly negative; the largest excess is 0.000373% of offered work. Individual VM excesses are retained rather than clipped. This exposes a small numerical floor and prevents treating the simulation counters as exact physical loss.
+
+In heavy oracle output, sampled shortfall is zero but the offered-work gap is 0.017430%. Zero sampled shortfall therefore does not mean zero loss. Candidate heavy offered-work gaps are 0.108532%/0.139536%, versus IQR 0.238767%/0.193834%, with the same stated numerical limitations. `offered_work_audit.json` preserves every signed result.
+
+Our IQR baseline computes its spread from all active-host allocated-CPU history entries, with two-entry warmup and 80% fallback. Entries are event-driven, not guaranteed evenly spaced five-minute samples. The fluid study uses raw desired CPU for every policy's current overload check; the IQR history still measures delivered utilization. These are explicit implementation choices, not a claim to reproduce every detail of Beloglazov and Buyya's evaluation. Baselines remain unchanged in this sensitivity; a future sampling-controlled baseline comparison should be labeled separately.
+
 ## Reproduction and safeguards
 
 Use `scripts/research/run_fluid_checks.ps1` for physical sharing, migration ownership, disk reservation, power-gap and numeric planner fixtures. Use `scripts/research/run_forecast_validation.ps1` with the recorded properties in each run's `run.json` for complete comparisons. `check_run_invariants.py` rejects nonzero power/placement failures; `check_capacity_model.py` independently replays issued trend and group-buffer calculations and checks unchanged THR/IQR controls.

@@ -1,0 +1,8 @@
+{
+  "declared_utc": "2026-11-29T09:10:21.628829+00:00",
+  "purpose": "Test a simpler mean-reversion forecast after OLS failed disjoint-provider generalization. A single model, no window search.",
+  "model": "Mean of latest10CPUobservations including current, same history length asOLS.5minutehorizon. Persistence andOLScomparators.",
+  "scope": "Already examined PlanetLab/daynightandBitbrainscohort; DEVELOPMENT ONLY. No independent claim, Java change or energy claim.",
+  "metrics": "Allcompletefixed4/8VMgroups, finalpartialretained,issue11..286, MAE/RMSE;keepallexceptions.",
+  "source_sha256": "b81b128e20c49fa55b8cdd65875a9f3077d1c2ccee1d756157e31683634e9500"
+}

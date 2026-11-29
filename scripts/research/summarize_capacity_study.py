@@ -8,6 +8,8 @@ code=Path(__file__).resolve().parents[2]
 day=sys.argv[1] if len(sys.argv)>1 else '20110420'
 root=code/'results/predictor_investigation'/f'online_holdout_{day}'
 labels=['fluid_disk_current','fluid_disk_guard','fluid_disk_persistence'] if day=='20110420' else ['fluid_frozen_current','fluid_frozen_guard','fluid_frozen_persistence']
+quantile='--quantile' in sys.argv
+if quantile:labels+=['fluid_q90_development','fluid_persistence_q90_development']
 arms={label:list(csv.DictReader((root/label/'experiments.csv').open())) for label in labels}
 for label in labels:
     checks=json.loads((root/label/'invariants.json').read_text())
@@ -34,6 +36,6 @@ for case in dict.fromkeys(row['scenario'] for row in base):
 result=dict(day=day,rows=summary,reactive_controls_identical=True,all_jobs_retained=True,
     scope='Already inspected inputs; frozen-policy experiment, not fresh independent data.',
     caveats=['Sampled shortfall is not a continuous integral.','Legacy PDM/SLAV/ESV are not valid performance proof.','Energy improvement versus THR/IQR includes shared policy changes; compare forecasting-off arm.'])
-out=code/'results/predictor_investigation/fluid_cpu'/f'comparison_{day}.json'
+out=code/'results/predictor_investigation/fluid_cpu'/f"comparison_{'q90_' if quantile else ''}{day}.json"
 out.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

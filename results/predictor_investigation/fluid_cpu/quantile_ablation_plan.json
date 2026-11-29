@@ -1,0 +1,7 @@
+{
+  "declared_after": "Both q90 trend development batches finished, before running persistence_q90 or selecting a final model.",
+  "purpose": "Check whether the time trend adds value beyond a less conservative risk margin.",
+  "change": "Replace OLS point forecast with current CPU and reconstruct residuals consistently from persistence. Keep the identical empirical90thpercentile20/min10 buffer,99percentlimits,allresources and CPUsharing physics.",
+  "scope": "Allfivecases on reused20110420/20110409. Development ablation, not new independent validation. No quantile search or tuning.",
+  "checks": "Fullcausalreplay,power,placement,exactwindow,alljobsretained;THR/IQRidentical. Report energy/shortfall/saturation/migrations/progress and every exception."
+}

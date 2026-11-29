@@ -1,0 +1,152 @@
+{
+  "counts": {
+    "raw_samples": 72324,
+    "zero_power_checks": 30,
+    "clean_placement_checks": 15,
+    "trend_forecasts": 43443,
+    "group_guards": 7605,
+    "overload_warnings": 23,
+    "destination_rejections": 905
+  },
+  "max_trend_replay_difference": 0.0,
+  "metrics": [
+    {
+      "case": "diurnal",
+      "policy": "THR",
+      "energy_kwh": 9.567684,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 31,
+      "progress_mi": 694809008.0
+    },
+    {
+      "case": "diurnal",
+      "policy": "IQR",
+      "energy_kwh": 9.713187,
+      "sampled_nominal_shortfall": 8.642895837513177e-06,
+      "saturation": 1.693439318e-05,
+      "migrations": 36,
+      "progress_mi": 694793828.0
+    },
+    {
+      "case": "diurnal",
+      "policy": "LR",
+      "energy_kwh": 8.284303,
+      "sampled_nominal_shortfall": 0.0001642150209127543,
+      "saturation": 2.294677871e-05,
+      "migrations": 10,
+      "progress_mi": 694689594.0
+    },
+    {
+      "case": "real_a",
+      "policy": "THR",
+      "energy_kwh": 13.660906,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_a",
+      "policy": "IQR",
+      "energy_kwh": 13.660906,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_a",
+      "policy": "LR",
+      "energy_kwh": 13.660906,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 407393362.0
+    },
+    {
+      "case": "real_b",
+      "policy": "THR",
+      "energy_kwh": 13.488016,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_b",
+      "policy": "IQR",
+      "energy_kwh": 13.488016,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_b",
+      "policy": "LR",
+      "energy_kwh": 13.488016,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 341003684.0
+    },
+    {
+      "case": "real_c",
+      "policy": "THR",
+      "energy_kwh": 13.660406,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "real_c",
+      "policy": "IQR",
+      "energy_kwh": 13.660406,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "real_c",
+      "policy": "LR",
+      "energy_kwh": 13.660406,
+      "sampled_nominal_shortfall": 0.0,
+      "saturation": 0.0,
+      "migrations": 0,
+      "progress_mi": 407201556.0
+    },
+    {
+      "case": "heavy",
+      "policy": "THR",
+      "energy_kwh": 24.609028,
+      "sampled_nominal_shortfall": 0.0004426862122387078,
+      "saturation": 1.48637427e-05,
+      "migrations": 362,
+      "progress_mi": 2011974346.0
+    },
+    {
+      "case": "heavy",
+      "policy": "IQR",
+      "energy_kwh": 22.821098,
+      "sampled_nominal_shortfall": 0.0018844075250701751,
+      "saturation": 9.281659816e-05,
+      "migrations": 201,
+      "progress_mi": 2009017946.0
+    },
+    {
+      "case": "heavy",
+      "policy": "LR",
+      "energy_kwh": 22.371754,
+      "sampled_nominal_shortfall": 0.0013639521133841262,
+      "saturation": 0.0008479596548,
+      "migrations": 82,
+      "progress_mi": 2010110928.0
+    }
+  ],
+  "forecast_scoring_scope": "Issued hypothetical VMgroups under fixed membership; reused inputs, not fresh validation or operational future-host accuracy.",
+  "historical_targets_strictly_before_issue": true,
+  "all_jobs_retained": true
+}

@@ -42,8 +42,8 @@ def main():
     rows=list(csv.DictReader((args.run/'experiments.csv').open()))
     metadata=json.loads((args.run/'run.json').read_text(encoding='utf-8-sig'))
     assert metadata['fluid_cpu'] and metadata['observation_mode']=='synchronous_exact_window'
-    assert metadata['risk_mode'] in ('current','trend','trend_guard','persistence_guard'),'Unsupported model replay'
-    estimate_points=lambda points:points[0][1] if metadata['risk_mode']=='persistence_guard' else trend(points)
+    assert metadata['risk_mode'] in ('current','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
+    estimate_points=lambda points:points[0][1] if metadata['risk_mode'].startswith('persistence_') else trend(points)
     inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
     past=[];group_scores=[];max_difference=0.;last_group={}
     for line in gzip.open(args.run/'simulation.log.gz','rt'):
@@ -75,7 +75,7 @@ def main():
             for vm in ids:
                 value=inputs[vm][int(time//300)%288]/100
                 point+=capacities[vm]*estimate_points(window(observations[vm],time,value))
-            margin=0.;pairs=0;newest=None
+            margin=0.;pairs=0;newest=None;residuals=[]
             reference=observations[ids[0]]
             for target,_ in reversed(reference):
                 if pairs>=20:break
@@ -89,8 +89,9 @@ def main():
                     estimate=estimate_points(window(history[:i],previous[0],previous[1]))
                     error+=capacities[vm]*(history[i][1]-estimate)
                 if available:
-                    margin=max(margin,error);pairs+=1
+                    residuals.append(error);margin=max(margin,error);pairs+=1
                     if newest is None:newest=target
+            if pairs>=10 and metadata['risk_mode'].endswith('_q90'):margin=max(0,sorted(residuals)[math.ceil(.9*pairs)-1])
             if pairs<10:margin=0.
             bound=min(sum(capacities[v] for v in ids),point+margin)
             near(float(p['point']),point,'group point');near(float(p['margin']),margin,'past-error margin')
@@ -113,7 +114,7 @@ def main():
             for key in ('repeatedEntries','crossHostWithoutMigration','wrongHost','overCapacity','missingUnfinished','residentNotCreated'):assert f'{key}=0' in line
             counts['clean_placement_checks']+=1
     assert counts['zero_power_checks']==2*len(rows) and counts['clean_placement_checks']==len(rows)
-    if metadata['risk_mode'] in ('trend_guard','persistence_guard'):assert counts['group_guards']>0
+    if metadata['risk_mode'] in ('trend_guard','trend_q90','persistence_guard','persistence_q90'):assert counts['group_guards']>0
     assert all(float(row['end_time_s'])==86400 and row['vms']==row['vms_created'] and row['cloudlets_finished']=='0' for row in rows)
     metrics=[]
     for row in rows:

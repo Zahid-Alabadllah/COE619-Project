@@ -11,7 +11,7 @@ param(
     [switch]$EarlySourceForecast,
     [switch]$GlobalPacking,
     [switch]$FluidCpu,
-    [ValidateSet('','current','robust','trend','trend_guard','persistence_guard','oracle_diagnostic')][string]$RiskMode='',
+    [ValidateSet('','current','robust','trend','trend_guard','trend_q90','persistence_guard','persistence_q90','oracle_diagnostic')][string]$RiskMode='',
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",

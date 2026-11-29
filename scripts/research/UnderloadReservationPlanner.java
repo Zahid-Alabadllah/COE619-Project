@@ -86,7 +86,7 @@ public final class UnderloadReservationPlanner {
         if(System.getProperty("coe619.riskMode","").equals("oracle_diagnostic"))
             return ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock()+300<86400
                 ?host.getSimulation().clock()+300:host.getSimulation().clock());
-        if(System.getProperty("coe619.riskMode","").equals("persistence_guard"))
+        if(System.getProperty("coe619.riskMode","").startsWith("persistence_"))
             return ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
         if(System.getProperty("coe619.riskMode","").startsWith("trend")) {
             double now=host.getSimulation().clock();
@@ -111,7 +111,7 @@ public final class UnderloadReservationPlanner {
         return learners.computeIfAbsent(vm,ignored->new VmForecast()).forecast(vm,host.getSimulation().clock());
     }
     private static double pastTrend(List<ConsolidationExperiment.VmDemandPoint> points,int issueIndex) {
-        if(System.getProperty("coe619.riskMode","").equals("persistence_guard"))return points.get(issueIndex).fraction();
+        if(System.getProperty("coe619.riskMode","").startsWith("persistence_"))return points.get(issueIndex).fraction();
         var latest=points.get(issueIndex);List<ConsolidationExperiment.VmDemandPoint> window=new ArrayList<>();window.add(latest);
         for(int i=issueIndex-1;i>=0 && window.size()<10;i--)
             if(window.get(window.size()-1).time()-points.get(i).time()>=300-1e-6)window.add(points.get(i));
@@ -123,7 +123,8 @@ public final class UnderloadReservationPlanner {
     public static double groupRiskForecast(Host host,Collection<Vm> members) {
         List<Vm> ordered=members.stream().distinct().sorted(Comparator.comparingLong(Vm::getId)).toList();
         double point=0,nominal=0;for(Vm vm:ordered){point+=riskForecast(vm,host);nominal+=vm.getTotalMipsCapacity();}
-        if(!Set.of("trend_guard","persistence_guard").contains(System.getProperty("coe619.riskMode","")) || ordered.isEmpty())return point;
+        if(!Set.of("trend_guard","persistence_guard","trend_q90","persistence_q90").contains(System.getProperty("coe619.riskMode","")) || ordered.isEmpty())return point;
+        List<Double> residuals=new ArrayList<>();
         List<List<ConsolidationExperiment.VmDemandPoint>> histories=ordered.stream().map(ConsolidationExperiment::vmDemandObservations).toList();
         double now=host.getSimulation().clock(),margin=0,newest=Double.NaN;int count=0;
         var reference=histories.get(0);
@@ -136,7 +137,11 @@ public final class UnderloadReservationPlanner {
                 if(match<1 || Math.abs(points.get(match).time()-points.get(match-1).time()-300)>1){available=false;break;}
                 error+=ordered.get(v).getTotalMipsCapacity()*(points.get(match).fraction()-pastTrend(points,match-1));
             }
-            if(available){margin=Math.max(margin,error);count++;if(!Double.isFinite(newest))newest=target;}
+            if(available){residuals.add(error);margin=Math.max(margin,error);count++;if(!Double.isFinite(newest))newest=target;}
+        }
+        if(count>=10 && System.getProperty("coe619.riskMode","").endsWith("_q90")) {
+            Collections.sort(residuals);
+            margin=Math.max(0,residuals.get((int)Math.ceil(.90*count)-1));
         }
         if(count<10)margin=0;
         double bound=Math.min(nominal,point+margin);

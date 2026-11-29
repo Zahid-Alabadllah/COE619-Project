@@ -1,0 +1,8 @@
+{
+  "purpose": "One isolated margin-conservatism sensitivity after the ideal-information diagnostic showed useful headroom. No predictor or threshold change.",
+  "inputs": "Already inspected20110420and20110409fivecases. Development sensitivity, not fresh independent validation.",
+  "candidate": "OLS10 unchanged; replace maximum positive group residual by empirical nearest-rank90thpercentile of last20 resolved group residuals, min10. Rank ceil(.90*n), clamp margin to0. At20samples this omits two largest misses. Same current99trigger/future99destinationguard/resources/physics.",
+  "interpretation": "90percent is an exploratory project choice, not a probabilistic guarantee, service standard or a tuned optimum. Report both energy and sampled shortfall even if tradeoff worsens. No further quantile grid or winner-only case selection.",
+  "comparators": "Previously coherent current99, max-buffer trend99, THR80 and IQR. THR/IQR must remain exact across arms.",
+  "checks": "Allfivecasesbothdays, exactwindow/alljobsretained,power/placement,independent fullOLS/residual replay,actualworkprogress. Keep model experimental unless a fair independently validated advantage is shown."
+}
