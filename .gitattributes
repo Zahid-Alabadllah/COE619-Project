@@ -2,6 +2,7 @@
 results/predictor_investigation/bitbrains_capacity_frozen/*_source.py.txt -text
 results/predictor_investigation/bitbrains_q90_holdout/*.source.txt -text whitespace=cr-at-eol
 results/predictor_investigation/fluid_cpu/temporal_v2_sources/*.source.txt -text whitespace=cr-at-eol
+results/predictor_investigation/fluid_cpu/temporal_v2r1_sources/*.source.txt -text whitespace=cr-at-eol
 scripts/research/prepare_bitbrains_simulation.py -text
 scripts/research/validate_capacity_bitbrains.py -text
 scripts/research/evaluate_capacity_selector.py -text

@@ -74,6 +74,10 @@ public final class FluidSchedulerCheck {
             new org.cloudsimplus.selectionpolicies.VmSelectionPolicyMinimumMigrationTime(),.8);
         repairPolicy.setDatacenter(new DatacenterSimple(sim,List.of(host,target)));
         moving.setInMigration(false); // Reproduce restoreAllocation's flag clearing.
+        scheduler.allocatePesForVm(moving);
+        if(!host.getVmsMigratingOut().contains(moving) || !moving.isInMigration())
+            throw new AssertionError("Speculative reallocation cleared a live transfer roster");
+        System.out.println("PASS:speculative resource reallocation preserves a paired live transfer.");
         FluidVmScheduler.restoreTransferFlags(repairPolicy);
         if(!moving.isInMigration())throw new AssertionError("Live transfer flag was not restored");
         System.out.println("PASS:paired source/destination rosters restore an in-flight migration flag.");

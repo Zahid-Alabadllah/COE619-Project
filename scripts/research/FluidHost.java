@@ -20,6 +20,12 @@ public final class FluidHost extends ConsolidationExperiment.MigrationAwareHost 
         return added;
     }
     @Override public boolean removeVmMigratingOut(Vm vm) {
+        if(vm.getHost()==this && getDatacenter().getHostList().stream().anyMatch(h->h.getVmsMigratingIn().contains(vm))) {
+            // Native speculative restoration clears the VM flag before asking
+            // its scheduler to reallocate it. The RAM transfer is still live.
+            vm.setInMigration(true);
+            return false;
+        }
         boolean removed=super.removeVmMigratingOut(vm);
         if(removed)updateProcessing(getSimulation().clock());
         return removed;

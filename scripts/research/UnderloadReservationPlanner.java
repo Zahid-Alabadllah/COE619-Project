@@ -198,7 +198,7 @@ public final class UnderloadReservationPlanner {
         }
         for(var entry:counts.entrySet()) {
             if(entry.getValue()>1 && !entry.getKey().isInMigration())
-                throw new IllegalStateException("VM appears on multiple hosts without migration before planning");
+                throw new IllegalStateException("VM appears on multiple hosts without migration before planning vm="+entry.getKey().getId()+" owner="+entry.getKey().getHost().getId()+" locations="+policy.getDatacenter().getHostList().stream().filter(h->h.getVmList().contains(entry.getKey())).map(h->h.getId()+":in="+h.getVmsMigratingIn().contains(entry.getKey())+":out="+h.getVmsMigratingOut().contains(entry.getKey())).toList());
         }
     }
     private static String physicalState(VmAllocationPolicyMigrationAbstract policy) {
