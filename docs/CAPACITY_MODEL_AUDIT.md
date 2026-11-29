@@ -1,6 +1,6 @@
 # CPU sharing and predictive risk study
 
-**Latest qualification, temporal audit:** a controlled step fixture shows the original fluid workload can apply a new CPU reading retrospectively to elapsed work. At a 300-second rise from 500 to 1,500 MIPS, expected prior work is 149,950 MI but the framework reports 449,750 MI. The demand model must distinguish elapsed-interval execution from current observations. Earlier fluid runs remain historical allocation/power comparisons, not final time-consistent energy/performance validation. Forecast replay and zero-off-host checks alone do not establish that elapsed work was correct. A time-consistent revision is required before promoting the candidate.
+**Latest qualification, temporal audit:** the original fluid workload applied a new CPU reading retrospectively to elapsed work. At a 300-second rise from 500 to 1,500 MIPS, expected prior work is 149,950 MI but the framework reports 449,750 MI. A repaired model now separates elapsed execution from current observations. Six known-integral fixtures and a complete three-policy smoke pass; full comparisons still need rerunning. Earlier fluid runs remain historical allocation/power comparisons, not final time-consistent validation. Forecast replay and zero-off-host checks alone do not establish correct elapsed work.
 
 This is an opt-in research experiment. It is separate from PR2 and the original benchmark. PR2 and `results/experiments.csv` remain historical records.
 
@@ -125,6 +125,16 @@ The next untouched Bitbrains block, files after the first 640, supplied 76 VMs o
 Three provider groups tie with no moves. In provider group C the trend candidate uses 14.558273 kWh and 37 moves, versus THR 14.325328/12 and IQR 14.412689/31. Current99 uses 14.310625/4; same-margin persistence uses 14.573655/41. Sampled shortfall is identical, 0.169162%, across all these policies. This does not confirm the development energy gain. Group D uses the legacy `heavy` configuration slot but was not selected for high CPU load; summaries and metadata explicitly label the provider groups. The repeated synthetic case is not fresh validation.
 
 The identical burst-loss measurement prompted the temporal fixture described at the top. Treat these data as the frozen pre-repair outcome, retain their source/provenance and do not retune the cohort while calling it untouched. The numerical 90% margin also has only 86.89% descriptive coverage on one issue-selected development group set; it is not a 90% guarantee.
+
+## Time-consistent revision
+
+The repair executes each elapsed interval using its previous CPU demand and physical share, then refreshes current state with zero elapsed time. Explicit five-minute trace events wake idle workloads. A migration completion immediately seeds the destination's new interval; otherwise work between arrival and the next periodic tick disappeared. Both source and destination are refreshed at handoff.
+
+For held demand, energy now uses the preceding state over each interval rather than a trapezoid. Continuous offered/delivered MI replaces the five-minute sampled deficit as the primary fluid-study shortfall. The sampled audit remains available as a diagnostic. Runtime checks require offered MI to match the exact trace integral, delivered MI to agree with framework progress within integer-counter rounding, and energy to equal the linear model's active-idle component plus delivered-CPU component. This is a simulation CPU-work deficit, not a published SLA formula or application latency guarantee. The simplified power model still excludes separate network/copy energy.
+
+Known-integral tests cover rising/falling CPU, contention, wake-up from zero CPU, a fixed migration penalty and a real ownership transfer. All pass. A full day/night smoke with all three policies also passes independent work/energy reconciliation. The original non-fluid default's fifteen rows remain exactly unchanged. Persistent full-day jobs are the validated scope; mixed-job fluid runs are blocked pending separate validation.
+
+Full repaired comparisons will use the already examined inputs with every policy under the same revision. These are repair reruns, not fresh holdouts. Do not compare old and repaired numbers as a model-only improvement.
 
 ## Reproduction and safeguards
 

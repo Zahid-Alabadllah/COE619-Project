@@ -12,7 +12,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Patch tool compilation failed" }
     if ($ReadOnlyUnderload) {
         $researchCp = "target/meeting-build/classes;" + (Get-Content target/meeting-build/classpath.txt -Raw).Trim()
-        & javac --release 17 -cp $researchCp -d target/meeting-build/classes scripts/research/UnderloadReservationPlanner.java scripts/research/ResearchRiskPolicy.java scripts/research/FluidVmScheduler.java scripts/research/FluidHost.java scripts/research/FluidDatacenter.java
+        & javac --release 17 -cp $researchCp -d target/meeting-build/classes scripts/research/UnderloadReservationPlanner.java scripts/research/ResearchRiskPolicy.java scripts/research/FluidVmScheduler.java scripts/research/FluidHost.java scripts/research/FluidDatacenter.java scripts/research/FluidCpuModel.java
         if ($LASTEXITCODE -ne 0) { throw 'Research reservation planner compilation failed' }
     }
     & java -cp "target/framework-patch;$asmJar" MutableMigrationMapPatch $simJar target/meeting-build/classes $StablePlanning.IsPresent.ToString().ToLowerInvariant() $ReadOnlyUnderload.IsPresent.ToString().ToLowerInvariant() $FluidCpu.IsPresent.ToString().ToLowerInvariant()

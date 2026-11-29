@@ -36,7 +36,7 @@ public final class FluidVmScheduler extends VmSchedulerTimeShared {
         for(var execution:vm.getCloudletScheduler().getCloudletExecList()) {
             Cloudlet job=execution.getCloudlet();
             var model=job.getUtilizationModelCpu();
-            double perPe=model.getUtilization(time);
+            double perPe=model instanceof FluidCpuModel held?held.desiredAt(time):model.getUtilization(time);
             if(model.getUnit()!=UtilizationModel.Unit.ABSOLUTE)perPe*=vm.getMips();
             sum+=perPe*job.getPesNumber();
         }

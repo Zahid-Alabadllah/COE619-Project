@@ -1,0 +1,8 @@
+{
+  "motivation": "Controlled CPU step proves legacy fluid workload retrospectively used current demand for elapsed execution. Prior gains remain provisional.",
+  "repair": "Retain previous interval CPU share and per-cloudlet demand while executing elapsed time; zero-time refresh to current CPU afterward. Force updates at every300secondtraceboundary, including zero-load periods. Refresh cached share immediately when outgoing migration penalty begins/ends.",
+  "accounting": "Continuous host offered/delivered MI ledgers, independent exact held-trace offered integral and framework-progress rounding checks. Piecewise-constant left-state power integration, checked against175Wactiveidle plus75/8000JperdeliveredMI. Same simple useful-work power convention, no extra network energy.",
+  "scope": "Persistent1e9MIperPE jobs, exactly86400seconds; MixedJobs not yet validated. Default nonfluid benchmark and PR2 unchanged. Model settings remain current99/trendq90/persistenceq90,THR80/IQR.",
+  "tests": "Known integrals for rising/falling CPU, contention, zero-CPU wakeup and100second migration penalty; existing resource/ownership/roster/power fixtures. Allmustpass beforefullcomparisons.",
+  "evaluation": "First diurnal smoke, then allfivecases on previously examined20110420/20110409andBitbrains20130813. Physics-repair reruns are NOT fresh holdout validation. Allpolicyarms under identical revisedphysics; do notcompare old andnewnumbers as model-only gains."
+}

@@ -501,7 +501,7 @@ public final class ConsolidationExperiment {
                 final double uCurr = curr.active() ? HostCpuUtilization.fractionOfCapacity(host, curr) : uPrev;
                 final double uEnd = boundedWindow && curr.time() > config.durationSeconds()
                     ? uPrev + (uCurr - uPrev) * dt / (curr.time() - prev.time()) : uCurr;
-                double averageUtilization=(uPrev+uEnd)/2.0;
+                double averageUtilization=Boolean.getBoolean("coe619.fluidCpu")?uPrev:(uPrev+uEnd)/2.0;
                 if(averageUtilization>1+1e-9)throw new IllegalStateException("Recorded CPU work exceeded physical capacity: "+averageUtilization);
                 energy += host.getPowerModel().getPower(Math.min(1,averageUtilization)) * dt;
                 active += dt;
@@ -538,7 +538,28 @@ public final class ConsolidationExperiment {
         final double pdm = pdmVms > 0 ? pdmSum / pdmVms : 0;
         final double slav = slatah * pdm;
         final double energyKwh = energy / 3_600_000.0;
-        final double unmet = demandMipsSeconds > 0 ? unmetMipsSeconds / demandMipsSeconds : 0;
+        double unmet = demandMipsSeconds > 0 ? unmetMipsSeconds / demandMipsSeconds : 0;
+        if(Boolean.getBoolean("coe619.fluidCpu")) {
+            double offered=0,delivered=0;long slices=0;
+            for(Host host:hosts)try {
+                offered+=(Double)host.getClass().getMethod("getOfferedMi").invoke(host);
+                delivered+=(Double)host.getClass().getMethod("getDeliveredMi").invoke(host);
+                slices+=(Long)host.getClass().getMethod("getPositiveSlices").invoke(host);
+            } catch(ReflectiveOperationException ex){throw new IllegalStateException("Missing elapsed-work accounting",ex);}
+            if(delivered>offered+Math.max(1e-6,offered*1e-12))throw new IllegalStateException("Delivered CPU exceeds offered work");
+            double exactOffered=0,progress=0;
+            for(Cloudlet job:cloudlets)try {
+                if(job.getStatus()!=Cloudlet.Status.INEXEC)throw new IllegalStateException("Temporal study requires persistent executing jobs");
+                exactOffered+=(Double)job.getUtilizationModelCpu().getClass().getMethod("offeredBetween",double.class,double.class).invoke(job.getUtilizationModelCpu(),job.getExecStartTime(),config.durationSeconds())*job.getPesNumber();
+                progress+=job.getFinishedLengthSoFar()*job.getPesNumber();
+            } catch(ReflectiveOperationException ex){throw new IllegalStateException("Missing offered-work integral",ex);}
+            if(Math.abs(offered-exactOffered)>Math.max(.01,exactOffered*1e-10))throw new IllegalStateException("Unaccounted CPU interval: offered="+offered+" exact="+exactOffered);
+            if(Math.abs(progress-delivered)>4.*slices+.01)throw new IllegalStateException("Job progress and delivered CPU disagree");
+            unmet=offered>0?Math.max(0,offered-delivered)/offered:0;
+            double energyFromWork=175*activeSeconds+75*delivered/(HOST_PES*(double)HOST_MIPS);
+            if(Math.abs(energy-energyFromWork)>.1)throw new IllegalStateException("Energy and elapsed CPU work disagree: energy="+energy+" fromWork="+energyFromWork);
+            System.out.printf(Locale.ROOT,"FLUID_WORK_AUDIT scenario=%s policy=%s offeredMI=%s deliveredMI=%s shortfall=%s positiveSlices=%d roundingBoundMI=%s energyFromWorkJ=%s exactOfferedMI=%s progressMI=%s%n",config.scenario(),config.policy(),offered,delivered,unmet,slices,4.*slices,energyFromWork,exactOffered,progress);
+        }
 
         long predictions = 0;
         long triggers = 0;
@@ -724,9 +745,8 @@ public final class ConsolidationExperiment {
                 try {held=java.util.Arrays.stream(Files.readString(trace).trim().split("\\s+")).mapToDouble(Double::parseDouble).map(v->v*VM_MIPS/100).toArray();}
                 catch(IOException ex){throw new IllegalStateException("Cannot read held workload",ex);}
                 if(held.length!=288 || java.util.Arrays.stream(held).anyMatch(v->v<0 || v>VM_MIPS))throw new IllegalStateException("Invalid held CPU trace");
-                c.setUtilizationModelCpu(new org.cloudsimplus.utilizationmodels.UtilizationModelAbstract(org.cloudsimplus.utilizationmodels.UtilizationModel.Unit.ABSOLUTE) {
-                    @Override protected double getUtilizationInternal(double time){return held[(int)(Math.floor(time/SCHEDULING_INTERVAL)%held.length)];}
-                });
+                try {c.setUtilizationModelCpu((org.cloudsimplus.utilizationmodels.UtilizationModel)Class.forName("kfupm.coe619.FluidCpuModel").getConstructor(double[].class).newInstance((Object)held));}
+                catch(ReflectiveOperationException ex){throw new IllegalStateException("Prepare the time-consistent research CPU model",ex);}
             }
             list.add(c);
         }

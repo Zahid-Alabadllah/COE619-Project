@@ -40,6 +40,7 @@ if ($VmGroupAdmission -and (!$UnderloadDemandSources -or !$CollectVmDemand -or $
 if ($EarlySourceForecast -and (!$UnderloadDemandSources -or !$CollectVmDemand -or $VmGroupAdmission)) { throw 'Early source forecast needs current-demand controls and VM history, with no destination forecast veto' }
 if ($GlobalPacking -and !$UnderloadDemandAdmission) {throw 'Global packing needs numeric demand admission'}
 if ($FluidCpu -and (!$ReadOnlyUnderload -or !$GlobalPacking -or !$AuditCpuDemand)) {throw 'Fluid study requires numeric/global packing and nominal CPU audit'}
+if ($FluidCpu -and (!$ExactWindow -or !$FullDay -or $MixedJobs)) {throw 'Time-consistent fluid study currently requires persistent full-day jobs and ExactWindow; MixedJobs is not validated'}
 if ($RiskMode -and (!$GlobalPacking -or !$CollectVmDemand -or $EarlySourceForecast -or $VmGroupAdmission)) {throw 'Risk comparison requires global current-demand packing and VM observations only'}
 if ($PredictiveUnderloadAdmission -and (!$UnderloadDemandAdmission -or $Model -ne 'robust_guard')) { throw 'Predictive admission requires robust_guard and demand admission' }
 $codeRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -117,8 +118,10 @@ try {
         global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){.99}else{$null})
         forecast_is_causal=($RiskMode -ne 'oracle_diagnostic')
         fluid_cpu=$FluidCpu.IsPresent; nominal_cpu_overcommit=$(if($FluidCpu){2}else{1})
+        fluid_model_revision=$(if($FluidCpu){'time_consistent_v2'}else{$null})
+        energy_integration=$(if($FluidCpu){'left_piecewise_constant'}else{'legacy_trapezoidal'})
         trace_interpretation=$(if($FluidCpu){'zero_order_hold_300s_absolute_mips'}else{'framework_planetlab_midpoint'})
-        shortfall_definition=$(if($FluidCpu){'sampled_nominal_raw_demand_minus_delivered_work'}else{'legacy_requested_api_minus_vm_allocation'})
+        shortfall_definition=$(if($FluidCpu){'continuous_held_trace_offered_minus_delivered_cpu_work'}else{'legacy_requested_api_minus_vm_allocation'})
         cpu_observation_stage=$(if($FluidCpu){'after_completed_host_updates'}else{'legacy_clock_listener'})
         overload_signal=$(if($FluidCpu){'unconstrained_executing_vm_cpu_demand'}else{'allocated_cpu'})
         workload_manifests=$WorkloadManifests
@@ -150,13 +153,13 @@ try {
     if($RiskMode -eq 'oracle_diagnostic') {
         $summaryPath="$output/summary.md"
         $summaryText=Get-Content -LiteralPath $summaryPath -Raw
-        Set-Content -LiteralPath $summaryPath -Value ("NON-CAUSAL ORACLE DIAGNOSTIC. LR rows use actual future trace values, not a usable predictor or valid predictive superiority result.`n`n"+$summaryText) -Encoding utf8
+        Set-Content -LiteralPath $summaryPath -Value ("NON-CAUSAL ORACLE DIAGNOSTIC. LR rows use actual future trace values, not a usable predictor or valid predictive superiority result.`n`n"+$summaryText.TrimEnd()+"`n") -Encoding utf8 -NoNewline
     }
     $provenance=Get-Content -LiteralPath "$root/provenance.json" -Raw | ConvertFrom-Json
     if($provenance.kind -eq 'bitbrains_fluid_simulation') {
         $summaryPath="$output/summary.md"
         $summaryText=Get-Content -LiteralPath $summaryPath -Raw
-        Set-Content -LiteralPath $summaryPath -Value ("BITBRAINS VM COHORT: real_a/b/c/heavy are fixed configuration slots, not PlanetLab or heavy-load selections. 'heavy' is provider groupD. Diurnal repeats the old synthetic control.`n`n"+$summaryText) -Encoding utf8
+        Set-Content -LiteralPath $summaryPath -Value ("BITBRAINS VM COHORT: real_a/b/c/heavy are fixed configuration slots, not PlanetLab or heavy-load selections. 'heavy' is provider groupD. Diurnal repeats the old synthetic control.`n`n"+$summaryText.TrimEnd()+"`n") -Encoding utf8 -NoNewline
     }
     Write-Output "Completed $Day $Label; frozen report and CSV verified"
 } finally {

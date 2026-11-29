@@ -1,0 +1,8 @@
+{
+  "temporal_v2_binding_diagnostic": "PRELIMINARY/INVALID: before immediate destination interval seed; failed exact offered-work audit",
+  "temporal_v2_boundary_diagnostic": "PRELIMINARY/INVALID: before immediate destination interval seed; failed exact offered-work audit",
+  "temporal_v2_cache_diagnostic": "PRELIMINARY/INVALID: before immediate destination interval seed; failed exact offered-work audit",
+  "temporal_v2_current_smoke": "PRELIMINARY/INVALID: before immediate destination interval seed; failed exact offered-work audit",
+  "temporal_v2_handoff_smoke": "PASS independent exact offered/work/energy reconciliation",
+  "temporal_v2_slice_diagnostic": "PRELIMINARY/INVALID: before immediate destination interval seed; failed exact offered-work audit"
+}

@@ -45,7 +45,7 @@ def main():
     assert metadata['risk_mode'] in ('current','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
     estimate_points=lambda points:points[0][1] if metadata['risk_mode'].startswith('persistence_') else trend(points)
     inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
-    group_scores={};max_difference=0.;last_group={}
+    group_scores={};work_ledgers={};max_difference=0.;last_group={}
     for line in gzip.open(args.run/'simulation.log.gz','rt'):
         if line.startswith('CASE_START '):
             state=fields(line);case=state['scenario'];policy=state['policy'];observations=defaultdict(list);last_group={}
@@ -111,6 +111,8 @@ def main():
         elif line.startswith('DESTINATION_RISK '):
             p=fields(line);assert (p['accepted']=='true')==(float(p['forecast'])<=.99)
             counts['destination_rejections']+=p['accepted']=='false'
+        elif line.startswith('FLUID_WORK_AUDIT '):
+            p=fields(line);work_ledgers[p['scenario'],p['policy']]=p
         elif line.startswith(('POWER_AUDIT ','POWER_HISTORY_AUDIT ')):
             assert line.strip().endswith('=0');counts['zero_power_checks']+=1
         elif line.startswith('PLACEMENT_AUDIT '):
@@ -129,11 +131,26 @@ def main():
             assert sample['listener_time']==sample['observation_time']
             raw+=desired*weight;loss+=max(0,desired-delivered)*weight
         computed=loss/raw if raw else 0.
-        near(float(row['unmet_demand']),computed,'sampled nominal shortfall')
+        if metadata.get('fluid_model_revision')!='time_consistent_v2':near(float(row['unmet_demand']),computed,'sampled nominal shortfall')
         vm_rows=list(csv.DictReader((args.run/'metric_audit'/f"{row['scenario']}-{row['policy']}-vms.csv").open()))
+        progress=sum(float(v['progress_mi']) for v in vm_rows)
+        if metadata.get('fluid_model_revision')=='time_consistent_v2':
+            ledger=work_ledgers[row['scenario'],row['policy']]
+            offered=float(ledger['offeredMI']);delivered=float(ledger['deliveredMI'])
+            assert 0<=delivered<=offered+1e-6
+            near(float(row['unmet_demand']),float(ledger['shortfall']),'continuous shortfall')
+            near(float(ledger['shortfall']),(offered-delivered)/offered if offered else 0,'continuous work ratio')
+            exact=0.
+            for v in vm_rows:
+                values=list(map(float,(CODE/v['trace']).read_text().split()));start=float(v['job_start']);end=float(v['observed_end'])
+                exact+=sum(max(0,min(end,(i+1)*300)-max(start,i*300))*value/100*float(v['capacity_mips']) for i,value in enumerate(values))
+            assert abs(exact-offered)<=max(.01,exact*1e-10),('Offered-work integral',exact,offered)
+            assert abs(progress-delivered)<=float(ledger['roundingBoundMI'])+.01,('Framework progress disagrees',progress,delivered)
+            assert abs(float(row['energy_j'])-float(ledger['energyFromWorkJ']))<=.11,'Energy/work mismatch'
+            counts['continuous_work_checks']+=1
         metrics.append(dict(case=row['scenario'],policy=row['policy'],energy_kwh=float(row['energy_kwh']),
             sampled_nominal_shortfall=computed,saturation=float(row['slatah']),migrations=int(row['migrations']),
-            progress_mi=sum(float(v['progress_mi']) for v in vm_rows)))
+            continuous_shortfall=float(row['unmet_demand']) if metadata.get('fluid_model_revision')=='time_consistent_v2' else None,progress_mi=progress))
     if args.control:
         old=list(csv.DictReader((args.control/'experiments.csv').open()));assert len(old)==len(rows)
         for before,after in zip(old,rows):

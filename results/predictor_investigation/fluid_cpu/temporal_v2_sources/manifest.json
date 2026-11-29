@@ -1,0 +1,46 @@
+{
+  "frozen_utc": "2026-11-29T09:59:00.584139+00:00",
+  "purpose": "Freeze repaired physics and existing model settings before full comparison reruns",
+  "files": {
+    "scripts/research/FluidCpuModel.java": {
+      "snapshot": "FluidCpuModel.java.source.txt",
+      "raw_sha256": "bc4bacbfc0721e22e8bb96f6dc4302e9320be6470f68732e731620bf53a88e8b",
+      "lf_normalized_sha256": "bc4bacbfc0721e22e8bb96f6dc4302e9320be6470f68732e731620bf53a88e8b"
+    },
+    "scripts/research/FluidHost.java": {
+      "snapshot": "FluidHost.java.source.txt",
+      "raw_sha256": "cb85c99ec0ed921d70d0f1ffbbbe8e935192dc76e452c159edb9fe2d903c14d7",
+      "lf_normalized_sha256": "cb85c99ec0ed921d70d0f1ffbbbe8e935192dc76e452c159edb9fe2d903c14d7"
+    },
+    "scripts/research/FluidVmScheduler.java": {
+      "snapshot": "FluidVmScheduler.java.source.txt",
+      "raw_sha256": "8fcc8fdb4b35ef119c0c7e5c32a73ea0844f4f7b7dec71318dd780d8e94ed69a",
+      "lf_normalized_sha256": "8fcc8fdb4b35ef119c0c7e5c32a73ea0844f4f7b7dec71318dd780d8e94ed69a"
+    },
+    "scripts/research/FluidDatacenter.java": {
+      "snapshot": "FluidDatacenter.java.source.txt",
+      "raw_sha256": "c779ca83664156587969959bf2de891b1394cd5ec50d9ce2845471dba1a4731f",
+      "lf_normalized_sha256": "c779ca83664156587969959bf2de891b1394cd5ec50d9ce2845471dba1a4731f"
+    },
+    "scripts/research/UnderloadReservationPlanner.java": {
+      "snapshot": "UnderloadReservationPlanner.java.source.txt",
+      "raw_sha256": "5fa9a628770065364e969aa26cfadfb21eb1cd7d09c5e90449f5da12130006ec",
+      "lf_normalized_sha256": "475bd88dd6d27217fb16f569fbc3ec2812535a2c7db6bf11298c30d9280ec327"
+    },
+    "scripts/research/ResearchRiskPolicy.java": {
+      "snapshot": "ResearchRiskPolicy.java.source.txt",
+      "raw_sha256": "9a220dabced311de8b3c78d113857315179415456a91f209799e22441ce1c2de",
+      "lf_normalized_sha256": "9a220dabced311de8b3c78d113857315179415456a91f209799e22441ce1c2de"
+    },
+    "scripts/framework/MutableMigrationMapPatch.java": {
+      "snapshot": "MutableMigrationMapPatch.java.source.txt",
+      "raw_sha256": "bf4f13f933ab37a8551622d9bfbab27e62f485646782ab6fa960a8be2fc6caab",
+      "lf_normalized_sha256": "69f65ca7d1bb86ab5e4d0454df56a08cf3c84a57777dbb3321a70ff34aabcb02"
+    },
+    "src/main/java/kfupm/coe619/ConsolidationExperiment.java": {
+      "snapshot": "ConsolidationExperiment.java.source.txt",
+      "raw_sha256": "40507dc2f84ce6d9beaaf585daa55ff81a24a449c0840d46d4590f311a047872",
+      "lf_normalized_sha256": "d27d3787436719304f95dfd9c94d65dc766fc03a466fdfd3de4aa8872e1a8f2c"
+    }
+  }
+}
