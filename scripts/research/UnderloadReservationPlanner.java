@@ -81,6 +81,11 @@ public final class UnderloadReservationPlanner {
     }
     public static double riskForecast(Vm vm, Host host) {
         if(learnerSimulation!=host.getSimulation()) {learners.clear();learnerSimulation=host.getSimulation();}
+        // Non-causal ideal-information diagnostic, not an optimal-energy bound
+        // or a proposed predictor.
+        if(System.getProperty("coe619.riskMode","").equals("oracle_diagnostic"))
+            return ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock()+300<86400
+                ?host.getSimulation().clock()+300:host.getSimulation().clock());
         if(System.getProperty("coe619.riskMode","").equals("persistence_guard"))
             return ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
         if(System.getProperty("coe619.riskMode","").startsWith("trend")) {

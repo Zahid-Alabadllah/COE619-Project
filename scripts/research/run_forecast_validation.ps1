@@ -11,7 +11,7 @@ param(
     [switch]$EarlySourceForecast,
     [switch]$GlobalPacking,
     [switch]$FluidCpu,
-    [ValidateSet('','current','robust','trend','trend_guard','persistence_guard')][string]$RiskMode='',
+    [ValidateSet('','current','robust','trend','trend_guard','persistence_guard','oracle_diagnostic')][string]$RiskMode='',
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",
@@ -115,6 +115,7 @@ try {
         vm_group_admission=$VmGroupAdmission.IsPresent; collect_vm_demand=$CollectVmDemand.IsPresent
         early_source_forecast=$EarlySourceForecast.IsPresent
         global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){.99}else{$null})
+        forecast_is_causal=($RiskMode -ne 'oracle_diagnostic')
         fluid_cpu=$FluidCpu.IsPresent; nominal_cpu_overcommit=$(if($FluidCpu){2}else{1})
         trace_interpretation=$(if($FluidCpu){'zero_order_hold_300s_absolute_mips'}else{'framework_planetlab_midpoint'})
         shortfall_definition=$(if($FluidCpu){'sampled_nominal_raw_demand_minus_delivered_work'}else{'legacy_requested_api_minus_vm_allocation'})
@@ -143,6 +144,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Log compression failed' }
     & python scripts/research/check_run_invariants.py $output
     if ($LASTEXITCODE -ne 0) { throw 'Research run failed power/placement validation; do not interpret its results' }
+    if($RiskMode -eq 'oracle_diagnostic') {
+        $summaryPath="$output/summary.md"
+        $summaryText=Get-Content -LiteralPath $summaryPath -Raw
+        Set-Content -LiteralPath $summaryPath -Value ("NON-CAUSAL ORACLE DIAGNOSTIC. LR rows use actual future trace values, not a usable predictor or valid predictive superiority result.`n`n"+$summaryText) -Encoding utf8
+    }
     Write-Output "Completed $Day $Label; frozen report and CSV verified"
 } finally {
     $env:JAVA_TOOL_OPTIONS = $priorJavaOptions

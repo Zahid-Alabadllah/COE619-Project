@@ -81,6 +81,14 @@ An offline timing sensitivity then allowed the selector to use the newly complet
 
 The post-outcome error diagnosis finds mean group CPU of 3.65% and 6.93% for the two group sizes, with no target above 99%. In four-VM groups, OLS loses to persistence not only on unchanged readings but also when CPU rises or falls. Ten targets account for about 36% of total OLS absolute error. Therefore the generalization failure cannot be explained merely by exact-flat readings. `error_diagnosis.json` preserves every direction bucket and concentration measure. These future-direction labels are explanatory evaluation labels only, never forecasting inputs. No further model was selected from this diagnosis.
 
+## Ideal-information diagnostic: useful headroom exists
+
+An explicitly **non-causal oracle diagnostic** supplied actual trace demand five minutes ahead, using current demand when that target would fall outside the 24-hour window. It is not a usable predictor, a claimed novel model or an optimal-energy bound. Its purpose is to check whether correct future information could help this policy design before further model changes.
+
+In `fluid_oracle_window_diagnostic`, the heavy oracle row uses 19.152267 kWh versus IQR 21.155694, about 9.47% less energy, with 152 versus 299 migrations. Sampled shortfall is zero versus IQR 0.228081%; this still does not prove zero loss at every instant. Day/night uses 8.211722 kWh with 12 moves and zero sampled shortfall. Quiet real groups tie. All 15 policy runs pass power/placement checks and THR/IQR rows exactly match the coherent current-demand control. The preliminary unbounded-horizon oracle run is superseded.
+
+This demonstrates useful ideal-information headroom in the setup. It does not prove an implementable predictor can infer those future values. The causal trend-buffer result remains 21.286396 kWh on heavy load and does not beat IQR there. Next work should target the gap between causal forecasts and this explicitly labeled diagnostic, especially inaccurate warnings and destination choices, while retaining the independent-cohort failure. Never put an oracle row in a presentation as the project's predictive-policy result.
+
 ## Reproduction and safeguards
 
 Use `scripts/research/run_fluid_checks.ps1` for physical sharing, migration ownership, disk reservation, power-gap and numeric planner fixtures. Use `scripts/research/run_forecast_validation.ps1` with the recorded properties in each run's `run.json` for complete comparisons. `check_run_invariants.py` rejects nonzero power/placement failures; `check_capacity_model.py` independently replays issued trend and group-buffer calculations and checks unchanged THR/IQR controls.

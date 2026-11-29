@@ -1,0 +1,9 @@
+{
+  "oracle_is_causal": false,
+  "diagnostic_only": true,
+  "reactive_baselines_identical": true,
+  "all_jobs_retained": true,
+  "policy_runs": 15,
+  "future_window_bounded": true,
+  "not_an_optimal_energy_bound": true
+}

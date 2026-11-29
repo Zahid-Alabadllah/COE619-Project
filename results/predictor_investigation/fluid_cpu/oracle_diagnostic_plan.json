@@ -1,0 +1,8 @@
+{
+  "purpose": "Determine whether perfect one-step CPU knowledge gives this policy design useful headroom before spending more effort changing predictors.",
+  "scope": "NON-CAUSAL ideal-information diagnostic, not a valid forecast model, not publishable predictive superiority evidence and not the default project policy.",
+  "inputs": "Reused20110420fivecases under coherent fluid_cpu physics, exact24hour window, all jobs retained.",
+  "change": "Replace the predictive point estimate with raw trace demand at issue+300seconds only when the target is strictly inside the24hourwindow; otherwise use current demand. No error buffer. Current99percent hard trigger and same destination future-demand check. All resources, baselines and accounting unchanged. Preliminary unbounded run is superseded by fluid_oracle_window_diagnostic.",
+  "interpretation": "Compare against identical current99, causal trend-buffer, THR80 and IQR. If energy does not improve even here, do not keep changing point predictors expecting this policy to save energy. If it improves, quantify the gap without crediting an oracle as a deployable algorithm.",
+  "safeguards": "Power/placement/migration checks must pass; THR/IQR exact controls; report sampled CPU shortfall and work progress alongside energy. Oracle will intentionally fail causal-forecast validation and must never be described as causal. No new reserved data."
+}
