@@ -1,0 +1,79 @@
+{
+  "scope": "Post-outcome explanatory diagnosis. Future target direction is used only as an evaluation label, never a model input. No parameter changes.",
+  "results": [
+    {
+      "group_size": 4,
+      "samples": 5244,
+      "mean_cpu_percent": 3.645045162495459,
+      "maximum_cpu_percent": 96.72916666666666,
+      "by_observed_direction": {
+        "unchanged": {
+          "n": 421,
+          "mae_pp": {
+            "persistence": 0.0,
+            "trend": 0.04365365236505381,
+            "selector": 0.017576820118387796
+          }
+        },
+        "rising": {
+          "n": 2404,
+          "mae_pp": {
+            "persistence": 0.260907140471149,
+            "trend": 0.431771482931009,
+            "selector": 0.2862944522488512
+          }
+        },
+        "falling": {
+          "n": 2419,
+          "mae_pp": {
+            "persistence": 0.25912638200644705,
+            "trend": 0.34089159049576573,
+            "selector": 0.27351701864232886
+          }
+        }
+      },
+      "top10_absolute_error_share": {
+        "persistence": 0.3253349031420864,
+        "trend": 0.36213642298476373,
+        "selector": 0.3553938616596601
+      }
+    },
+    {
+      "group_size": 8,
+      "samples": 2760,
+      "mean_cpu_percent": 6.925585808741381,
+      "maximum_cpu_percent": 96.72916666666666,
+      "by_observed_direction": {
+        "unchanged": {
+          "n": 49,
+          "mae_pp": {
+            "persistence": 0.0,
+            "trend": 0.03917638483965018,
+            "selector": 0.029080012957563964
+          }
+        },
+        "rising": {
+          "n": 1346,
+          "mae_pp": {
+            "persistence": 0.42497868494803853,
+            "trend": 0.7168418084618862,
+            "selector": 0.47024684819679263
+          }
+        },
+        "falling": {
+          "n": 1365,
+          "mae_pp": {
+            "persistence": 0.4187745511509248,
+            "trend": 0.5791043811194909,
+            "selector": 0.4525578730894662
+          }
+        }
+      },
+      "top10_absolute_error_share": {
+        "persistence": 0.3569842985298938,
+        "trend": 0.3876299724397816,
+        "selector": 0.3853532065558395
+      }
+    }
+  ]
+}

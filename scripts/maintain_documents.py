@@ -66,7 +66,7 @@ def main():
     diagnostics=CODE/'results/predictor_investigation/fluid_cpu/diagnostics'
     if diagnostics.exists():
         candidates += [target/p.name[:-3] for p in diagnostics.glob('*.gz')]
-    candidates += [target/n for n in ('HostSimple.java','Policy.java','DatacenterSimple.java','capacity-comparison.txt','capacity-cross-day.txt')]
+    candidates += [target/n for n in ('HostSimple.java','Policy.java','DatacenterSimple.java','capacity-comparison.txt','capacity-cross-day.txt','capacity-error-diagnosis.txt')]
     candidates += [p for p in (CODE/"docs").rglob("*") if p.is_file() and p.suffix in (".aux",".out",".log",".toc",".fls",".fdb_latexmk")]
     candidates += [CODE/n for n in ("target-demo.log","target-stats.log","fixed-workloads.log","fixed-repeat.log","fixed-stats.log","source-cleanup-verification.log","source-compile-check.log","five-files-check.log")]
     total=0
