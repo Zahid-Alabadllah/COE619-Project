@@ -1,0 +1,486 @@
+{
+  "results": [
+    {
+      "dataset": "20110420_diurnal",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 552,
+              "mae_pp": 3.8609601449275344,
+              "rmse_pp": 4.781325482495957
+            },
+            "trend": {
+              "n": 552,
+              "mae_pp": 3.236503623188404,
+              "rmse_pp": 4.013061717922098
+            },
+            "selector": {
+              "n": 552,
+              "mae_pp": 3.3083333333333336,
+              "rmse_pp": 4.124567634589441
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 276,
+              "mae_pp": 5.470108695652175,
+              "rmse_pp": 6.97090550436058
+            },
+            "trend": {
+              "n": 276,
+              "mae_pp": 4.676630434782608,
+              "rmse_pp": 5.825076886418685
+            },
+            "selector": {
+              "n": 276,
+              "mae_pp": 4.761231884057971,
+              "rmse_pp": 5.979265872192872
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 1888,
+      "vm_forecasts": 2208
+    },
+    {
+      "dataset": "20110420_real_a",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1380,
+              "mae_pp": 4.812500000000015,
+              "rmse_pp": 6.773131995538368
+            },
+            "trend": {
+              "n": 1380,
+              "mae_pp": 4.30478260869565,
+              "rmse_pp": 5.802973896085292
+            },
+            "selector": {
+              "n": 1380,
+              "mae_pp": 4.504794685990338,
+              "rmse_pp": 6.075934270087878
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 828,
+              "mae_pp": 6.668176328502425,
+              "rmse_pp": 8.844729625588254
+            },
+            "trend": {
+              "n": 828,
+              "mae_pp": 5.8708132045088535,
+              "rmse_pp": 7.502418423823021
+            },
+            "selector": {
+              "n": 828,
+              "mae_pp": 6.177355072463766,
+              "rmse_pp": 7.869348311490451
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3482,
+      "vm_forecasts": 5520
+    },
+    {
+      "dataset": "20110420_real_b",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1380,
+              "mae_pp": 4.623188405797105,
+              "rmse_pp": 6.465495094081682
+            },
+            "trend": {
+              "n": 1380,
+              "mae_pp": 4.140036231884059,
+              "rmse_pp": 5.604258772118138
+            },
+            "selector": {
+              "n": 1380,
+              "mae_pp": 4.397995169082125,
+              "rmse_pp": 6.04163856398595
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 828,
+              "mae_pp": 5.799516908212567,
+              "rmse_pp": 8.169864059087002
+            },
+            "trend": {
+              "n": 828,
+              "mae_pp": 5.064432367149764,
+              "rmse_pp": 6.967212073858928
+            },
+            "selector": {
+              "n": 828,
+              "mae_pp": 5.469444444444443,
+              "rmse_pp": 7.601814202766087
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3512,
+      "vm_forecasts": 5520
+    },
+    {
+      "dataset": "20110420_real_c",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1380,
+              "mae_pp": 6.379347826086962,
+              "rmse_pp": 8.716758804622918
+            },
+            "trend": {
+              "n": 1380,
+              "mae_pp": 5.8349758454106215,
+              "rmse_pp": 7.559828706023189
+            },
+            "selector": {
+              "n": 1380,
+              "mae_pp": 5.869710144927534,
+              "rmse_pp": 7.943184167460582
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 828,
+              "mae_pp": 8.472222222222223,
+              "rmse_pp": 11.245107631862574
+            },
+            "trend": {
+              "n": 828,
+              "mae_pp": 7.4539855072463705,
+              "rmse_pp": 9.618908065777793
+            },
+            "selector": {
+              "n": 828,
+              "mae_pp": 7.661714975845413,
+              "rmse_pp": 10.106817849471945
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3493,
+      "vm_forecasts": 5520
+    },
+    {
+      "dataset": "20110420_heavy",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1104,
+              "mae_pp": 8.375679347826084,
+              "rmse_pp": 10.64960652382608
+            },
+            "trend": {
+              "n": 1104,
+              "mae_pp": 7.517738526570048,
+              "rmse_pp": 9.511847073645342
+            },
+            "selector": {
+              "n": 1104,
+              "mae_pp": 7.563632246376821,
+              "rmse_pp": 9.634657187067884
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 552,
+              "mae_pp": 12.070199275362334,
+              "rmse_pp": 15.036410368680494
+            },
+            "trend": {
+              "n": 552,
+              "mae_pp": 10.874547101449284,
+              "rmse_pp": 13.619644587861975
+            },
+            "selector": {
+              "n": 552,
+              "mae_pp": 10.895561594202897,
+              "rmse_pp": 13.679955080129602
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3466,
+      "vm_forecasts": 4416
+    },
+    {
+      "dataset": "20110409_real_a",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1380,
+              "mae_pp": 4.452536231884067,
+              "rmse_pp": 6.1235246670382635
+            },
+            "trend": {
+              "n": 1380,
+              "mae_pp": 3.9055072463768075,
+              "rmse_pp": 5.297977426793629
+            },
+            "selector": {
+              "n": 1380,
+              "mae_pp": 3.9069323671497544,
+              "rmse_pp": 5.429055286543677
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 828,
+              "mae_pp": 6.064009661835757,
+              "rmse_pp": 8.198759405977315
+            },
+            "trend": {
+              "n": 828,
+              "mae_pp": 5.36316425120772,
+              "rmse_pp": 7.017739580074296
+            },
+            "selector": {
+              "n": 828,
+              "mae_pp": 5.341465378421895,
+              "rmse_pp": 7.166016803850307
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 4070,
+      "vm_forecasts": 5520
+    },
+    {
+      "dataset": "20110409_real_b",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1380,
+              "mae_pp": 3.8836956521739183,
+              "rmse_pp": 5.521343632418326
+            },
+            "trend": {
+              "n": 1380,
+              "mae_pp": 3.5206763285024123,
+              "rmse_pp": 4.821264291861698
+            },
+            "selector": {
+              "n": 1380,
+              "mae_pp": 3.5065458937198057,
+              "rmse_pp": 4.895287589070755
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 828,
+              "mae_pp": 5.3737922705314,
+              "rmse_pp": 7.155124257488242
+            },
+            "trend": {
+              "n": 828,
+              "mae_pp": 4.879388083735909,
+              "rmse_pp": 6.2952989110096045
+            },
+            "selector": {
+              "n": 828,
+              "mae_pp": 4.875281803542674,
+              "rmse_pp": 6.439297930428624
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3831,
+      "vm_forecasts": 5520
+    },
+    {
+      "dataset": "20110409_real_c",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1380,
+              "mae_pp": 4.426449275362331,
+              "rmse_pp": 6.454888047839791
+            },
+            "trend": {
+              "n": 1380,
+              "mae_pp": 3.8906159420289934,
+              "rmse_pp": 5.454937100289603
+            },
+            "selector": {
+              "n": 1380,
+              "mae_pp": 4.051654589371975,
+              "rmse_pp": 5.783221034285386
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 828,
+              "mae_pp": 5.73309178743962,
+              "rmse_pp": 8.447631017436981
+            },
+            "trend": {
+              "n": 828,
+              "mae_pp": 4.942411433172306,
+              "rmse_pp": 6.999211744399614
+            },
+            "selector": {
+              "n": 828,
+              "mae_pp": 5.183313204508861,
+              "rmse_pp": 7.5128182419199065
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3740,
+      "vm_forecasts": 5520
+    },
+    {
+      "dataset": "20110409_heavy",
+      "scope": "reused",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 1104,
+              "mae_pp": 8.009737318840575,
+              "rmse_pp": 10.51812994396418
+            },
+            "trend": {
+              "n": 1104,
+              "mae_pp": 7.8503623188405856,
+              "rmse_pp": 10.247398313820597
+            },
+            "selector": {
+              "n": 1104,
+              "mae_pp": 7.496542874396136,
+              "rmse_pp": 9.79765169383807
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 552,
+              "mae_pp": 12.350090579710153,
+              "rmse_pp": 15.337053296000109
+            },
+            "trend": {
+              "n": 552,
+              "mae_pp": 11.75374396135266,
+              "rmse_pp": 14.69730718075728
+            },
+            "selector": {
+              "n": 552,
+              "mae_pp": 11.306310386473438,
+              "rmse_pp": 14.133311133453763
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 3058,
+      "vm_forecasts": 4416
+    },
+    {
+      "dataset": "bitbrains_disjoint_76",
+      "scope": "First-use VM cohort, secondary preregistered model",
+      "rows": [
+        {
+          "group_size_limit": 4,
+          "models": {
+            "persistence": {
+              "n": 5244,
+              "mae_pp": 0.23913948965794038,
+              "rmse_pp": 2.2546603561034955
+            },
+            "trend": {
+              "n": 5244,
+              "mae_pp": 0.35869061594605106,
+              "rmse_pp": 3.229195659423296
+            },
+            "selector": {
+              "n": 5244,
+              "mae_pp": 0.25882711147442355,
+              "rmse_pp": 2.4673680582634474
+            }
+          }
+        },
+        {
+          "group_size_limit": 8,
+          "models": {
+            "persistence": {
+              "n": 2760,
+              "mae_pp": 0.4143654247322725,
+              "rmse_pp": 3.1090340294075807
+            },
+            "trend": {
+              "n": 2760,
+              "mae_pp": 0.6366906511865751,
+              "rmse_pp": 4.451155325878974
+            },
+            "selector": {
+              "n": 2760,
+              "mae_pp": 0.4536661866213494,
+              "rmse_pp": 3.4020948383096794
+            }
+          }
+        }
+      ],
+      "vm_trend_choices": 9194,
+      "vm_forecasts": 20976
+    }
+  ],
+  "strict_past_only": true,
+  "offline_only": true
+}

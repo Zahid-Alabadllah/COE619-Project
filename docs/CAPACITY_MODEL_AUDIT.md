@@ -60,6 +60,23 @@ The follow-up `sequence_accuracy_onsets.json` separately scores new crossings, e
 
 The point-accuracy result is promising on these inputs; the buffer's value remains a false-alarm/performance tradeoff. Next work should test the frozen design on truly independent inputs and assess a documented service objective before changing its conservatism. Do not select a margin merely because it makes these energy figures look better.
 
+## First-use VM cohort: generalization remains unresolved
+
+The frozen predictor was then checked on 76 previously unevaluated Bitbrains VMs, selected by file order and timestamp completeness from the next 128 files after the first 512. Model and selection sources were hashed before outcomes. This is a disjoint VM cohort from a previously examined provider, not a completely new provider. CPU percentages were mapped to uniform project VM capacity, not reconstructed provider hardware. [Dataset description and attribution: Bitbrains IT Services, Grid Workloads Archive, Shen, van Beek and Iosup (2015)](https://atlarge-research.com/gwa-t-12/).
+
+The outcome is a failed generalization check for OLS against persistence:
+
+| Fixed group size | Persistence MAE, percentage points | OLS MAE | Past-error selector MAE |
+|---|---:|---:|---:|
+| 4 VMs | 0.239139 | 0.358691 | 0.258827 |
+| 8 VMs | 0.414365 | 0.636691 | 0.453666 |
+
+The secondary selector was preregistered while the archive was downloading, before any new-cohort results existed. For each VM it selects OLS only when its last twenty strictly earlier forecast errors are smaller than persistence, with ten-pair warmup and persistence on ties. This reduces OLS MAE by about 28% on the new cohort but remains worse than persistence. It beats persistence on the 18 reused case/group-size views, while sometimes giving up part of OLS's earlier advantage. It remains offline; no production model was changed or energy gain claimed.
+
+There are no 99% overload targets in this cohort under either fixed grouping. OLS nevertheless makes 14 false warnings per group-size view; trend-buffer makes 62. This data can assess forecast error and false alarms, but cannot validate overload-detection recall or energy savings. The new test scores 5,244 and 2,760 complete targets for the two group sizes. Selection/provenance, normalized inputs, frozen source copies and every outcome are retained in `bitbrains_capacity_frozen`; 610 archive VM files remain unparsed.
+
+The current conclusion is narrower than the earlier reused-data success: OLS improves those PlanetLab/day-night comparisons but does not generalize to this Bitbrains cohort. The simple fallback reduces that weakness without solving it. Further work must distinguish mostly steady low-CPU workloads from trend-driven ones and use another frozen evaluation; this cohort is now examined and cannot be called untouched again.
+
 ## Reproduction and safeguards
 
 Use `scripts/research/run_fluid_checks.ps1` for physical sharing, migration ownership, disk reservation, power-gap and numeric planner fixtures. Use `scripts/research/run_forecast_validation.ps1` with the recorded properties in each run's `run.json` for complete comparisons. `check_run_invariants.py` rejects nonzero power/placement failures; `check_capacity_model.py` independently replays issued trend and group-buffer calculations and checks unchanged THR/IQR controls.

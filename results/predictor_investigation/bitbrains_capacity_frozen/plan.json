@@ -1,0 +1,18 @@
+{
+  "declared_utc": "2026-11-29T00:40:55.404340+00:00",
+  "scope": "First-use disjoint VM block from previously examined provider; not a new provider or simulator validation.",
+  "provider": "Bitbrains IT Services, Grid Workloads Archive12",
+  "source": "https://atlarge-research.com/gwa-t-12/",
+  "archive_sha256": "11313f528a0cbcbe57e63162f8ae5a41a9c7e7c1a79872e294ff3c5bbaa2e671",
+  "skip_numeric_files": 512,
+  "inspection_limit": 128,
+  "selection": "First76 eligible numeric VM IDs after skipping512, within next128, earliest common complete UTC day; timestamp/completeness only. No CPU-level selection.",
+  "model": "Frozen OLS10 timestamp trend at next300seconds, clipped0..1 perVM; current-value persistence baseline. Each optional risk buffer is max positive aggregate residual from last20 already resolved pairs, min10; targets strictly before issue.",
+  "grouping": "Consecutive source IDs in4/8VMgroups, finalpartialretained,2000MIPSperVM/8000physical; all eligibletargets issue11..286.",
+  "metrics": "Primary point MAE, secondary RMSE and99percent warning/onset TP/FP/FN/TN. Undefinedprecision/recallnull. Keep all outcomes, no retuning after holdout.",
+  "frozen_source_sha256": {
+    "validate_capacity_bitbrains.py": "8baf5471184c5641df4a9a4bbf556f8bd67d637c0e1416e0868e61cd45cb8cf7",
+    "evaluate_capacity_forecasts.py": "ae5ae2509704af1670126a6ca3e613cf9e42a0e20fc0a98d8b4d981db958a798",
+    "validate_bitbrains.py": "c7d6ffb319a206835ff1257afc39d110490e504ec47ba323fb90cc13ff6b8390"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "frozen_sources_match_plan": true,
+  "primary_and_selector_baseline_scores_agree": true,
+  "future_perturbation_causality_fixture_passed": true,
+  "exact_linear_trend_fixture_passed": true,
+  "java_model_changed": false,
+  "historical_csv_sha256": "3c288cdc4150ca10ca874354921ff15563ab6fce092ebd485bef49144069b652"
+}

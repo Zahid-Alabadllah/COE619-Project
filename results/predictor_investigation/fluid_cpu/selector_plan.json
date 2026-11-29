@@ -1,0 +1,8 @@
+{
+  "declared_utc": "2026-11-29T00:42:26.768804+00:00",
+  "source_sha256": "1a8ab4829b2fd832738df7b4a32c33e797d72e6a0e0dae248122765fbe704d4e",
+  "purpose": "Secondary predeclared simple generalization candidate. Primary OLS holdout remains unchanged.",
+  "method": "Per VM choose OLS10 only if its sum absolute error on last20 targets strictly before issue is lower than persistence, min10 targets. Persistence warmup/tie. No coefficient tuning. Sum selected perVMforecasts for fixed4/8VMgroups.",
+  "data": "Known20110420/20110409manifests plus same newly selected Bitbrains513..640block. Plan frozen while archive is downloading, before any new-cohort outcomes.",
+  "interpretation": "All MAE/RMSE exceptions retained; offline only. No Java promotion or energy claim without later simulator validation."
+}
