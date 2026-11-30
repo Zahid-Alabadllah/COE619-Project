@@ -1,0 +1,8 @@
+{
+  "scope": "Fixed Rnd cohort; next2laterdays selected by completeness before forecast outcomes. Same provider, cross-day validation, not new independent VMs.",
+  "selection": "Fixed76VMs from blend holdout; earliest next2days with at least75 of fixed76 VMs complete; keep all complete VMs in original order; no CPU selection",
+  "model_sha256": "70557e2c7253e2e54b0e30e45511f0bf659d3eb780437bf0f87a82369b617cd7",
+  "threshold": 0.99,
+  "horizon_seconds": 300,
+  "primary": "MAE and RMSE; onset warnings descriptive"
+}

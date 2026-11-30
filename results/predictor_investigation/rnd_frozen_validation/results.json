@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "size": 4,
+      "group_wins_both": 12,
+      "scores": {
+        "persistence": {
+          "mae_pp": 0.5040943546873243,
+          "rmse_pp": 3.1136294036919763
+        },
+        "ols": {
+          "mae_pp": 0.7575967217864746,
+          "rmse_pp": 3.666859434710067
+        },
+        "previous": {
+          "mae_pp": 0.5182099087558859,
+          "rmse_pp": 3.114312293691483
+        },
+        "blend": {
+          "mae_pp": 0.5181074246157937,
+          "rmse_pp": 3.079737359530281
+        }
+      }
+    },
+    {
+      "size": 8,
+      "group_wins_both": 5,
+      "scores": {
+        "persistence": {
+          "mae_pp": 0.9256494903123185,
+          "rmse_pp": 5.180888593428325
+        },
+        "ols": {
+          "mae_pp": 1.40145087143607,
+          "rmse_pp": 6.145152384642018
+        },
+        "previous": {
+          "mae_pp": 0.9626713118442762,
+          "rmse_pp": 5.15094166921541
+        },
+        "blend": {
+          "mae_pp": 0.9601217331631341,
+          "rmse_pp": 5.0909227902705165
+        }
+      }
+    }
+  ],
+  "settings_unchanged": true,
+  "scope": "First-use Rnd subset, different workload mix from SAME Bitbrains provider; not independent provider."
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "First-use Rnd subset, different workload mix from SAME Bitbrains provider; not independent provider.",
+  "source": "https://atlarge-research.com/gwa-t-12/",
+  "archive_url": "https://atlarge-research.com/gwa-traces/gwa_t_12_rnd.zip",
+  "selection": "Lexically earliest CSV parent directory, first128 numeric VM filenames; first76 complete VMs on earliest common complete UTCday. Time/completeness only, no CPU selection.",
+  "candidate": "Frozen AR1/persistence L1 blend,20 resolved residual pairs,ridge1e-6,min10",
+  "metrics": "MAE primary, RMSE secondary; fixed groups4/8 overlapping views; issue40..286. Report all outcomes; no retuning.",
+  "model_sha256": "70557e2c7253e2e54b0e30e45511f0bf659d3eb780437bf0f87a82369b617cd7"
+}
