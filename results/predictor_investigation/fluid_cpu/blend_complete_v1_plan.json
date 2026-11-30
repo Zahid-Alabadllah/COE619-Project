@@ -1,0 +1,12 @@
+{
+  "scope": "Frozen full5case matrices across3 examined manifest sets. Not new independent accuracy validation; repeated synthetic control.",
+  "candidate": "Unchanged causal L1 blend",
+  "control": "Current99 plus same current best-fit packing; repeated THR80/IQR",
+  "metrics": "Complete86400s energy,continuous CPU work deficit,migrations; independent history reconstruction and Python replay; no retuning",
+  "hashes": {
+    "scripts/research/CpuForecastBlend.java": "efff34cf8f6a5348ea171a55f61152dd921621b0568008fbaadfd2d8a0297b14",
+    "scripts/research/UnderloadReservationPlanner.java": "d87cebf1ede2d3aa7c340ca33b8cfcaa7adc4df1c64f14092a795fee535ccdf4",
+    "scripts/research/evaluate_blend_selector.py": "70557e2c7253e2e54b0e30e45511f0bf659d3eb780437bf0f87a82369b617cd7",
+    "scripts/research/evaluate_ar1_accuracy.py": "09887394df51c0d3918128290c1030d61d147c7b84dfeed2c99aed51183494fb"
+  }
+}

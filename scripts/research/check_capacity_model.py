@@ -42,7 +42,7 @@ def main():
     rows=list(csv.DictReader((args.run/'experiments.csv').open()))
     metadata=json.loads((args.run/'run.json').read_text(encoding='utf-8-sig'))
     assert metadata['fluid_cpu'] and metadata['observation_mode']=='synchronous_exact_window'
-    assert metadata['risk_mode'] in ('current','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
+    assert metadata['risk_mode'] in ('current','blend','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
     estimate_points=lambda points:points[0][1] if metadata['risk_mode'].startswith('persistence_') else trend(points)
     inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
     group_scores={};work_ledgers={};max_difference=0.;last_group={}
@@ -58,6 +58,22 @@ def main():
             near(value,inputs[vm][int(time//300)%288]/100,'observed raw input')
             if observations[vm]:assert time-observations[vm][-1][0]>=300-1e-6
             observations[vm].append((time,value));counts['raw_samples']+=1
+        elif line.startswith('VM_BLEND_FORECAST '):
+            from evaluate_blend_selector import select as blend
+            p=fields(line);time=float(p['time']);vm=p['vm'];values=json.loads(p['samples'])
+            # Reconstruct the contiguous five-minute input independently from recorded observations.
+            expected=[inputs[vm][int(time//300)%288]/100];last=time
+            for timestamp,value in reversed(observations[vm]):
+                if timestamp>=time-1e-6:continue
+                if abs(last-timestamp-300)>1e-6:break
+                expected.append(value);last=timestamp
+            expected.reverse()
+            assert len(values)==len(expected) and values[:-1]==expected[:-1],'Past blend history differs from recorded observations'
+            # Current demand divides MIPS by capacity in Java; raw-file replay can differ by one ULP.
+            assert abs(values[-1]-expected[-1])<=1e-12,('Current CPU reconstruction',values[-1],expected[-1])
+            estimate=blend(values,len(values)-1);difference=abs(estimate-float(p['estimate']))
+            max_difference=max(max_difference,difference);near(estimate,float(p['estimate']),'blend replay')
+            counts['blend_forecasts']+=1
         elif line.startswith('VM_TREND_FORECAST '):
             p=fields(line);time=float(p['time']);vm=p['vm']
             samples=[tuple(map(float,item.split(':'))) for item in p['samples'].split(';')]

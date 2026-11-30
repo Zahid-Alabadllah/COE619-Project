@@ -1,0 +1,512 @@
+{
+  "scope": "Full5case frozen model integration on examined inputs; repeated synthetic cases are compatibility repeats, not independent validation. Accuracy validation recorded separately.",
+  "operational": [
+    {
+      "day": "20110420",
+      "calls": 67999,
+      "warmup_or_short_history": 36127,
+      "forecast_differs_from_current": 29615,
+      "scope": "Repeated policy/planning calls, not independent accuracy samples"
+    },
+    {
+      "day": "20110409",
+      "calls": 77634,
+      "warmup_or_short_history": 41095,
+      "forecast_differs_from_current": 34611,
+      "scope": "Repeated policy/planning calls, not independent accuracy samples"
+    },
+    {
+      "day": "20130813",
+      "calls": 82442,
+      "warmup_or_short_history": 44737,
+      "forecast_differs_from_current": 30983,
+      "scope": "Repeated policy/planning calls, not independent accuracy samples"
+    }
+  ],
+  "policy_runs": 90,
+  "exact_java_forecasts": 228075,
+  "frozen_hashes_unchanged": true,
+  "reactive_rows_identical": true,
+  "rows": [
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "arm": "THR",
+      "energy_kwh": 9.437881,
+      "migrations": 31,
+      "cpu_work_deficit_percent": 0.002047729414
+    },
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "arm": "IQR",
+      "energy_kwh": 9.496058,
+      "migrations": 26,
+      "cpu_work_deficit_percent": 0.001598756958
+    },
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "arm": "current",
+      "energy_kwh": 8.124437,
+      "migrations": 12,
+      "cpu_work_deficit_percent": 0.001367785679
+    },
+    {
+      "day": "20110420",
+      "case": "real_a",
+      "arm": "THR",
+      "energy_kwh": 13.482953,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_a",
+      "arm": "IQR",
+      "energy_kwh": 13.482953,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_a",
+      "arm": "current",
+      "energy_kwh": 13.482953,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_b",
+      "arm": "THR",
+      "energy_kwh": 13.595359,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_b",
+      "arm": "IQR",
+      "energy_kwh": 13.595359,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_b",
+      "arm": "current",
+      "energy_kwh": 13.595359,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_c",
+      "arm": "THR",
+      "energy_kwh": 13.782297,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_c",
+      "arm": "IQR",
+      "energy_kwh": 13.782297,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_c",
+      "arm": "current",
+      "energy_kwh": 13.782297,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "arm": "THR",
+      "energy_kwh": 21.220809,
+      "migrations": 246,
+      "cpu_work_deficit_percent": 0.007764725813
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "arm": "IQR",
+      "energy_kwh": 20.014816,
+      "migrations": 335,
+      "cpu_work_deficit_percent": 0.01208982496
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "arm": "current",
+      "energy_kwh": 17.633939,
+      "migrations": 207,
+      "cpu_work_deficit_percent": 0.014792486950000001
+    },
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "arm": "blend",
+      "energy_kwh": 8.15393,
+      "migrations": 16,
+      "cpu_work_deficit_percent": 0.0015150402560000001
+    },
+    {
+      "day": "20110420",
+      "case": "real_a",
+      "arm": "blend",
+      "energy_kwh": 13.482953,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_b",
+      "arm": "blend",
+      "energy_kwh": 13.595359,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "real_c",
+      "arm": "blend",
+      "energy_kwh": 13.782297,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "arm": "blend",
+      "energy_kwh": 17.780888,
+      "migrations": 195,
+      "cpu_work_deficit_percent": 0.01164493763
+    },
+    {
+      "day": "20110409",
+      "case": "diurnal",
+      "arm": "THR",
+      "energy_kwh": 9.437881,
+      "migrations": 31,
+      "cpu_work_deficit_percent": 0.002047729414
+    },
+    {
+      "day": "20110409",
+      "case": "diurnal",
+      "arm": "IQR",
+      "energy_kwh": 9.496058,
+      "migrations": 26,
+      "cpu_work_deficit_percent": 0.001598756958
+    },
+    {
+      "day": "20110409",
+      "case": "diurnal",
+      "arm": "current",
+      "energy_kwh": 8.124437,
+      "migrations": 12,
+      "cpu_work_deficit_percent": 0.001367785679
+    },
+    {
+      "day": "20110409",
+      "case": "real_a",
+      "arm": "THR",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_a",
+      "arm": "IQR",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_a",
+      "arm": "current",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_b",
+      "arm": "THR",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_b",
+      "arm": "IQR",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_b",
+      "arm": "current",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_c",
+      "arm": "THR",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_c",
+      "arm": "IQR",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_c",
+      "arm": "current",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "arm": "THR",
+      "energy_kwh": 23.555276,
+      "migrations": 362,
+      "cpu_work_deficit_percent": 0.0103811144
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "arm": "IQR",
+      "energy_kwh": 22.075342,
+      "migrations": 170,
+      "cpu_work_deficit_percent": 0.007493466496
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "arm": "current",
+      "energy_kwh": 20.678144,
+      "migrations": 343,
+      "cpu_work_deficit_percent": 0.03912334989
+    },
+    {
+      "day": "20110409",
+      "case": "diurnal",
+      "arm": "blend",
+      "energy_kwh": 8.15393,
+      "migrations": 16,
+      "cpu_work_deficit_percent": 0.0015150402560000001
+    },
+    {
+      "day": "20110409",
+      "case": "real_a",
+      "arm": "blend",
+      "energy_kwh": 13.660906,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_b",
+      "arm": "blend",
+      "energy_kwh": 13.488016,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "real_c",
+      "arm": "blend",
+      "energy_kwh": 13.660406,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "arm": "blend",
+      "energy_kwh": 21.057906,
+      "migrations": 294,
+      "cpu_work_deficit_percent": 0.0334042814
+    },
+    {
+      "day": "20130813",
+      "case": "diurnal",
+      "arm": "THR",
+      "energy_kwh": 9.437881,
+      "migrations": 31,
+      "cpu_work_deficit_percent": 0.002047729414
+    },
+    {
+      "day": "20130813",
+      "case": "diurnal",
+      "arm": "IQR",
+      "energy_kwh": 9.496058,
+      "migrations": 26,
+      "cpu_work_deficit_percent": 0.001598756958
+    },
+    {
+      "day": "20130813",
+      "case": "diurnal",
+      "arm": "current",
+      "energy_kwh": 8.124437,
+      "migrations": 12,
+      "cpu_work_deficit_percent": 0.001367785679
+    },
+    {
+      "day": "20130813",
+      "case": "real_a",
+      "arm": "THR",
+      "energy_kwh": 12.967476,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_a",
+      "arm": "IQR",
+      "energy_kwh": 12.967476,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_a",
+      "arm": "current",
+      "energy_kwh": 12.967476,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_b",
+      "arm": "THR",
+      "energy_kwh": 12.96257,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_b",
+      "arm": "IQR",
+      "energy_kwh": 12.96257,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_b",
+      "arm": "current",
+      "energy_kwh": 12.96257,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "arm": "THR",
+      "energy_kwh": 14.312486,
+      "migrations": 12,
+      "cpu_work_deficit_percent": 0.002085677888
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "arm": "IQR",
+      "energy_kwh": 14.356845,
+      "migrations": 49,
+      "cpu_work_deficit_percent": 0.003445002797
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "arm": "current",
+      "energy_kwh": 14.312326,
+      "migrations": 4,
+      "cpu_work_deficit_percent": 0.002116555628
+    },
+    {
+      "day": "20130813",
+      "case": "heavy",
+      "arm": "THR",
+      "energy_kwh": 8.58678,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "heavy",
+      "arm": "IQR",
+      "energy_kwh": 8.58678,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "heavy",
+      "arm": "current",
+      "energy_kwh": 8.58678,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "diurnal",
+      "arm": "blend",
+      "energy_kwh": 8.15393,
+      "migrations": 16,
+      "cpu_work_deficit_percent": 0.0015150402560000001
+    },
+    {
+      "day": "20130813",
+      "case": "real_a",
+      "arm": "blend",
+      "energy_kwh": 12.967476,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_b",
+      "arm": "blend",
+      "energy_kwh": 12.96257,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "arm": "blend",
+      "energy_kwh": 14.312326,
+      "migrations": 4,
+      "cpu_work_deficit_percent": 0.002116555628
+    },
+    {
+      "day": "20130813",
+      "case": "heavy",
+      "arm": "blend",
+      "energy_kwh": 8.58678,
+      "migrations": 0,
+      "cpu_work_deficit_percent": 0.0
+    }
+  ]
+}
