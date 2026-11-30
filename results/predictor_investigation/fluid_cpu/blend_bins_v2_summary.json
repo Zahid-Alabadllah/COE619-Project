@@ -1,0 +1,177 @@
+{
+  "scope": "Alignment correction on examined inputs, not fresh validation or new forecast formula. Uniform held300s trace bins only; actual observations, no filling missing bins.",
+  "policy_runs": 45,
+  "exact_forecast_calls": 230242,
+  "availability": [
+    {
+      "day": "20110420",
+      "total_calls": 68148,
+      "warmup_short_calls": 7300,
+      "late_short_calls": 0
+    },
+    {
+      "day": "20110409",
+      "total_calls": 79556,
+      "warmup_short_calls": 8795,
+      "late_short_calls": 0
+    },
+    {
+      "day": "20130813",
+      "total_calls": 82538,
+      "warmup_short_calls": 7256,
+      "late_short_calls": 0
+    }
+  ],
+  "rows": [
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "current_energy_kwh": 8.124437,
+      "blend_energy_kwh": 8.182928,
+      "current_work_deficit_percent": 0.001367785679,
+      "blend_work_deficit_percent": 0.001462107623,
+      "current_migrations": 12,
+      "blend_migrations": 14
+    },
+    {
+      "day": "20110420",
+      "case": "real_a",
+      "current_energy_kwh": 13.482953,
+      "blend_energy_kwh": 13.482953,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20110420",
+      "case": "real_b",
+      "current_energy_kwh": 13.595359,
+      "blend_energy_kwh": 13.595359,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20110420",
+      "case": "real_c",
+      "current_energy_kwh": 13.782297,
+      "blend_energy_kwh": 13.782297,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "current_energy_kwh": 17.633939,
+      "blend_energy_kwh": 17.824267,
+      "current_work_deficit_percent": 0.014792486950000001,
+      "blend_work_deficit_percent": 0.01246276248,
+      "current_migrations": 207,
+      "blend_migrations": 183
+    },
+    {
+      "day": "20110409",
+      "case": "diurnal",
+      "current_energy_kwh": 8.124437,
+      "blend_energy_kwh": 8.182928,
+      "current_work_deficit_percent": 0.001367785679,
+      "blend_work_deficit_percent": 0.001462107623,
+      "current_migrations": 12,
+      "blend_migrations": 14
+    },
+    {
+      "day": "20110409",
+      "case": "real_a",
+      "current_energy_kwh": 13.660906,
+      "blend_energy_kwh": 13.660906,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20110409",
+      "case": "real_b",
+      "current_energy_kwh": 13.488016,
+      "blend_energy_kwh": 13.488016,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20110409",
+      "case": "real_c",
+      "current_energy_kwh": 13.660406,
+      "blend_energy_kwh": 13.660406,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "current_energy_kwh": 20.678144,
+      "blend_energy_kwh": 21.389855,
+      "current_work_deficit_percent": 0.03912334989,
+      "blend_work_deficit_percent": 0.027071216989999997,
+      "current_migrations": 343,
+      "blend_migrations": 205
+    },
+    {
+      "day": "20130813",
+      "case": "diurnal",
+      "current_energy_kwh": 8.124437,
+      "blend_energy_kwh": 8.182928,
+      "current_work_deficit_percent": 0.001367785679,
+      "blend_work_deficit_percent": 0.001462107623,
+      "current_migrations": 12,
+      "blend_migrations": 14
+    },
+    {
+      "day": "20130813",
+      "case": "real_a",
+      "current_energy_kwh": 12.967476,
+      "blend_energy_kwh": 12.967476,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20130813",
+      "case": "real_b",
+      "current_energy_kwh": 12.96257,
+      "blend_energy_kwh": 12.96257,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "current_energy_kwh": 14.312326,
+      "blend_energy_kwh": 14.312326,
+      "current_work_deficit_percent": 0.002116555628,
+      "blend_work_deficit_percent": 0.002116555628,
+      "current_migrations": 4,
+      "blend_migrations": 4
+    },
+    {
+      "day": "20130813",
+      "case": "heavy",
+      "current_energy_kwh": 8.58678,
+      "blend_energy_kwh": 8.58678,
+      "current_work_deficit_percent": 0.0,
+      "blend_work_deficit_percent": 0.0,
+      "current_migrations": 0,
+      "blend_migrations": 0
+    }
+  ]
+}

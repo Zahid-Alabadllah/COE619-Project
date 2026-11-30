@@ -6,6 +6,14 @@ We evaluate whether simple CPU forecasting improves energy/performance trade-off
 
 **Energy correction, 18 November:** instant shutdown could mark a destination off while its arriving VM received CPU. The current harness prevents this. Historical PR2 energy comparisons need the [power-accounting erratum](docs/POWER_ACCOUNTING_ERRATUM.md); preserved CSVs are not silently updated.
 
+### Current research checkpoint (30 November)
+
+The opt-in CPU-sharing study now uses a causal blend of autoregression and the current CPU value. It learns the blend from already observed prediction errors. The original default OLS benchmark and PR2 remain historical records.
+
+On one untouched provider cohort, the blend reduced average forecast error by about 24–25% versus holding CPU unchanged, and about 23% versus OLS. Two additional days also favored it over those baselines. These are scoped results, not a universal guarantee. Full integration checks verified 90 policy runs and 228,075 Java forecasts against Python. Under heavy load, forecasting protected more CPU work than the identical reactive packing rule but consumed slightly more energy. Shared packing savings must not be credited solely to prediction.
+
+See the [current execution log](docs/RESUME_PREDICTOR.md), [complete comparison evidence](results/predictor_investigation/fluid_cpu/blend_complete_v1_summary.json), and [cross-day accuracy evidence](results/predictor_investigation/blend_multiday_complete75/results.json). A trace-bin history alignment correction is being checked separately; it does not change the frozen forecast formula.
+
 ## Start here
 
 - [Project Understanding Guide](docs/concepts_guide/COE619_Project_Concepts_And_Methods_Guide.pdf): definitions, simple formulas, evidence and limitations.
@@ -13,7 +21,7 @@ We evaluate whether simple CPU forecasting improves energy/performance trade-off
 - [Corrected baseline](results/predictor_investigation/corrected_default_power_audit/summary.md) and [corrected research candidate](results/predictor_investigation/corrected_mean_power_audit/summary.md).
 - [Historical PR2 summary](results/summary.md) and [original CSV](results/experiments.csv), preserved with the energy qualification above.
 - [Subsequent research progress](docs/RESEARCH_PROGRESS.md): dated milestones, improved forecasting, planning fixes and remaining energy limitations. PR2 and its evidence remain frozen.
-- [Current research predictor](docs/TREND_MEAN_FORECAST.md): simple trend-versus-average selection, tested gains, exceptions and reproduction.
+- [Earlier research predictor](docs/TREND_MEAN_FORECAST.md): simple trend-versus-average selection, tested gains, exceptions and reproduction.
 - [Independent validation](docs/INDEPENDENT_FORECAST_VALIDATION.md): separate-provider checks, limitations, preserved future VMs and unused uncertainty experiments.
 - PR1/PR2 and older handoffs describe historical versions; current code and the research errata take precedence for behavior and energy interpretation.
 
@@ -58,7 +66,7 @@ Research reproduction is documented in [forecast accuracy](docs/ONLINE_FORECAST.
 
 Open ../Course_Documents/README.md for current academic deliverables. After verified artifact work run `./scripts/maintain_documents.ps1 -Clean` to sync course copies and remove known temporary output. Preview with `-Clean -DryRun`. Generated simulation files rebuild as needed.
 
-Latest opt-in predictor: [robust forecasting follow-up](docs/FORECAST_FOLLOWUP_CHECKS.md). Tested on two fresh disjoint Bitbrains VM groups and in the corrected simulator. Better real-case point accuracy has not produced a predictive energy advantage; synthetic accuracy regresses. The default remains OLS.
+Earlier opt-in predictor: [robust forecasting follow-up](docs/FORECAST_FOLLOWUP_CHECKS.md). Tested on two fresh disjoint Bitbrains VM groups and in the corrected simulator. Better real-case point accuracy has not produced a predictive energy advantage; synthetic accuracy regresses. The default remains OLS.
 
 
 Energy evaluation now includes a separate no-migration reference and an opt-in short/long-job lifecycle study. Consolidation can save energy there, but the robust predictor still matches THR. See [benchmark findings and performance trade-offs](docs/FORECAST_FOLLOWUP_CHECKS.md). These controls do not replace the default five cases or PR2.

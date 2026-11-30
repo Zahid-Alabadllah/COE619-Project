@@ -1,0 +1,47 @@
+{
+  "scope": "Previously examined synthetic diurnal only, common issue40..286, diagnostic AR2 is not a promoted candidate; no fresh validation",
+  "rows": [
+    {
+      "size": 4,
+      "scores": {
+        "persistence": {
+          "mae_pp": 3.946862348178133,
+          "rmse_pp": 4.881373649338207
+        },
+        "ols10": {
+          "mae_pp": 3.296626180836706,
+          "rmse_pp": 4.068429243482278
+        },
+        "blend": {
+          "mae_pp": 4.166587419383725,
+          "rmse_pp": 5.154908675110686
+        },
+        "ar2_diagnostic": {
+          "mae_pp": 4.618933722886539,
+          "rmse_pp": 5.620327965287411
+        }
+      }
+    },
+    {
+      "size": 8,
+      "scores": {
+        "persistence": {
+          "mae_pp": 5.5030364372469665,
+          "rmse_pp": 7.065429464814381
+        },
+        "ols10": {
+          "mae_pp": 4.715114709851552,
+          "rmse_pp": 5.865424739728396
+        },
+        "blend": {
+          "mae_pp": 6.996250089735954,
+          "rmse_pp": 8.498201126500302
+        },
+        "ar2_diagnostic": {
+          "mae_pp": 8.220277387236534,
+          "rmse_pp": 9.79441813094762
+        }
+      }
+    }
+  ]
+}

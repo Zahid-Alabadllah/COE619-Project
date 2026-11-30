@@ -62,10 +62,15 @@ def main():
             from evaluate_blend_selector import select as blend
             p=fields(line);time=float(p['time']);vm=p['vm'];values=json.loads(p['samples'])
             # Reconstruct the contiguous five-minute input independently from recorded observations.
-            expected=[inputs[vm][int(time//300)%288]/100];last=time
+            expected=[inputs[vm][int(time//300)%288]/100];last=time;last_bin=int(time//300)
             for timestamp,value in reversed(observations[vm]):
                 if timestamp>=time-1e-6:continue
-                if abs(last-timestamp-300)>1e-6:break
+                if p.get('alignment')=='trace_bins':
+                    bin_index=int(timestamp//300)
+                    if bin_index>=last_bin:continue
+                    if last_bin-bin_index!=1:break
+                    last_bin=bin_index
+                elif abs(last-timestamp-300)>1e-6:break
                 expected.append(value);last=timestamp
             expected.reverse()
             assert len(values)==len(expected) and values[:-1]==expected[:-1],'Past blend history differs from recorded observations'

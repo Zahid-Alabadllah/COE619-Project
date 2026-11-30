@@ -1,0 +1,8 @@
+{
+  "scope": "Timing integration change only, fixed held300s workload; same predictor and matched current controls from complete_v1; all inputs examined",
+  "history": "Only observations strictly before issue; current observed value; one observation per consecutive trace bin; missing bin resets; no synthetic or future sample",
+  "sources": {
+    "scripts/research/UnderloadReservationPlanner.java": "640fc33fef0a9db926d49cb4c2bb25f412fbd9d996f07454c095f74057b1ceb4",
+    "scripts/research/CpuForecastBlend.java": "efff34cf8f6a5348ea171a55f61152dd921621b0568008fbaadfd2d8a0297b14"
+  }
+}

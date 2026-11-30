@@ -1,0 +1,176 @@
+{
+  "rows": [
+    {
+      "day": "20110420",
+      "counts": {
+        "diurnal": {
+          "total": 5264,
+          "short": 2801,
+          "late_short": 2241
+        },
+        "real_a": {
+          "total": 25020,
+          "short": 13822,
+          "late_short": 10862
+        },
+        "real_b": {
+          "total": 12540,
+          "short": 7036,
+          "late_short": 5298
+        },
+        "real_c": {
+          "total": 14256,
+          "short": 7868,
+          "late_short": 6130
+        },
+        "heavy": {
+          "total": 10919,
+          "short": 4600,
+          "late_short": 3324
+        }
+      },
+      "examples": [
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "counts": {
+        "diurnal": {
+          "total": 5264,
+          "short": 2801,
+          "late_short": 2241
+        },
+        "real_a": {
+          "total": 32352,
+          "short": 18060,
+          "late_short": 13774
+        },
+        "real_b": {
+          "total": 14984,
+          "short": 8544,
+          "late_short": 6234
+        },
+        "real_c": {
+          "total": 11552,
+          "short": 6386,
+          "late_short": 4986
+        },
+        "heavy": {
+          "total": 13482,
+          "short": 5304,
+          "late_short": 3950
+        }
+      },
+      "examples": [
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "day": "20130813",
+      "counts": {
+        "diurnal": {
+          "total": 5264,
+          "short": 2801,
+          "late_short": 2241
+        },
+        "real_a": {
+          "total": 11916,
+          "short": 6568,
+          "late_short": 5168
+        },
+        "real_b": {
+          "total": 34952,
+          "short": 19152,
+          "late_short": 15308
+        },
+        "real_c": {
+          "total": 21110,
+          "short": 11128,
+          "late_short": 9728
+        },
+        "heavy": {
+          "total": 9200,
+          "short": 5088,
+          "late_short": 3968
+        }
+      },
+      "examples": [
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        },
+        {
+          "case": "diurnal",
+          "time": 12000.1,
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "scope": "Repeated planning calls, not unique predictions. Late short histories need cadence investigation; no model change."
+}
