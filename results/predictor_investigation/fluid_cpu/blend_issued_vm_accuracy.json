@@ -1,0 +1,320 @@
+{
+  "scope": "Post-run scoring of first issued VM forecast per five-minute bin after12000s, horizon300s. Conditional on issued planning calls, not unbiased full-sequence sample. Actual VM demand from held trace, unaffected by host migration. OLS/persistence use identical available history. VM CPU units, not host CPU; repeated synthetic control not independent.",
+  "rows": [
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "scores": {
+        "blend": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 7.170298140025208,
+          "rmse_cpu_percentage_points": 8.877574461160656
+        },
+        "persistence": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 7.8972672064777445,
+          "rmse_cpu_percentage_points": 9.780769986992906
+        },
+        "ols": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 6.552159244264516,
+          "rmse_cpu_percentage_points": 8.2224219742061
+        }
+      }
+    },
+    {
+      "day": "20110420",
+      "case": "real_a",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.034004682953288,
+          "rmse_cpu_percentage_points": 11.24791290403366
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 7.024291497975642,
+          "rmse_cpu_percentage_points": 13.875706204444734
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.500283400809714,
+          "rmse_cpu_percentage_points": 11.852073127807639
+        }
+      }
+    },
+    {
+      "day": "20110420",
+      "case": "real_b",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.178088083918086,
+          "rmse_cpu_percentage_points": 10.739310351274408
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 7.037854251012067,
+          "rmse_cpu_percentage_points": 12.91422183122443
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.865411605937907,
+          "rmse_cpu_percentage_points": 11.300996536458577
+        }
+      }
+    },
+    {
+      "day": "20110420",
+      "case": "real_c",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 8.496592824897734,
+          "rmse_cpu_percentage_points": 14.217752279820003
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 9.721659919028193,
+          "rmse_cpu_percentage_points": 17.671055269337806
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 9.462118758434531,
+          "rmse_cpu_percentage_points": 15.368138957165502
+        }
+      }
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "scores": {
+        "blend": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 11.83314156269412,
+          "rmse_cpu_percentage_points": 16.537004193799497
+        },
+        "persistence": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 14.619939271254944,
+          "rmse_cpu_percentage_points": 21.20180889464062
+        },
+        "ols": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 13.032894736842122,
+          "rmse_cpu_percentage_points": 18.427699902774165
+        }
+      }
+    },
+    {
+      "day": "20110409",
+      "case": "diurnal",
+      "scores": {
+        "blend": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 7.170298140025208,
+          "rmse_cpu_percentage_points": 8.877574461160656
+        },
+        "persistence": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 7.8972672064777445,
+          "rmse_cpu_percentage_points": 9.780769986992906
+        },
+        "ols": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 6.552159244264516,
+          "rmse_cpu_percentage_points": 8.2224219742061
+        }
+      }
+    },
+    {
+      "day": "20110409",
+      "case": "real_a",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 5.716014888286286,
+          "rmse_cpu_percentage_points": 9.441437533314545
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 7.172064777327897,
+          "rmse_cpu_percentage_points": 11.953875593313038
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.63986504723347,
+          "rmse_cpu_percentage_points": 10.717559007307743
+        }
+      }
+    },
+    {
+      "day": "20110409",
+      "case": "real_b",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 4.968536644557104,
+          "rmse_cpu_percentage_points": 9.295772382821385
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 5.84109311740889,
+          "rmse_cpu_percentage_points": 11.274070066770326
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 5.546815114709859,
+          "rmse_cpu_percentage_points": 10.029779366170162
+        }
+      }
+    },
+    {
+      "day": "20110409",
+      "case": "real_c",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 5.486488474184482,
+          "rmse_cpu_percentage_points": 9.64293588112191
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.515384615384578,
+          "rmse_cpu_percentage_points": 12.169517903019132
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 6.045317139001332,
+          "rmse_cpu_percentage_points": 10.37183979478784
+        }
+      }
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "scores": {
+        "blend": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 11.431226622914105,
+          "rmse_cpu_percentage_points": 15.907853249564038
+        },
+        "persistence": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 13.460779352226616,
+          "rmse_cpu_percentage_points": 19.216596498122748
+        },
+        "ols": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 12.924949392712588,
+          "rmse_cpu_percentage_points": 17.731706564197697
+        }
+      }
+    },
+    {
+      "day": "20130813",
+      "case": "diurnal",
+      "scores": {
+        "blend": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 7.170298140025208,
+          "rmse_cpu_percentage_points": 8.877574461160656
+        },
+        "persistence": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 7.8972672064777445,
+          "rmse_cpu_percentage_points": 9.780769986992906
+        },
+        "ols": {
+          "n": 1976,
+          "mae_cpu_percentage_points": 6.552159244264516,
+          "rmse_cpu_percentage_points": 8.2224219742061
+        }
+      }
+    },
+    {
+      "day": "20130813",
+      "case": "real_a",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 0.2798582681842985,
+          "rmse_cpu_percentage_points": 1.8435310256646655
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 0.32470310391363494,
+          "rmse_cpu_percentage_points": 1.8086824618334256
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 0.35730335454019624,
+          "rmse_cpu_percentage_points": 2.09675167479076
+        }
+      }
+    },
+    {
+      "day": "20130813",
+      "case": "real_b",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 1.2033582652659587,
+          "rmse_cpu_percentage_points": 7.333385097285558
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 1.2739071235782065,
+          "rmse_cpu_percentage_points": 7.323081276011824
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 1.9280068922305864,
+          "rmse_cpu_percentage_points": 9.621942178664964
+        }
+      }
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "scores": {
+        "blend": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 7.301185555676149,
+          "rmse_cpu_percentage_points": 17.489392034225908
+        },
+        "persistence": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 7.378107454286621,
+          "rmse_cpu_percentage_points": 18.0322714590054
+        },
+        "ols": {
+          "n": 4940,
+          "mae_cpu_percentage_points": 12.025595487733124,
+          "rmse_cpu_percentage_points": 24.414741444033343
+        }
+      }
+    },
+    {
+      "day": "20130813",
+      "case": "heavy",
+      "scores": {
+        "blend": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 0.32510721358553335,
+          "rmse_cpu_percentage_points": 2.2738271861163053
+        },
+        "persistence": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 0.34788556427125533,
+          "rmse_cpu_percentage_points": 2.2622092452375666
+        },
+        "ols": {
+          "n": 3952,
+          "mae_cpu_percentage_points": 0.46737389346764435,
+          "rmse_cpu_percentage_points": 3.154443179187991
+        }
+      }
+    }
+  ]
+}
