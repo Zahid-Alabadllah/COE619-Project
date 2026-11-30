@@ -1,0 +1,7 @@
+{
+  "future_perturbation_preserves_issued_predictions": true,
+  "predictions_bounded": true,
+  "input_samples": 288,
+  "scope": "Focused synthetic causal-input check, not accuracy validation",
+  "test_harness_note": "Initial100sample fixture rejected because forecast evaluator expects288; rerun with correct full-day length"
+}
