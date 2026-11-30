@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "group_size": 4,
+      "groups": 19,
+      "scores": {
+        "persistence": {
+          "mae_pp": 0.12753340841983504,
+          "rmse_pp": 0.23962537969423378
+        },
+        "ols10": {
+          "mae_pp": 0.12362974939684931,
+          "rmse_pp": 0.3106428396052919
+        },
+        "selector": {
+          "mae_pp": 0.0951724226532334,
+          "rmse_pp": 0.2127592597714751
+        },
+        "previous_selector": {
+          "mae_pp": 0.0961810277703934,
+          "rmse_pp": 0.231027367878343
+        }
+      },
+      "ar1_mae_wins_both": 18
+    },
+    {
+      "group_size": 8,
+      "groups": 10,
+      "scores": {
+        "persistence": {
+          "mae_pp": 0.20446879031899273,
+          "rmse_pp": 0.3449020594329415
+        },
+        "ols10": {
+          "mae_pp": 0.20141369202097947,
+          "rmse_pp": 0.4354622560010014
+        },
+        "selector": {
+          "mae_pp": 0.15449632366353022,
+          "rmse_pp": 0.30106982103150615
+        },
+        "previous_selector": {
+          "mae_pp": 0.1566861188698706,
+          "rmse_pp": 0.3257641564037925
+        }
+      },
+      "ar1_mae_wins_both": 10
+    }
+  ],
+  "model_unchanged": true,
+  "scope": "Forecast-only; group sizes are overlapping views, not independent datasets. No energy claim."
+}

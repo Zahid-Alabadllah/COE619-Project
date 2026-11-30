@@ -1,0 +1,13 @@
+{
+  "candidate": "Constrained exact L1 blend AR1/persistence, past20 resolved pairs,min10; no tuning",
+  "controls": [
+    "persistence",
+    "OLS10"
+  ],
+  "primary": "MAE; RMSE secondary",
+  "skip_numeric_files": 1024,
+  "inspection_limit": 128,
+  "selection": "First76 complete VMs, earliest common complete day; no CPU selection",
+  "model_sha256": "70557e2c7253e2e54b0e30e45511f0bf659d3eb780437bf0f87a82369b617cd7",
+  "scope": "First outcome use of disjoint VMs from examined provider; settings frozen, no retuning"
+}
