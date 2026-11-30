@@ -1,0 +1,13 @@
+{
+  "candidate": "Selector: past20 resolved MAE, min10, persistence ties; AR1_20 ridge1e-6 versus current CPU",
+  "controls": [
+    "persistence",
+    "OLS10"
+  ],
+  "primary": "MAE; RMSE secondary",
+  "skip_numeric_files": 896,
+  "inspection_limit": 128,
+  "selection": "First76 complete VMs, earliest common complete day; no CPU selection",
+  "model_sha256": "ceeb606ce087f704a678a6b1b0ce8e6d612c3e95d64d4ebf38291c3f3a4689d2",
+  "scope": "First outcome use of disjoint VMs from examined provider; settings frozen, no retuning"
+}
