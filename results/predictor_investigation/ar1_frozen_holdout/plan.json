@@ -1,0 +1,13 @@
+{
+  "candidate": "AR1_20, ridge1e-6, clipped per VM then summed",
+  "controls": [
+    "persistence",
+    "OLS10"
+  ],
+  "primary": "MAE; RMSE secondary",
+  "skip_numeric_files": 768,
+  "inspection_limit": 128,
+  "selection": "First76 complete VMs, earliest common complete day; no CPU selection",
+  "model_sha256": "09887394df51c0d3918128290c1030d61d147c7b84dfeed2c99aed51183494fb",
+  "scope": "First outcome use of disjoint VMs from examined provider; settings frozen, no retuning"
+}
