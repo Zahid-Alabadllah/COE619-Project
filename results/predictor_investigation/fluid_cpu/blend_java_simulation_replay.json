@@ -1,0 +1,6 @@
+{
+  "predictions": 10919,
+  "max_difference": 0,
+  "reactive_baselines_identical": true,
+  "scope": "Replay logged contiguous-history inputs; runtime work/power/placement checks pass. No unbiased accuracy claim."
+}

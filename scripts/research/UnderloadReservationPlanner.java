@@ -81,6 +81,21 @@ public final class UnderloadReservationPlanner {
     }
     public static double riskForecast(Vm vm, Host host) {
         if(learnerSimulation!=host.getSimulation()) {learners.clear();learnerSimulation=host.getSimulation();}
+        if(System.getProperty("coe619.riskMode","").equals("blend")) {
+            double now=host.getSimulation().clock();
+            double latest=ConsolidationExperiment.rawVmDemand(vm,now)/vm.getTotalMipsCapacity();
+            List<Double> values=new ArrayList<>();values.add(latest);double last=now;
+            var history=ConsolidationExperiment.vmDemandObservations(vm);
+            for(int i=history.size()-1;i>=0;i--){var p=history.get(i);
+                if(p.time()>=now-1e-6)continue;
+                if(Math.abs(last-p.time()-300)>1e-6)break;
+                values.add(p.fraction());last=p.time();
+            }
+            Collections.reverse(values);double[] input=values.stream().mapToDouble(Double::doubleValue).toArray();
+            double estimate=CpuForecastBlend.predict(input);
+            System.out.printf(java.util.Locale.ROOT,"VM_BLEND_FORECAST time=%s vm=%d estimate=%s samples=%s%n",now,vm.getId(),estimate,java.util.Arrays.toString(input).replace(" ",""));
+            return estimate*vm.getTotalMipsCapacity();
+        }
         // Non-causal ideal-information diagnostic, not an optimal-energy bound
         // or a proposed predictor.
         if(System.getProperty("coe619.riskMode","").equals("oracle_diagnostic"))

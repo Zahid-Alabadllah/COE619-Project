@@ -12,7 +12,7 @@ for path in research_classes.glob("UnderloadReservationPlanner*.class"):
 for path in research_classes.glob("ResearchRiskPolicy*.class"):
     assert path.resolve().is_relative_to((root/"target").resolve())
     path.unlink()
-for pattern in ("FluidVmScheduler*.class","FluidHost*.class","FluidDatacenter*.class","FluidCpuModel*.class","FluidSchedulerCheck*.class","CpuAccountingCheck*.class","TemporalCpuCheck*.class"):
+for pattern in ("FluidVmScheduler*.class","FluidHost*.class","FluidDatacenter*.class","FluidCpuModel*.class","FluidSchedulerCheck*.class","CpuAccountingCheck*.class","TemporalCpuCheck*.class","CpuForecastBlend*.class"):
     for path in research_classes.glob(pattern):
         assert path.resolve().is_relative_to((root/"target").resolve())
         path.unlink()

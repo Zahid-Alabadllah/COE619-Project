@@ -1,0 +1,6 @@
+{
+  "predictions": 13482,
+  "max_difference": 0,
+  "reactive_baselines_identical": true,
+  "scope": "Logged history replay, full work/power/placement checks recorded by runtime"
+}

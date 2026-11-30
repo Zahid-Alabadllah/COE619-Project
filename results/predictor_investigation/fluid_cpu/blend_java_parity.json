@@ -1,0 +1,6 @@
+{
+  "predictions": 21812,
+  "max_absolute_difference": 0,
+  "tolerance": 1e-10,
+  "scope": "All forecast issues on76 previously examined VMs; exact frozen Python blend versus Java port"
+}
