@@ -1,0 +1,117 @@
+{
+  "scope": "Examined integration runs; intersection of first issued forecast per VM/bin, including warmup; conditional planning-call sample, not unbiased full sequence or fresh validation. Held five-minute demand target, identical labels checked across policies.",
+  "rows": [
+    {
+      "day": "20110420",
+      "case": "diurnal",
+      "matched_vm_bins": 2296,
+      "available": {
+        "prior": 2296,
+        "cautious": 2296,
+        "lad": 2296
+      },
+      "scores": {
+        "prior": {
+          "mae_vm_cpu_pp": 7.040584043339396,
+          "rmse_vm_cpu_pp": 8.768201044528945
+        },
+        "cautious": {
+          "mae_vm_cpu_pp": 7.138842850550758,
+          "rmse_vm_cpu_pp": 8.897500070382838
+        },
+        "lad": {
+          "mae_vm_cpu_pp": 7.087577346726983,
+          "rmse_vm_cpu_pp": 8.852619874459865
+        },
+        "persistence": {
+          "mae_vm_cpu_pp": 7.682055749128932,
+          "rmse_vm_cpu_pp": 9.582031674465112
+        }
+      }
+    },
+    {
+      "day": "20110420",
+      "case": "heavy",
+      "matched_vm_bins": 4592,
+      "available": {
+        "prior": 4592,
+        "cautious": 4592,
+        "lad": 4592
+      },
+      "scores": {
+        "prior": {
+          "mae_vm_cpu_pp": 11.977711099343272,
+          "rmse_vm_cpu_pp": 16.850912617082525
+        },
+        "cautious": {
+          "mae_vm_cpu_pp": 12.54602309787575,
+          "rmse_vm_cpu_pp": 17.96689652827843
+        },
+        "lad": {
+          "mae_vm_cpu_pp": 11.9738005902,
+          "rmse_vm_cpu_pp": 17.602687300004266
+        },
+        "persistence": {
+          "mae_vm_cpu_pp": 14.477351916376117,
+          "rmse_vm_cpu_pp": 20.95765807660182
+        }
+      }
+    },
+    {
+      "day": "20110409",
+      "case": "heavy",
+      "matched_vm_bins": 4592,
+      "available": {
+        "prior": 4592,
+        "cautious": 4592,
+        "lad": 4592
+      },
+      "scores": {
+        "prior": {
+          "mae_vm_cpu_pp": 11.728053129574642,
+          "rmse_vm_cpu_pp": 16.454122470463115
+        },
+        "cautious": {
+          "mae_vm_cpu_pp": 12.139213606728,
+          "rmse_vm_cpu_pp": 17.30066133118808
+        },
+        "lad": {
+          "mae_vm_cpu_pp": 11.621137398699528,
+          "rmse_vm_cpu_pp": 16.81817390983503
+        },
+        "persistence": {
+          "mae_vm_cpu_pp": 13.5263501742159,
+          "rmse_vm_cpu_pp": 19.337902835176333
+        }
+      }
+    },
+    {
+      "day": "20130813",
+      "case": "real_c",
+      "matched_vm_bins": 5740,
+      "available": {
+        "prior": 5740,
+        "cautious": 5740,
+        "lad": 5740
+      },
+      "scores": {
+        "prior": {
+          "mae_vm_cpu_pp": 6.79019008468751,
+          "rmse_vm_cpu_pp": 16.855338647414623
+        },
+        "cautious": {
+          "mae_vm_cpu_pp": 6.706677710545848,
+          "rmse_vm_cpu_pp": 17.001522959953626
+        },
+        "lad": {
+          "mae_vm_cpu_pp": 6.743353912211786,
+          "rmse_vm_cpu_pp": 17.002880433441533
+        },
+        "persistence": {
+          "mae_vm_cpu_pp": 6.87599845421707,
+          "rmse_vm_cpu_pp": 17.373943932711555
+        }
+      }
+    }
+  ]
+}
