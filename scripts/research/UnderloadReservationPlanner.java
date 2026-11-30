@@ -81,7 +81,7 @@ public final class UnderloadReservationPlanner {
     }
     public static double riskForecast(Vm vm, Host host) {
         if(learnerSimulation!=host.getSimulation()) {learners.clear();learnerSimulation=host.getSimulation();}
-        if(System.getProperty("coe619.riskMode","").equals("blend")) {
+        if(System.getProperty("coe619.riskMode","").startsWith("blend")) {
             double now=host.getSimulation().clock();
             double latest=ConsolidationExperiment.rawVmDemand(vm,now)/vm.getTotalMipsCapacity();
             List<Double> values=new ArrayList<>();values.add(latest);long lastBin=(long)Math.floor(now/300);
@@ -94,7 +94,7 @@ public final class UnderloadReservationPlanner {
                 values.add(p.fraction());lastBin=bin;
             }
             Collections.reverse(values);double[] input=values.stream().mapToDouble(Double::doubleValue).toArray();
-            double estimate=CpuForecastBlend.predict(input);
+            double estimate=CpuForecastBlend.predict(input,System.getProperty("coe619.riskMode","").equals("blend_cautious"));
             System.out.printf(java.util.Locale.ROOT,"VM_BLEND_FORECAST time=%s vm=%d estimate=%s alignment=trace_bins samples=%s%n",now,vm.getId(),estimate,java.util.Arrays.toString(input).replace(" ",""));
             return estimate*vm.getTotalMipsCapacity();
         }

@@ -1,0 +1,9 @@
+{
+  "scope": "First-use August Rnd forecast outcomes; same provider and possible repeated VM identities across months. Temporal validation, not independent VM/provider claim.",
+  "source": "https://atlarge-research.com/gwa-t-12/",
+  "archive_url": "https://atlarge-research.com/gwa-traces/gwa_t_12_rnd.zip",
+  "selection": "Second chronological month directory (August), fixed before outcomes, first128 numeric VM filenames; first76 complete VMs on earliest common complete UTCday. Time/completeness only, no CPU selection.",
+  "candidate": "Same L1 blend with fixed persistence prior sqrt(sum squared AR-current deviations),20pairs,min10; prior coefficient not tuned",
+  "metrics": "MAE primary, RMSE secondary; fixed groups4/8 overlapping views; issue40..286. Report all outcomes; no retuning.",
+  "model_sha256": "c2fb4af2101d970887ff8f16e1668466b342ff36ca4c2a45624f04162a5676da"
+}

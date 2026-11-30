@@ -1,0 +1,27 @@
+{
+  "scope": "Fixed formula frozen after August offline validation; examined simulator cases only. Not new independent accuracy validation.",
+  "cases": [
+    [
+      "20110420",
+      "diurnal"
+    ],
+    [
+      "20110420",
+      "heavy"
+    ],
+    [
+      "20110409",
+      "heavy"
+    ],
+    [
+      "20130813",
+      "real_c"
+    ]
+  ],
+  "baseline": "Unchanged THR/IQR rows and prior bin-v2 blend/current matched case rows",
+  "sources": {
+    "scripts/research/CpuForecastBlend.java": "0b26d9c0d43821f156d00e588c388955b8d48ca1e9b4f99aba1ff65c9c67bb4e",
+    "scripts/research/UnderloadReservationPlanner.java": "926eafd84117f07e49abe619818e9891c47a8096a091aa80c6b22f9fdf444af7",
+    "scripts/research/evaluate_regularized_blend.py": "c2fb4af2101d970887ff8f16e1668466b342ff36ca4c2a45624f04162a5676da"
+  }
+}

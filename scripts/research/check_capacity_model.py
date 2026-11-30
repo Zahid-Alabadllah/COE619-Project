@@ -42,7 +42,7 @@ def main():
     rows=list(csv.DictReader((args.run/'experiments.csv').open()))
     metadata=json.loads((args.run/'run.json').read_text(encoding='utf-8-sig'))
     assert metadata['fluid_cpu'] and metadata['observation_mode']=='synchronous_exact_window'
-    assert metadata['risk_mode'] in ('current','blend','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
+    assert metadata['risk_mode'] in ('current','blend','blend_cautious','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
     estimate_points=lambda points:points[0][1] if metadata['risk_mode'].startswith('persistence_') else trend(points)
     inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
     group_scores={};work_ledgers={};max_difference=0.;last_group={}
@@ -60,6 +60,7 @@ def main():
             observations[vm].append((time,value));counts['raw_samples']+=1
         elif line.startswith('VM_BLEND_FORECAST '):
             from evaluate_blend_selector import select as blend
+            if metadata['risk_mode']=='blend_cautious':from evaluate_regularized_blend import select as blend
             p=fields(line);time=float(p['time']);vm=p['vm'];values=json.loads(p['samples'])
             # Reconstruct the contiguous five-minute input independently from recorded observations.
             expected=[inputs[vm][int(time//300)%288]/100];last=time;last_bin=int(time//300)
