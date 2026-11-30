@@ -1,0 +1,8 @@
+{
+  "scope": "Numerical-repair rerun of fixed September Rnd cohort, NOT fresh validation; next2laterdays selected by completeness before forecast outcomes. Same provider, cross-day validation, not new independent VMs.",
+  "selection": "Fixed76VMs from blend holdout; Exactly next2calendar days after original cohort day. Keep all complete VMs from original76 in original order; require at least half cohort, no skipping days or CPU selection. Earlier75-complete design infeasible and recorded separately.",
+  "model_sha256": "ce8090d9ffaddb8bd776ff13fe75fe60bbe60a856e075a80c9279e2f0a02fbe9",
+  "threshold": 0.99,
+  "horizon_seconds": 300,
+  "primary": "MAE and RMSE; onset warnings descriptive"
+}

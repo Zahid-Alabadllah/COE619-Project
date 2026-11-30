@@ -1,0 +1,13 @@
+{
+  "predictions": 21812,
+  "max_difference": 0.0005000000000000004,
+  "examples": [
+    {
+      "vm": "rnd/2013-9/17.csv",
+      "issue": 163,
+      "difference": 0.0005000000000000004
+    }
+  ],
+  "passed": false,
+  "tie_rule": "Smallest absolute slope among LAD costs within1e-12; blend sums weights in sorted order identically in both languages"
+}

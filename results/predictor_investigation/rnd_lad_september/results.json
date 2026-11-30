@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "size": 4,
+      "group_wins_both": 18,
+      "scores": {
+        "persistence": {
+          "mae_pp": 0.20405177867655128,
+          "rmse_pp": 0.6512945547392401
+        },
+        "ols": {
+          "mae_pp": 0.21835538182331302,
+          "rmse_pp": 0.6784310602340784
+        },
+        "previous": {
+          "mae_pp": 0.18282827556155665,
+          "rmse_pp": 0.6230231163081037
+        },
+        "blend": {
+          "mae_pp": 0.17122087044543177,
+          "rmse_pp": 0.6280107599479487
+        }
+      }
+    },
+    {
+      "size": 8,
+      "group_wins_both": 10,
+      "scores": {
+        "persistence": {
+          "mae_pp": 0.34151157153687384,
+          "rmse_pp": 0.9273185332575514
+        },
+        "ols": {
+          "mae_pp": 0.3603703407806394,
+          "rmse_pp": 0.9580105351096253
+        },
+        "previous": {
+          "mae_pp": 0.3103490214165054,
+          "rmse_pp": 0.8839061693046504
+        },
+        "blend": {
+          "mae_pp": 0.2963114895992529,
+          "rmse_pp": 0.8934182748047366
+        }
+      }
+    }
+  ],
+  "settings_unchanged": true,
+  "scope": "First-use September Rnd forecast outcomes; same provider and possible repeated VM identities across months. Temporal validation, not independent VM/provider claim."
+}

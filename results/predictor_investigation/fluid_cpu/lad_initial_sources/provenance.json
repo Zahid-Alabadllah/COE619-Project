@@ -1,0 +1,5 @@
+{
+  "wrapper_sha256_matches_original_plan": true,
+  "reconstruction": "Original wrapper recovered from construction text and verified against pre-outcome plan hash. Initial helper restored by reversing explicitly documented tie policy; no original helper hash was recorded.",
+  "qualification": "Use stable sources and recheck evidence for current reproducibility; initial validation remains separately qualified."
+}

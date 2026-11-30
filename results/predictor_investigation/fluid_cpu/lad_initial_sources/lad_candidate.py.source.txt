@@ -1,0 +1,9 @@
+"""Frozen LAD-AR1/L1 candidate; cached complete causal forecast sequence."""
+from functools import lru_cache
+from cpu_lad import ar_lad
+from evaluate_median_increment import blend
+@lru_cache(maxsize=128)
+def raw(values):
+ return tuple(ar_lad(values,t) for t in range(len(values)-1))
+def select(values,t):
+ return blend(values,raw(tuple(values)),t)

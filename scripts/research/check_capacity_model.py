@@ -42,7 +42,7 @@ def main():
     rows=list(csv.DictReader((args.run/'experiments.csv').open()))
     metadata=json.loads((args.run/'run.json').read_text(encoding='utf-8-sig'))
     assert metadata['fluid_cpu'] and metadata['observation_mode']=='synchronous_exact_window'
-    assert metadata['risk_mode'] in ('current','blend','blend_cautious','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
+    assert metadata['risk_mode'] in ('current','blend','blend_cautious','blend_lad','trend','trend_guard','trend_q90','persistence_guard','persistence_q90'),'Unsupported model replay'
     estimate_points=lambda points:points[0][1] if metadata['risk_mode'].startswith('persistence_') else trend(points)
     inputs={};capacities={};observations=defaultdict(list);counts=defaultdict(int)
     group_scores={};work_ledgers={};max_difference=0.;last_group={}
@@ -61,6 +61,18 @@ def main():
         elif line.startswith('VM_BLEND_FORECAST '):
             from evaluate_blend_selector import select as blend
             if metadata['risk_mode']=='blend_cautious':from evaluate_regularized_blend import select as blend
+            if metadata['risk_mode']=='blend_lad':
+                import lad_candidate
+                if not hasattr(lad_candidate,'_replay_point_cache'):
+                    from functools import lru_cache
+                    original_point=lad_candidate.ar_lad
+                    @lru_cache(maxsize=8192)
+                    def cached_point(values):return original_point(values,len(values)-1)
+                    # Numerical fit uses only this causal21-value window. Cache analysis work,
+                    # without changing the frozen predictor source or its inputs/results.
+                    lad_candidate.ar_lad=lambda values,t:cached_point(tuple(values[max(0,t-20):t+1]))
+                    lad_candidate._replay_point_cache=cached_point
+                blend=lad_candidate.select
             p=fields(line);time=float(p['time']);vm=p['vm'];values=json.loads(p['samples'])
             # Reconstruct the contiguous five-minute input independently from recorded observations.
             expected=[inputs[vm][int(time//300)%288]/100];last=time;last_bin=int(time//300)

@@ -1,0 +1,29 @@
+{
+  "scope": "First Java integration of numerically stabilized LAD candidate; all workloads examined, no new validation claim",
+  "cases": [
+    [
+      "20110420",
+      "diurnal"
+    ],
+    [
+      "20110420",
+      "heavy"
+    ],
+    [
+      "20110409",
+      "heavy"
+    ],
+    [
+      "20130813",
+      "real_c"
+    ]
+  ],
+  "numerical_ties": "LAD costs within1e-12 favor smaller absolute slope; weighted median half-weight comparison tolerance1e-12*max(1,total)",
+  "sources": {
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7",
+    "scripts/research/UnderloadReservationPlanner.java": "926eafd84117f07e49abe619818e9891c47a8096a091aa80c6b22f9fdf444af7",
+    "scripts/research/cpu_lad.py": "9fd3a68232c52d47394332356269740e876248132647c0caee2d80f3575c5fb5",
+    "scripts/research/lad_candidate.py": "ce8090d9ffaddb8bd776ff13fe75fe60bbe60a856e075a80c9279e2f0a02fbe9"
+  }
+}

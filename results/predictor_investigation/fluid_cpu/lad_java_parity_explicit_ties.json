@@ -1,0 +1,7 @@
+{
+  "predictions": 21812,
+  "max_difference": 0,
+  "examples": [],
+  "passed": true,
+  "tie_rule": "LAD cost tie1e-12 and weighted median half-weight tie1e-12*max(1,total_weight), favor first sorted ratio; fixed numerical stability rule, no performance tuning"
+}

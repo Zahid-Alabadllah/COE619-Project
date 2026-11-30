@@ -1,0 +1,7 @@
+{
+  "exact_linear_relation": true,
+  "isolated_corrupt_reading": true,
+  "constant_history": true,
+  "future_perturbation": true,
+  "scope": "Deterministic numerical fixtures, not accuracy results"
+}

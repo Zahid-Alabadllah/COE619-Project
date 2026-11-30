@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "original",
+    "predictions": 21812,
+    "max_difference": 0.0,
+    "passed": true
+  },
+  {
+    "mode": "cautious",
+    "predictions": 21812,
+    "max_difference": 0.0,
+    "passed": true
+  }
+]

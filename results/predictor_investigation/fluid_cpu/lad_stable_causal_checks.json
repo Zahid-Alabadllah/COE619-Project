@@ -1,0 +1,9 @@
+{
+  "exact_relation": true,
+  "corrupt_reading": true,
+  "constant_history": true,
+  "prefix_only_equals_full_sequence": true,
+  "future_suffix_perturbation": true,
+  "bounded": true,
+  "scope": "Deterministic fixtures after numerical tie stabilization, not new accuracy evidence"
+}

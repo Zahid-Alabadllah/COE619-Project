@@ -1,0 +1,9 @@
+{
+  "scope": "Numerical-repair rerun of examined September Rnd outcomes, NOT fresh validation; same provider and possible repeated VM identities across months. Temporal validation, not independent VM/provider claim.",
+  "source": "https://atlarge-research.com/gwa-t-12/",
+  "archive_url": "https://atlarge-research.com/gwa-traces/gwa_t_12_rnd.zip",
+  "selection": "Third chronological month directory (September), fixed before outcomes, first128 numeric VM filenames; first76 complete VMs on earliest common complete UTCday. Time/completeness only, no CPU selection.",
+  "candidate": "Same LAD-AR1/L1 formula with explicit1e-12 cost and weighted median ties. Rerun after cross-language repair; no accuracy tuning",
+  "metrics": "MAE primary, RMSE secondary; fixed groups4/8 overlapping views; issue40..286. Report all outcomes; no retuning.",
+  "model_sha256": "ce8090d9ffaddb8bd776ff13fe75fe60bbe60a856e075a80c9279e2f0a02fbe9"
+}

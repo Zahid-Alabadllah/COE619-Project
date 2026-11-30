@@ -4,6 +4,7 @@ import java.util.*;
 public final class CpuForecastBlend {
  private CpuForecastBlend(){}
  static double ar(double[] v,int t){
+  if(System.getProperty("coe619.riskMode","").equals("blend_lad"))return CpuLadModel.forecast(v,t);
   int start=Math.max(0,t-20),n=t-start;if(n<10)return v[t];
   double mx=0,my=0;for(int j=start;j<t;j++){mx+=v[j];my+=v[j+1];}mx/=n;my/=n;
   double xx=0,xy=0;for(int j=start;j<t;j++){xx+=(v[j]-mx)*(v[j]-mx);xy+=(v[j]-mx)*(v[j+1]-my);}
@@ -17,7 +18,8 @@ public final class CpuForecastBlend {
   if(pairs.isEmpty())return v[t];
   if(cautious){double squares=0;for(double[] p:pairs)squares+=p[1]*p[1];double prior=Math.sqrt(squares);pairs.add(new double[]{0,prior});sum+=prior;}
   pairs.sort(Comparator.<double[]>comparingDouble(p->p[0]).thenComparingDouble(p->p[1]));
-  double total=0,weight=0;for(double[] p:pairs){total+=p[1];if(total>=sum/2){weight=Math.max(0,Math.min(1,p[0]));break;}}
+  sum=0;for(double[] p:pairs)sum+=p[1];
+  double total=0,weight=0;for(double[] p:pairs){total+=p[1];if(total>=sum/2-(System.getProperty("coe619.riskMode","").equals("blend_lad")?1e-12*Math.max(1,sum):0)){weight=Math.max(0,Math.min(1,p[0]));break;}}
   return v[t]+weight*(ar(v,t)-v[t]);
  }
  public static void main(String[] args)throws Exception{
