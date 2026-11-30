@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "status": "registered before ranking outcomes",
+  "design": "Two fixed heavy cases 20110420 and 20110409; trend_q90 safety unchanged; power/current-best-fit/forecast-best-fit ranking. THR/IQR unchanged. No tuning grid.",
+  "hypothesis": "Forecast best fit may reduce fragmentation and active host time.",
+  "success": "Report energy, continuous CPU work deficit and migrations against same-risk current ranking and THR/IQR. No win if merely shared packing or increased work loss.",
+  "validation": "Only if mechanism improves, freeze and validate beyond these examined inputs.",
+  "ranking_v1_result": "No energy win over IQR. Forecast vs current packing mixed; no promotion.",
+  "next_registered_before_outcomes": {
+    "design": "Two examined heavy days, current risk/current ranking versus unbuffered trend risk/current ranking. Same 99% threshold, resources, scheduler and exact work accounting. Compare against THR/IQR and matched current control. No quantile tuning.",
+    "reason": "Separate point-forecast behavior from conservative q90 margin."
+  }
+}

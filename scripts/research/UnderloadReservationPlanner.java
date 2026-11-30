@@ -312,6 +312,16 @@ public final class UnderloadReservationPlanner {
                         +" members="+room.members.stream().map(v->v.getId()+":"+demand(v)+":"+v.getTotalCpuMipsUtilization()).toList());
                     double cost = target.getPowerModel().getPower(Math.min(1,powerFraction))
                         - target.getPowerModel().getPower();
+                    // Research best-fit ablation: choose the fullest safe prospective group.
+                    // Current and forecast ranking share every admission/resource rule.
+                    String ranking=System.getProperty("coe619.destinationRanking","power");
+                    if(policy instanceof ResearchRiskPolicy && !ranking.equals("power")) {
+                        Set<Vm> group=Collections.newSetFromMap(new IdentityHashMap<>());
+                        group.addAll(room.members);group.add(vm);
+                        double load=ranking.equals("forecast")?groupRiskForecast(target,group)
+                            :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
+                        cost=-load/capacity;
+                    }
                     if (cost < bestCost) { bestCost=cost; best=target; }
                 }
                 if (best == Host.NULL) { fits=false; break; }
