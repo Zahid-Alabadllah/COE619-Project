@@ -1,0 +1,72 @@
+{
+  "scope": "Development reused inputs. Reactive95/admission95, forecast risk100, same sharedreview/resources. No new validation or universalwinclaim.",
+  "policy_runs": 9,
+  "exact_forecasts": 55754,
+  "ramp_all_outcome_fields_equal_reactive": true,
+  "ramp_diagnostic_difference": "Only lr_predictions counter differs; no changes to measured outcomes or predictive trigger count.",
+  "rows": [
+    {
+      "case": "20110420",
+      "model": "THR",
+      "energy_kwh": 21.220809,
+      "work_loss_percent": 0.007764725813,
+      "migrations": 246
+    },
+    {
+      "case": "20110420",
+      "model": "IQR",
+      "energy_kwh": 20.363413,
+      "work_loss_percent": 0.01192539287,
+      "migrations": 317
+    },
+    {
+      "case": "20110420",
+      "model": "LR",
+      "energy_kwh": 18.6154,
+      "work_loss_percent": 0.0132260823,
+      "migrations": 287
+    },
+    {
+      "case": "20110409",
+      "model": "THR",
+      "energy_kwh": 23.555276,
+      "work_loss_percent": 0.0103811144,
+      "migrations": 362
+    },
+    {
+      "case": "20110409",
+      "model": "IQR",
+      "energy_kwh": 22.163662,
+      "work_loss_percent": 0.0088421405,
+      "migrations": 216
+    },
+    {
+      "case": "20110409",
+      "model": "LR",
+      "energy_kwh": 21.622797,
+      "work_loss_percent": 0.01023389502,
+      "migrations": 213
+    },
+    {
+      "case": "ramp",
+      "model": "THR",
+      "energy_kwh": 21.660054,
+      "work_loss_percent": 0.001456064369,
+      "migrations": 21
+    },
+    {
+      "case": "ramp",
+      "model": "IQR",
+      "energy_kwh": 21.238999,
+      "work_loss_percent": 0.002372241977,
+      "migrations": 61
+    },
+    {
+      "case": "ramp",
+      "model": "LR",
+      "energy_kwh": 19.926846,
+      "work_loss_percent": 0.0020939812410000003,
+      "migrations": 45
+    }
+  ]
+}
