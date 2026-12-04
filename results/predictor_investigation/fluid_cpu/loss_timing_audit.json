@@ -1,0 +1,253 @@
+{
+  "scope": "Retrospective diagnostic on examined runs. Slice duration is not a migration/contention label; no causal classification or new SLA. Each loss total independently reconciles to continuous work audit.",
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "IQR",
+      "loss_mi": 215179.99250240924,
+      "work_loss_percent": 0.012089824960937664,
+      "loss_in_slices_longer10s_percent": 0.0,
+      "first_hour_loss_percent": 14.087136256494793,
+      "top5_fiveminute_bins_loss_percent": 20.492002710389965,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 24211.29714052953
+        },
+        {
+          "start_seconds": 60600,
+          "loss_mi": 5586.299842734428
+        },
+        {
+          "start_seconds": 15300,
+          "loss_mi": 4855.362782608161
+        },
+        {
+          "start_seconds": 42900,
+          "loss_mi": 4806.831542856611
+        },
+        {
+          "start_seconds": 27600,
+          "loss_mi": 4634.898587081893
+        }
+      ]
+    },
+    {
+      "day": "20110420",
+      "model": "LAD99",
+      "loss_mi": 183626.92526245018,
+      "work_loss_percent": 0.010317025104057218,
+      "loss_in_slices_longer10s_percent": 0.0,
+      "first_hour_loss_percent": 13.48841032170482,
+      "top5_fiveminute_bins_loss_percent": 27.403210022518124,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 24211.29714052953
+        },
+        {
+          "start_seconds": 42900,
+          "loss_mi": 7910.6184266136115
+        },
+        {
+          "start_seconds": 62700,
+          "loss_mi": 7443.352174949478
+        },
+        {
+          "start_seconds": 59100,
+          "loss_mi": 6468.546604813292
+        },
+        {
+          "start_seconds": 69600,
+          "loss_mi": 4285.857640655698
+        }
+      ]
+    },
+    {
+      "day": "20110420",
+      "model": "LAD90",
+      "loss_mi": 132677.4560463271,
+      "work_loss_percent": 0.0074544440735801,
+      "loss_in_slices_longer10s_percent": 0.0,
+      "first_hour_loss_percent": 24.349326303573136,
+      "top5_fiveminute_bins_loss_percent": 31.20794277725174,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 24510.30514052953
+        },
+        {
+          "start_seconds": 42900,
+          "loss_mi": 6180.412673595991
+        },
+        {
+          "start_seconds": 40800,
+          "loss_mi": 4573.036113785054
+        },
+        {
+          "start_seconds": 62700,
+          "loss_mi": 3137.0706698701083
+        },
+        {
+          "start_seconds": 2100,
+          "loss_mi": 3005.079963470408
+        }
+      ]
+    },
+    {
+      "day": "20110420",
+      "model": "current99",
+      "loss_mi": 263283.15268992377,
+      "work_loss_percent": 0.014792486950892329,
+      "loss_in_slices_longer10s_percent": 0.0,
+      "first_hour_loss_percent": 9.40749641117369,
+      "top5_fiveminute_bins_loss_percent": 19.110516991773878,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 24211.29714052953
+        },
+        {
+          "start_seconds": 24300,
+          "loss_mi": 7067.2541202550865
+        },
+        {
+          "start_seconds": 25200,
+          "loss_mi": 6640.2610533615225
+        },
+        {
+          "start_seconds": 18000,
+          "loss_mi": 6412.166045173833
+        },
+        {
+          "start_seconds": 40800,
+          "loss_mi": 5983.793271965869
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "model": "IQR",
+      "loss_mi": 150837.46120789426,
+      "work_loss_percent": 0.007493466495760616,
+      "loss_in_slices_longer10s_percent": 0.0,
+      "first_hour_loss_percent": 27.548681589103598,
+      "top5_fiveminute_bins_loss_percent": 37.18612175362106,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 26326.741294374624
+        },
+        {
+          "start_seconds": 59400,
+          "loss_mi": 8910.466446079105
+        },
+        {
+          "start_seconds": 1800,
+          "loss_mi": 7941.652480000227
+        },
+        {
+          "start_seconds": 42300,
+          "loss_mi": 7167.453866665877
+        },
+        {
+          "start_seconds": 9900,
+          "loss_mi": 5744.287887718668
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "model": "LAD99",
+      "loss_mi": 508492.967129583,
+      "work_loss_percent": 0.025261463445501276,
+      "loss_in_slices_longer10s_percent": 57.14783778434165,
+      "first_hour_loss_percent": 67.02393975989922,
+      "top5_fiveminute_bins_loss_percent": 67.31740660199524,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 316877.65928599547
+        },
+        {
+          "start_seconds": 17100,
+          "loss_mi": 7284.717728487558
+        },
+        {
+          "start_seconds": 2700,
+          "loss_mi": 6300.873148894203
+        },
+        {
+          "start_seconds": 7800,
+          "loss_mi": 6193.028863464871
+        },
+        {
+          "start_seconds": 63000,
+          "loss_mi": 5647.999198329232
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "model": "LAD90",
+      "loss_mi": 48213.583051282185,
+      "work_loss_percent": 0.002395206511314883,
+      "loss_in_slices_longer10s_percent": 0.0,
+      "first_hour_loss_percent": 89.32961278872921,
+      "top5_fiveminute_bins_loss_percent": 86.97804974726417,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 27018.12297948222
+        },
+        {
+          "start_seconds": 1800,
+          "loss_mi": 9635.032168996644
+        },
+        {
+          "start_seconds": 2700,
+          "loss_mi": 2981.7655028038234
+        },
+        {
+          "start_seconds": 2400,
+          "loss_mi": 1330.380800000038
+        },
+        {
+          "start_seconds": 1500,
+          "loss_mi": 969.9328000000278
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "model": "current99",
+      "loss_mi": 787521.6062960031,
+      "work_loss_percent": 0.03912334989073553,
+      "loss_in_slices_longer10s_percent": 36.89965248912494,
+      "first_hour_loss_percent": 43.27652946250162,
+      "top5_fiveminute_bins_loss_percent": 45.59704355775564,
+      "top_bins": [
+        {
+          "start_seconds": 0,
+          "loss_mi": 316877.65928599547
+        },
+        {
+          "start_seconds": 18900,
+          "loss_mi": 12841.892957338361
+        },
+        {
+          "start_seconds": 28200,
+          "loss_mi": 10293.216628803222
+        },
+        {
+          "start_seconds": 24300,
+          "loss_mi": 10112.615293178824
+        },
+        {
+          "start_seconds": 17100,
+          "loss_mi": 8961.18568420954
+        }
+      ]
+    }
+  ]
+}

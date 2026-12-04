@@ -1,0 +1,14 @@
+{
+  "scope": "Development interaction check on examined heavy cases; combine already defined90%headroom with decline selector, no threshold sweep or percase configuration.",
+  "arms": [
+    "LAD90 current-load VM choice",
+    "LAD90 decline VM choice"
+  ],
+  "controls": "Existing LAD90MMT and current90MMT plus unchanged THR/IQR; compare futureselection against currentselection under same forecast and threshold.",
+  "success": "Report joint energy/workloss/migrations allcases. No new validation or acceptableSLAclaim; promising result would require independent frozen validation.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "25a7b5bbf04e6048228fbbcdf803b06a3d189a5e87610c09fa42a654822a6ac1",
+    "scripts/research/UnderloadReservationPlanner.java": "926eafd84117f07e49abe619818e9891c47a8096a091aa80c6b22f9fdf444af7",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22"
+  }
+}

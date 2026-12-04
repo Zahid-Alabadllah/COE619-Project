@@ -1,0 +1,63 @@
+{
+  "scope": "Development on examined inputs; fixed90% interaction, not independent validation; no acceptable SLA threshold assumed.",
+  "new_policy_runs": 12,
+  "exact_forecasts": 58316,
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246
+    },
+    {
+      "day": "20110420",
+      "model": "IQR",
+      "energy_kwh": 20.014816,
+      "cpu_work_loss_percent": 0.01208982496,
+      "migrations": 335
+    },
+    {
+      "day": "20110420",
+      "model": "current",
+      "energy_kwh": 20.653811,
+      "cpu_work_loss_percent": 0.007751666519,
+      "migrations": 209
+    },
+    {
+      "day": "20110420",
+      "model": "decline",
+      "energy_kwh": 20.624621,
+      "cpu_work_loss_percent": 0.008259953177,
+      "migrations": 223
+    },
+    {
+      "day": "20110409",
+      "model": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362
+    },
+    {
+      "day": "20110409",
+      "model": "IQR",
+      "energy_kwh": 22.075342,
+      "cpu_work_loss_percent": 0.007493466496,
+      "migrations": 170
+    },
+    {
+      "day": "20110409",
+      "model": "current",
+      "energy_kwh": 22.086524,
+      "cpu_work_loss_percent": 0.002501223133,
+      "migrations": 40
+    },
+    {
+      "day": "20110409",
+      "model": "decline",
+      "energy_kwh": 22.071633,
+      "cpu_work_loss_percent": 0.002294468447,
+      "migrations": 34
+    }
+  ]
+}
