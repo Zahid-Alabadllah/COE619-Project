@@ -2,11 +2,28 @@ package kfupm.coe619;
 
 import org.cloudsimplus.hosts.Host;
 import org.cloudsimplus.selectionpolicies.VmSelectionPolicyMinimumMigrationTime;
+import org.cloudsimplus.selectionpolicies.VmSelectionPolicy;
+import org.cloudsimplus.vms.Vm;
+import java.util.Comparator;
 
 /** Isolated capacity-risk experiment, never the default project policy. */
 public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private long predictions,triggers;
-    public ResearchRiskPolicy() {super(new VmSelectionPolicyMinimumMigrationTime(),.99,10,300);}
+    public ResearchRiskPolicy() {super(selection(),.99,10,300);}
+    private static VmSelectionPolicy selection() {
+        String mode=System.getProperty("coe619.vmSelection","mmt");
+        if(mode.equals("mmt"))return new VmSelectionPolicyMinimumMigrationTime();
+        if(!mode.equals("current") && !mode.equals("forecast"))throw new IllegalArgumentException("Unknown VM selection");
+        return host -> host.getMigratableVms().stream().filter(vm -> !vm.isInMigration())
+            .max(Comparator.comparingDouble((Vm vm) -> selectionScore(host,vm,mode))
+                .thenComparingLong(vm -> -vm.getId()));
+    }
+    private static double selectionScore(Host host,Vm vm,String mode) {
+        double cpu=mode.equals("forecast")?UnderloadReservationPlanner.riskForecast(vm,host)
+            :ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
+        // Research choice: evacuate greatest expected CPU per unit of RAM transfer.
+        return cpu/Math.max(1,vm.getRam().getCapacity());
+    }
     @Override public boolean isOverloaded(Host host) {
         if(!host.isActive() || host.getVmList().isEmpty())return false;
         double current=ConsolidationExperiment.rawExecutingCpuFraction(host);

@@ -1,0 +1,106 @@
+{
+  "priority": "Energy first subject to acceptable CPU performance; acceptable limit not yet agreed with advisor.",
+  "scope": "Examined heavy cases, identical physical setup. Continuous CPU-work deficit is a project simulation metric, not application SLA. Frontier is descriptive, not fresh validation or a forecasting-attribution claim.",
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246,
+      "dominated_by": []
+    },
+    {
+      "day": "20110420",
+      "model": "IQR",
+      "energy_kwh": 20.014816,
+      "cpu_work_loss_percent": 0.01208982496,
+      "migrations": 335,
+      "dominated_by": [
+        "lad"
+      ]
+    },
+    {
+      "day": "20110420",
+      "model": "reactive99",
+      "energy_kwh": 17.633939,
+      "cpu_work_loss_percent": 0.014792486950000001,
+      "migrations": 207,
+      "dominated_by": []
+    },
+    {
+      "day": "20110420",
+      "model": "blend",
+      "energy_kwh": 17.824267,
+      "cpu_work_loss_percent": 0.01246276248,
+      "migrations": 183,
+      "dominated_by": []
+    },
+    {
+      "day": "20110420",
+      "model": "cautious",
+      "energy_kwh": 17.751328,
+      "cpu_work_loss_percent": 0.012946057039999999,
+      "migrations": 205,
+      "dominated_by": []
+    },
+    {
+      "day": "20110420",
+      "model": "lad",
+      "energy_kwh": 17.986058,
+      "cpu_work_loss_percent": 0.0103170251,
+      "migrations": 179,
+      "dominated_by": []
+    },
+    {
+      "day": "20110409",
+      "model": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362,
+      "dominated_by": [
+        "IQR"
+      ]
+    },
+    {
+      "day": "20110409",
+      "model": "IQR",
+      "energy_kwh": 22.075342,
+      "cpu_work_loss_percent": 0.007493466496,
+      "migrations": 170,
+      "dominated_by": []
+    },
+    {
+      "day": "20110409",
+      "model": "reactive99",
+      "energy_kwh": 20.678144,
+      "cpu_work_loss_percent": 0.03912334989,
+      "migrations": 343,
+      "dominated_by": []
+    },
+    {
+      "day": "20110409",
+      "model": "blend",
+      "energy_kwh": 21.389855,
+      "cpu_work_loss_percent": 0.027071216989999997,
+      "migrations": 205,
+      "dominated_by": []
+    },
+    {
+      "day": "20110409",
+      "model": "cautious",
+      "energy_kwh": 21.171877,
+      "cpu_work_loss_percent": 0.030583015820000004,
+      "migrations": 250,
+      "dominated_by": []
+    },
+    {
+      "day": "20110409",
+      "model": "lad",
+      "energy_kwh": 21.432744,
+      "cpu_work_loss_percent": 0.025261463449999997,
+      "migrations": 178,
+      "dominated_by": []
+    }
+  ]
+}

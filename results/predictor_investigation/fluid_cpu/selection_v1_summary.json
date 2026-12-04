@@ -1,0 +1,49 @@
+{
+  "scope": "Examined two heavy cases; same LAD risk/destination rules, current versus future CPU-per-RAM VM selection only. Baselines unchanged. Not fresh validation, no acceptable SLA cutoff invented.",
+  "new_policy_runs": 12,
+  "exact_forecast_calls": 56866,
+  "rows": [
+    {
+      "day": "20110420",
+      "selection": "mmt",
+      "energy_kwh": 17.986058,
+      "cpu_work_loss_percent": 0.0103170251,
+      "migrations": 179
+    },
+    {
+      "day": "20110420",
+      "selection": "current",
+      "energy_kwh": 18.176394,
+      "cpu_work_loss_percent": 0.01125469414,
+      "migrations": 181
+    },
+    {
+      "day": "20110420",
+      "selection": "forecast",
+      "energy_kwh": 18.584333,
+      "cpu_work_loss_percent": 0.01288209498,
+      "migrations": 218
+    },
+    {
+      "day": "20110409",
+      "selection": "mmt",
+      "energy_kwh": 21.432744,
+      "cpu_work_loss_percent": 0.025261463449999997,
+      "migrations": 178
+    },
+    {
+      "day": "20110409",
+      "selection": "current",
+      "energy_kwh": 21.492231,
+      "cpu_work_loss_percent": 0.01236784837,
+      "migrations": 183
+    },
+    {
+      "day": "20110409",
+      "selection": "forecast",
+      "energy_kwh": 21.535529,
+      "cpu_work_loss_percent": 0.01188324391,
+      "migrations": 178
+    }
+  ]
+}

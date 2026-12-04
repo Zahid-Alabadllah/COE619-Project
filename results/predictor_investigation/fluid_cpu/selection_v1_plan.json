@@ -1,0 +1,15 @@
+{
+  "priority": "Energy first; report CPU-work-loss cost and comparison with IQR, do not invent acceptable SLA threshold.",
+  "scope": "Fixed examined heavy cases Apr20/Apr09. Same LAD forecast, admission, scheduler, packing and resources; change VM selection only.",
+  "arms": [
+    "mmt",
+    "current CPU per RAM",
+    "forecast CPU per RAM"
+  ],
+  "control": "Current CPU selection isolates predictive selection benefit; mmt from verified complete LAD batch",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "62bbdfd6b0c6d850f7bce3399144ef5dd47fb70469fbaad1767557fabc453e0d",
+    "scripts/research/UnderloadReservationPlanner.java": "926eafd84117f07e49abe619818e9891c47a8096a091aa80c6b22f9fdf444af7",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22"
+  }
+}
