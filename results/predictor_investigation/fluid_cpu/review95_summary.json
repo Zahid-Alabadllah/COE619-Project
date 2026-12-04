@@ -1,0 +1,63 @@
+{
+  "scope": "Development-tuned95% compromise on examined cases. Shared transfer review allpolicies; cannotcreditsharedsettingstomodelalone. Freshvalidationrequired; no acceptableSLAinvented.",
+  "policy_runs": 12,
+  "exact_forecasts": 49341,
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246
+    },
+    {
+      "day": "20110420",
+      "model": "IQR",
+      "energy_kwh": 20.363413,
+      "cpu_work_loss_percent": 0.01192539287,
+      "migrations": 317
+    },
+    {
+      "day": "20110420",
+      "model": "current",
+      "energy_kwh": 18.338596,
+      "cpu_work_loss_percent": 0.01740236484,
+      "migrations": 323
+    },
+    {
+      "day": "20110420",
+      "model": "blend_lad",
+      "energy_kwh": 19.271444,
+      "cpu_work_loss_percent": 0.0107075095,
+      "migrations": 256
+    },
+    {
+      "day": "20110409",
+      "model": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362
+    },
+    {
+      "day": "20110409",
+      "model": "IQR",
+      "energy_kwh": 22.163662,
+      "cpu_work_loss_percent": 0.0088421405,
+      "migrations": 216
+    },
+    {
+      "day": "20110409",
+      "model": "current",
+      "energy_kwh": 21.347461,
+      "cpu_work_loss_percent": 0.01640629441,
+      "migrations": 293
+    },
+    {
+      "day": "20110409",
+      "model": "blend_lad",
+      "energy_kwh": 21.897475,
+      "cpu_work_loss_percent": 0.00446050594,
+      "migrations": 90
+    }
+  ]
+}

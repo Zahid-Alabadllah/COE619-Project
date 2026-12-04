@@ -1,0 +1,29 @@
+{
+  "kind": "frozen_synthetic_validation",
+  "day_semantics": "Day argument identifies output study container, not a trace date",
+  "scenario": "ramp",
+  "case_labels": {
+    "heavy": "Synthetic ramp"
+  },
+  "executed_case": "heavy",
+  "inactive_cases": "Other manifest slots are compatibility placeholders, not validation outcomes",
+  "derived_trace_sha256": {
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_0.txt": "9df6122ca887dceed7726a035c81cc4aee552f20010046f493686463b32cf855",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_1.txt": "9d36cf719441b12e64cc7dd35d8cd280369bbf1beb8bad36bd416cf30513e555",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_2.txt": "308e19f9b79e9b9d8ac2623ca13da090539a6bdb4f4450628563d4336f48abbc",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_3.txt": "e9e6e41a841449cd9eb7861ca1f952aee94868fbc98aa1d04336d641869739bf",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_4.txt": "12de1abadf0ee58dd5c64a6235a818a2d928e6252e7bb9b4637ae31f338950eb",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_5.txt": "819c66162d82bcd1e114ca12a214e33768b196053837a2c68aab51dd0edbfa1b",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_6.txt": "fc272c7fda77ad9caf3a35eca5daa34076874b95cd7e7eab335072bf0c469dc0",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_7.txt": "be7dbabac4ca2aa8503251705f394ba6985dc62d739bcb4b91adb69d35279bfc",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_8.txt": "6452131f5428bb7980f75ea7b556464644db8723b8be9244a76288e84fd4cc98",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_9.txt": "676ab6e8a86d9681d350a96c1703acbe5be05851e30239455e21ee0ccebb6cf7",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_10.txt": "40c17af3da9a81334ac77108c2bad5f09095d8be0346993c9cbb35d11a4e8275",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_11.txt": "627f2b7a67c7ae6fdcb0f17565d96ea152febfe41d19bea3c6beb15b43533812",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_12.txt": "fb2d022d9cc7f8e2cb98acbd27497f967f844ccc243556f86319e7e7dfadb341",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_13.txt": "e059e965e94b459782138ad697b816b86b99fd589ae52ba047b9a0a0663aee40",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_14.txt": "35bf149a72f040f5356f32482e0d39c805493535f9cf5a1fd0a72070f7a6ed9f",
+    "results/predictor_investigation/review95_synthetic_validation/ramp/traces/vm_15.txt": "808115c8da3ac69ae465cbcb0620fb59263a5180152bdec7d3fb499ac84f3db4"
+  },
+  "plan": "results\\predictor_investigation\\review95_synthetic_validation\\plan.json"
+}

@@ -93,6 +93,8 @@ try {
     $properties += " -Dcoe619.idleShutdownSeconds=$IdleShutdownSeconds"
     $properties += " -Dcoe619.powerGuard=$($PowerGuard.IsPresent.ToString().ToLowerInvariant())"
     if(!$WorkloadManifests) {$WorkloadManifests="$root/manifests"}
+    $provenancePath=Join-Path (Split-Path $WorkloadManifests -Parent) "provenance.json"
+    if(!(Test-Path -LiteralPath $provenancePath)){throw "Workload manifests require matching parent provenance.json"}
     foreach($case in @('diurnal','real_a','real_b','real_c','heavy')) {
         if(!(Test-Path -LiteralPath "$WorkloadManifests/$case.txt")) {throw "Missing workload manifest: $case"}
     }
@@ -133,10 +135,12 @@ try {
         shortfall_definition=$(if($FluidCpu){'continuous_held_trace_offered_minus_delivered_cpu_work'}else{'legacy_requested_api_minus_vm_allocation'})
         cpu_observation_stage=$(if($FluidCpu){'after_completed_host_updates'}else{'legacy_clock_listener'})
         overload_signal=$(if($FluidCpu){'unconstrained_executing_vm_cpu_demand'}else{'allocated_cpu'})
+        workload_kind=(Get-Content -LiteralPath $provenancePath -Raw | ConvertFrom-Json).kind
+        study_day_semantics=(Get-Content -LiteralPath $provenancePath -Raw | ConvertFrom-Json).day_semantics
         workload_manifests=$WorkloadManifests
-        workload_provenance_file="$root/provenance.json"
-        workload_provenance_sha256=(Get-FileHash -LiteralPath "$root/provenance.json" -Algorithm SHA256).Hash
-        case_labels=(Get-Content -LiteralPath "$root/provenance.json" -Raw | ConvertFrom-Json).case_labels
+        workload_provenance_file=$provenancePath
+        workload_provenance_sha256=(Get-FileHash -LiteralPath $provenancePath -Algorithm SHA256).Hash
+        case_labels=(Get-Content -LiteralPath $provenancePath -Raw | ConvertFrom-Json).case_labels
         predictive_underload_admission=$PredictiveUnderloadAdmission.IsPresent
         metric_audit=$AuditMetrics.IsPresent
         nominal_cpu_audit=$AuditCpuDemand.IsPresent
@@ -164,7 +168,7 @@ try {
         $summaryText=Get-Content -LiteralPath $summaryPath -Raw
         Set-Content -LiteralPath $summaryPath -Value ("NON-CAUSAL ORACLE DIAGNOSTIC. LR rows use actual future trace values, not a usable predictor or valid predictive superiority result.`n`n"+$summaryText.TrimEnd()+"`n") -Encoding utf8 -NoNewline
     }
-    $provenance=Get-Content -LiteralPath "$root/provenance.json" -Raw | ConvertFrom-Json
+    $provenance=Get-Content -LiteralPath $provenancePath -Raw | ConvertFrom-Json
     if($provenance.kind -eq 'bitbrains_fluid_simulation') {
         $summaryPath="$output/summary.md"
         $summaryText=Get-Content -LiteralPath $summaryPath -Raw

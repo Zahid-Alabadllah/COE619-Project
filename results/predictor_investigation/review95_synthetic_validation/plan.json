@@ -1,0 +1,18 @@
+{
+  "scope": "Prospective constructed synthetic validation, NOT new real trace data. Chosen before outcomes, include smooth and abrupt cases, report all.",
+  "candidate": "Frozen LAD95,MMT,currentbestfit,post-transfer review; no feedback",
+  "controls": "current95 and repeated THR/IQR under same review/physicalconditions",
+  "scenarios": [
+    "flat70: every VM70%",
+    "staggered triangular40-95%,period4h,phase15min perVM",
+    "pulse35-95%,one5min spike everyhour,4phasegroups15min apart"
+  ],
+  "physical": "Existing heavy configuration6hosts16VMs,288held300s samples,24h persistent jobs. UniformVMs, no hardware changes.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "0c0ad6cbefc4d73315ec1123cb6e0fcd898152485163984232bb8b5a61eb314f",
+    "scripts/research/UnderloadReservationPlanner.java": "0f19714df01ecb5ae4c11d831d1fd72f1b2e9a022c440a8f067747df19b110ca",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7",
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946"
+  }
+}

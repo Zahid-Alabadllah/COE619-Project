@@ -1,0 +1,29 @@
+{
+  "kind": "frozen_synthetic_validation",
+  "day_semantics": "Day argument identifies output study container, not a trace date",
+  "scenario": "pulse",
+  "case_labels": {
+    "heavy": "Synthetic pulse"
+  },
+  "executed_case": "heavy",
+  "inactive_cases": "Other manifest slots are compatibility placeholders, not validation outcomes",
+  "derived_trace_sha256": {
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_0.txt": "67782f7f29c498d3da275206a64377bc6c07cf2536bb52d67360f2a46c33dac6",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_1.txt": "4f57e75a2a6e62fb4b8d44ea2275e90430de711b27cebe8fa7245f2c3b0e7415",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_2.txt": "515040fc537bfa243faa7e7d964e67c073a421e7e27cabbe70f7f6cfbc47b689",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_3.txt": "bfabd6ea4c3d9a1db62a7d26d61aec4befaf1096db8c8d099c39fb7ee1db63d2",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_4.txt": "67782f7f29c498d3da275206a64377bc6c07cf2536bb52d67360f2a46c33dac6",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_5.txt": "4f57e75a2a6e62fb4b8d44ea2275e90430de711b27cebe8fa7245f2c3b0e7415",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_6.txt": "515040fc537bfa243faa7e7d964e67c073a421e7e27cabbe70f7f6cfbc47b689",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_7.txt": "bfabd6ea4c3d9a1db62a7d26d61aec4befaf1096db8c8d099c39fb7ee1db63d2",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_8.txt": "67782f7f29c498d3da275206a64377bc6c07cf2536bb52d67360f2a46c33dac6",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_9.txt": "4f57e75a2a6e62fb4b8d44ea2275e90430de711b27cebe8fa7245f2c3b0e7415",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_10.txt": "515040fc537bfa243faa7e7d964e67c073a421e7e27cabbe70f7f6cfbc47b689",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_11.txt": "bfabd6ea4c3d9a1db62a7d26d61aec4befaf1096db8c8d099c39fb7ee1db63d2",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_12.txt": "67782f7f29c498d3da275206a64377bc6c07cf2536bb52d67360f2a46c33dac6",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_13.txt": "4f57e75a2a6e62fb4b8d44ea2275e90430de711b27cebe8fa7245f2c3b0e7415",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_14.txt": "515040fc537bfa243faa7e7d964e67c073a421e7e27cabbe70f7f6cfbc47b689",
+    "results/predictor_investigation/review95_synthetic_validation/pulse/traces/vm_15.txt": "bfabd6ea4c3d9a1db62a7d26d61aec4befaf1096db8c8d099c39fb7ee1db63d2"
+  },
+  "plan": "results\\predictor_investigation\\review95_synthetic_validation\\plan.json"
+}

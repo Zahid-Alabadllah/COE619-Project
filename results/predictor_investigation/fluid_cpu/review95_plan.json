@@ -1,0 +1,14 @@
+{
+  "scope": "Development tuning on examined Apr20/Apr09 heavy cases; NOT fresh validation. Single95% midpoint motivated by measured99%/90% tradeoff, not a hidden threshold grid or standard.",
+  "arms": [
+    "current95 plus shared post-transfer review",
+    "LAD95 plus same review"
+  ],
+  "unchanged": "MMTselection,currentbestfit,forecastformula,resources,accounting,THR/IQRconfiguration; same rule allcases.",
+  "success": "Energy and continuous CPU work loss relative to repeatedTHR/IQR and identicalcurrent95 control. If promising, freeze and validate newworkloads. No acceptable SLA limit invented.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "0c0ad6cbefc4d73315ec1123cb6e0fcd898152485163984232bb8b5a61eb314f",
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946",
+    "scripts/research/UnderloadReservationPlanner.java": "0f19714df01ecb5ae4c11d831d1fd72f1b2e9a022c440a8f067747df19b110ca"
+  }
+}
