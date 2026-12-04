@@ -1,0 +1,11 @@
+{
+  "scope": "Single new VM selection hypothesis on examined heavy Apr20/Apr09, same LAD99 and resources; no threshold sweep.",
+  "selection": "Maximum(currentCPU-forecastCPU)/RAM, ties maximumcurrentCPU/RAM then smallestVMid. Warmup predictions equalcurrent so reproduces current selection, not arbitraryID policy.",
+  "controls": "Verified currentCPU selection and MMT from prior fixed studies; THR/IQR unchanged.",
+  "attribution": "Compare decline with current selection to isolate future information; report energy and CPU work loss jointly, do not invent acceptable SLA or choosepercaseafteroutcomes.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "25a7b5bbf04e6048228fbbcdf803b06a3d189a5e87610c09fa42a654822a6ac1",
+    "scripts/research/UnderloadReservationPlanner.java": "926eafd84117f07e49abe619818e9891c47a8096a091aa80c6b22f9fdf444af7",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Two examined heavy cases, future-change selection ablation. No new independent validation; all baselines identical; warmup roundtrip check0mismatches/9216input samples.",
+  "policy_runs": 6,
+  "exact_forecasts": 28636,
+  "rows": [
+    {
+      "day": "20110420",
+      "selection": "decline",
+      "energy_kwh": 17.956634,
+      "cpu_work_loss_percent": 0.008994355882,
+      "migrations": 172
+    },
+    {
+      "day": "20110420",
+      "selection": "current",
+      "energy_kwh": 18.176394,
+      "cpu_work_loss_percent": 0.01125469414,
+      "migrations": 181
+    },
+    {
+      "day": "20110420",
+      "selection": "mmt",
+      "energy_kwh": 17.986058,
+      "cpu_work_loss_percent": 0.0103170251,
+      "migrations": 179
+    },
+    {
+      "day": "20110409",
+      "selection": "decline",
+      "energy_kwh": 21.579147,
+      "cpu_work_loss_percent": 0.01136234614,
+      "migrations": 174
+    },
+    {
+      "day": "20110409",
+      "selection": "current",
+      "energy_kwh": 21.492231,
+      "cpu_work_loss_percent": 0.01236784837,
+      "migrations": 183
+    },
+    {
+      "day": "20110409",
+      "selection": "mmt",
+      "energy_kwh": 21.432744,
+      "cpu_work_loss_percent": 0.025261463449999997,
+      "migrations": 178
+    }
+  ]
+}

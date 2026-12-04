@@ -18,12 +18,18 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private static VmSelectionPolicy selection() {
         String mode=System.getProperty("coe619.vmSelection","mmt");
         if(mode.equals("mmt"))return new VmSelectionPolicyMinimumMigrationTime();
-        if(!mode.equals("current") && !mode.equals("forecast"))throw new IllegalArgumentException("Unknown VM selection");
+        if(!mode.equals("current") && !mode.equals("forecast") && !mode.equals("decline"))throw new IllegalArgumentException("Unknown VM selection");
         return host -> host.getMigratableVms().stream().filter(vm -> !vm.isInMigration())
             .max(Comparator.comparingDouble((Vm vm) -> selectionScore(host,vm,mode))
+                .thenComparingDouble(vm -> mode.equals("decline")?ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock())/Math.max(1,vm.getRam().getCapacity()):0)
                 .thenComparingLong(vm -> -vm.getId()));
     }
     private static double selectionScore(Host host,Vm vm,String mode) {
+        if(mode.equals("decline")) {
+            double current=ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
+            double future=UnderloadReservationPlanner.riskForecast(vm,host);
+            return (current-future)/Math.max(1,vm.getRam().getCapacity());
+        }
         double cpu=mode.equals("forecast")?UnderloadReservationPlanner.riskForecast(vm,host)
             :ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
         // Research choice: evacuate greatest expected CPU per unit of RAM transfer.

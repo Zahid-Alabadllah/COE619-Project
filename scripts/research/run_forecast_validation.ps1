@@ -13,7 +13,7 @@ param(
     [switch]$FluidCpu,
     [ValidateSet('','current','blend','blend_cautious','blend_lad','robust','trend','trend_guard','trend_q90','persistence_guard','persistence_q90','oracle_diagnostic')][string]$RiskMode='',
     [ValidateSet('power','current','forecast')][string]$DestinationRanking='power',
-    [ValidateSet('mmt','current','forecast')][string]$VmSelection='mmt',
+    [ValidateSet('mmt','current','forecast','decline')][string]$VmSelection='mmt',
     [ValidateRange(0.5,1.0)][double]$RiskThreshold=0.99,
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
