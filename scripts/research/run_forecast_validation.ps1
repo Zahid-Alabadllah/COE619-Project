@@ -14,6 +14,7 @@ param(
     [ValidateSet('','current','blend','blend_cautious','blend_lad','robust','trend','trend_guard','trend_q90','persistence_guard','persistence_q90','oracle_diagnostic')][string]$RiskMode='',
     [ValidateSet('power','current','forecast')][string]$DestinationRanking='power',
     [ValidateSet('mmt','current','forecast')][string]$VmSelection='mmt',
+    [ValidateRange(0.5,1.0)][double]$RiskThreshold=0.99,
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",
@@ -71,7 +72,7 @@ try {
     if ($GlobalPacking) { $properties += ' -Dcoe619.globalPacking=true' }
     if ($FluidCpu) { $properties += ' -Dcoe619.fluidCpu=true' }
     if ($RiskMode) { $properties += " -Dcoe619.riskMode=$RiskMode" }
-    $properties += " -Dcoe619.destinationRanking=$DestinationRanking -Dcoe619.vmSelection=$VmSelection"
+    $properties += " -Dcoe619.destinationRanking=$DestinationRanking -Dcoe619.vmSelection=$VmSelection -Dcoe619.riskThreshold=$($RiskThreshold.ToString([System.Globalization.CultureInfo]::InvariantCulture))"
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($FullDay) { $properties += ' -Dcoe619.fullDay=true' }
     if ($AuditMetrics) { $properties += " -Dcoe619.metricAuditDirectory=$output/metric_audit" }
@@ -118,7 +119,7 @@ try {
         underload_demand_sources=$UnderloadDemandSources.IsPresent
         vm_group_admission=$VmGroupAdmission.IsPresent; collect_vm_demand=$CollectVmDemand.IsPresent
         early_source_forecast=$EarlySourceForecast.IsPresent
-        vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){.99}else{$null})
+        vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){$RiskThreshold}else{$null})
         forecast_is_causal=($RiskMode -ne 'oracle_diagnostic')
         fluid_cpu=$FluidCpu.IsPresent; nominal_cpu_overcommit=$(if($FluidCpu){2}else{1})
         fluid_model_revision=$(if($FluidCpu){'time_consistent_v2'}else{$null})

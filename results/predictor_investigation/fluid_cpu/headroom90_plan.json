@@ -1,0 +1,14 @@
+{
+  "scope": "Fixed90%CPU risk/admission threshold,10%headroom project design choice, NOT an SLA standard. One predeclared setting, no sweep. Examined heavy Apr20/Apr09.",
+  "arms": [
+    "current90",
+    "LAD90"
+  ],
+  "unchanged": "Same mmt VM choice, current best-fit packing, physical CPU sharing and resources. THR/IQR unchanged.",
+  "success": "Report energy and continuous CPU work loss versusTHR/IQR and matched current90; credit prediction only for difference from matched control; no absolute acceptable-SLA threshold invented.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "c2e130c4627803c0f0e22563f255aeb28df32c45b72f8726dcaf86cb5a698705",
+    "scripts/research/UnderloadReservationPlanner.java": "926eafd84117f07e49abe619818e9891c47a8096a091aa80c6b22f9fdf444af7",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22"
+  }
+}

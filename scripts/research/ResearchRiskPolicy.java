@@ -9,7 +9,12 @@ import java.util.Comparator;
 /** Isolated capacity-risk experiment, never the default project policy. */
 public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private long predictions,triggers;
-    public ResearchRiskPolicy() {super(selection(),.99,10,300);}
+    public ResearchRiskPolicy() {super(selection(),riskThreshold(),10,300);}
+    private static double riskThreshold(){
+        double value=Double.parseDouble(System.getProperty("coe619.riskThreshold","0.99"));
+        if(!Double.isFinite(value) || value<=0 || value>1)throw new IllegalArgumentException("Invalid risk threshold");
+        return value;
+    }
     private static VmSelectionPolicy selection() {
         String mode=System.getProperty("coe619.vmSelection","mmt");
         if(mode.equals("mmt"))return new VmSelectionPolicyMinimumMigrationTime();
@@ -27,12 +32,12 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     @Override public boolean isOverloaded(Host host) {
         if(!host.isActive() || host.getVmList().isEmpty())return false;
         double current=ConsolidationExperiment.rawExecutingCpuFraction(host);
-        if(current>.99)return true;
+        if(current>riskThreshold())return true;
         if(System.getProperty("coe619.riskMode").equals("current"))return false;
         if(!host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty())return false;
         double predicted=UnderloadReservationPlanner.groupRiskForecast(host,host.getVmList());
         predicted/=host.getTotalMipsCapacity();predictions++;
-        boolean warning=predicted>.99;
+        boolean warning=predicted>riskThreshold();
         if(warning)triggers++;
         System.out.printf(java.util.Locale.ROOT,"CAPACITY_RISK time=%s host=%d current=%s forecast=%s warning=%s%n",
             host.getSimulation().clock(),host.getId(),current,predicted,warning);

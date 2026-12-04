@@ -1,0 +1,63 @@
+{
+  "scope": "Single preregistered90% threshold on examined inputs; continuous work loss is not application SLA. Do not credit shared headroom/packing changes to prediction alone.",
+  "policy_runs": 12,
+  "exact_forecasts": 26867,
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246
+    },
+    {
+      "day": "20110420",
+      "model": "IQR",
+      "energy_kwh": 20.014816,
+      "cpu_work_loss_percent": 0.01208982496,
+      "migrations": 335
+    },
+    {
+      "day": "20110420",
+      "model": "current",
+      "energy_kwh": 19.520232,
+      "cpu_work_loss_percent": 0.01594712595,
+      "migrations": 389
+    },
+    {
+      "day": "20110420",
+      "model": "blend_lad",
+      "energy_kwh": 20.58059,
+      "cpu_work_loss_percent": 0.007454444073999999,
+      "migrations": 211
+    },
+    {
+      "day": "20110409",
+      "model": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362
+    },
+    {
+      "day": "20110409",
+      "model": "IQR",
+      "energy_kwh": 22.075342,
+      "cpu_work_loss_percent": 0.007493466496,
+      "migrations": 170
+    },
+    {
+      "day": "20110409",
+      "model": "current",
+      "energy_kwh": 21.753449,
+      "cpu_work_loss_percent": 0.009490898294,
+      "migrations": 182
+    },
+    {
+      "day": "20110409",
+      "model": "blend_lad",
+      "energy_kwh": 22.042461,
+      "cpu_work_loss_percent": 0.002395206511,
+      "migrations": 31
+    }
+  ]
+}
