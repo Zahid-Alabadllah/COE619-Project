@@ -1,0 +1,91 @@
+{
+  "scope": "Prospective fixed constructed synthetic validation, not new real data. Model and traces unchanged; report all cases. Energy benefit of forecasting isolated by current95 control, not just THR/IQR.",
+  "policy_runs": 18,
+  "exact_forecasts": 37274,
+  "rows": [
+    {
+      "scenario": "flat",
+      "model": "THR",
+      "energy_kwh": 21.839902,
+      "cpu_work_loss_percent": 0.0012521178510000001,
+      "migrations": 8
+    },
+    {
+      "scenario": "flat",
+      "model": "IQR",
+      "energy_kwh": 21.8399,
+      "cpu_work_loss_percent": 0.001289366572,
+      "migrations": 9
+    },
+    {
+      "scenario": "flat",
+      "model": "current",
+      "energy_kwh": 21.839904,
+      "cpu_work_loss_percent": 0.0012182553780000001,
+      "migrations": 6
+    },
+    {
+      "scenario": "flat",
+      "model": "blend_lad",
+      "energy_kwh": 21.839904,
+      "cpu_work_loss_percent": 0.0012182553780000001,
+      "migrations": 6
+    },
+    {
+      "scenario": "ramp",
+      "model": "THR",
+      "energy_kwh": 21.660054,
+      "cpu_work_loss_percent": 0.001456064369,
+      "migrations": 21
+    },
+    {
+      "scenario": "ramp",
+      "model": "IQR",
+      "energy_kwh": 21.238999,
+      "cpu_work_loss_percent": 0.002372241977,
+      "migrations": 61
+    },
+    {
+      "scenario": "ramp",
+      "model": "current",
+      "energy_kwh": 19.926846,
+      "cpu_work_loss_percent": 0.0020939812410000003,
+      "migrations": 45
+    },
+    {
+      "scenario": "ramp",
+      "model": "blend_lad",
+      "energy_kwh": 20.146216,
+      "cpu_work_loss_percent": 0.00243827062,
+      "migrations": 60
+    },
+    {
+      "scenario": "pulse",
+      "model": "THR",
+      "energy_kwh": 12.694842,
+      "cpu_work_loss_percent": 0.01479113251,
+      "migrations": 384
+    },
+    {
+      "scenario": "pulse",
+      "model": "IQR",
+      "energy_kwh": 12.897433,
+      "cpu_work_loss_percent": 0.030482144930000003,
+      "migrations": 619
+    },
+    {
+      "scenario": "pulse",
+      "model": "current",
+      "energy_kwh": 12.69494,
+      "cpu_work_loss_percent": 0.011377794240000001,
+      "migrations": 384
+    },
+    {
+      "scenario": "pulse",
+      "model": "blend_lad",
+      "energy_kwh": 12.69494,
+      "cpu_work_loss_percent": 0.011377794240000001,
+      "migrations": 384
+    }
+  ]
+}
