@@ -1,0 +1,17 @@
+{
+  "scope": "Development after ramp failure: all reused inputs, NOT fresh validation. Isolate forecast physical risk100% from reactive policy95%; no other changes.",
+  "cases": [
+    "heavyApr20",
+    "heavyApr09",
+    "constructedramp"
+  ],
+  "controls": "Existing95current and LAD95/95 runs plus repeatedTHR/IQR; sameMMT/currentbestfit/sharedposttransferreview.",
+  "hypothesis": "Predicting policy95 crossing can move VMs earlier than physical shortage; forecast100 warning/veto may avoid unnecessary moves while current95 retains reactive headroom.",
+  "constraints": "Hard RAM/BW/storage and physicalCPU sharing unchanged; future source/destinationlimit100%, currentadmission95%. Report all outcomes and attribution, no SLA claim.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "a32f1048b6711802cde8b3c0b211fce77bd5f0d3907244814603fb54bbc61224",
+    "scripts/research/UnderloadReservationPlanner.java": "5514ca3c0094e6b06a24e3c0d48b8709e48deeb246ff285ad0a264b550f27ca2",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946"
+  }
+}

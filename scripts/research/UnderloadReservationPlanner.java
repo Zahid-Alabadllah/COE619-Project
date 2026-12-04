@@ -171,8 +171,9 @@ public final class UnderloadReservationPlanner {
         Set<Vm> unique=Collections.newSetFromMap(new IdentityHashMap<>());unique.addAll(members);unique.add(candidate);
         double future=groupRiskForecast(host,unique);
         future/=host.getTotalMipsCapacity();
-        boolean safe=future<=ConsolidationExperiment.resolvedUpperThreshold(policy,host);
-        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s threshold=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe,ConsolidationExperiment.resolvedUpperThreshold(policy,host));
+        double limit=((ResearchRiskPolicy)policy).forecastRiskThreshold(host);
+        boolean safe=future<=limit;
+        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s threshold=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe,limit);
         return safe;
     }
     public static double prospectiveRawCpu(VmAllocationPolicyMigrationAbstract policy,Host host,Vm candidate,Vm temporary) {
