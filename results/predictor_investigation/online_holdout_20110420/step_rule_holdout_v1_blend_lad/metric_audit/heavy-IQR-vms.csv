@@ -1,0 +1,17 @@
+vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi,progress_mi
+0,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1220.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,1630622
+1,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1221.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,1728794
+2,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1222.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,253630
+3,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1225.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,1843826
+4,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1226.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,14728744
+5,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1227.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,16546106
+6,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1228.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,14886066
+7,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1229.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,7649928
+8,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1230.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,12570612
+9,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1231.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,1296078
+10,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1232.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,1201124
+11,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1233.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,5306958
+12,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1236.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,75590
+13,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1237.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,15660
+14,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1238.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,100128
+15,"results\predictor_investigation\step_rule_real_holdout\traces\vm_1241.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,0

@@ -1,0 +1,165 @@
+{
+  "scope": "First policy validation on fixed cohort from previously unparsed FastStorage block. Same provider, not independent provider. Repeated diurnal compatibility control excluded from new-data claims. Frozenmodelandinputsunchanged,all30rowschecked.",
+  "rows": [
+    {
+      "case": "diurnal",
+      "label": "Repeatedsyntheticcompatibilitycontrol",
+      "model": "THR",
+      "energy_kwh": 9.437881,
+      "work_loss_percent": 0.002047729414,
+      "migrations": 31
+    },
+    {
+      "case": "diurnal",
+      "label": "Repeatedsyntheticcompatibilitycontrol",
+      "model": "IQR",
+      "energy_kwh": 9.496058,
+      "work_loss_percent": 0.001598756958,
+      "migrations": 26
+    },
+    {
+      "case": "diurnal",
+      "label": "Repeatedsyntheticcompatibilitycontrol",
+      "model": "current",
+      "energy_kwh": 8.212416,
+      "work_loss_percent": 0.001313158831,
+      "migrations": 18
+    },
+    {
+      "case": "real_a",
+      "label": "NewVMgroupA",
+      "model": "THR",
+      "energy_kwh": 12.636708,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_a",
+      "label": "NewVMgroupA",
+      "model": "IQR",
+      "energy_kwh": 12.636708,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_a",
+      "label": "NewVMgroupA",
+      "model": "current",
+      "energy_kwh": 12.636708,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_b",
+      "label": "NewVMgroupB",
+      "model": "THR",
+      "energy_kwh": 12.633343,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_b",
+      "label": "NewVMgroupB",
+      "model": "IQR",
+      "energy_kwh": 12.633343,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_b",
+      "label": "NewVMgroupB",
+      "model": "current",
+      "energy_kwh": 12.633343,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_c",
+      "label": "NewVMgroupC",
+      "model": "THR",
+      "energy_kwh": 12.630118,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_c",
+      "label": "NewVMgroupC",
+      "model": "IQR",
+      "energy_kwh": 12.630118,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_c",
+      "label": "NewVMgroupC",
+      "model": "current",
+      "energy_kwh": 12.630118,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "heavy",
+      "label": "NewVMgroupD,nohigh-loadselection",
+      "model": "THR",
+      "energy_kwh": 8.60791,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "heavy",
+      "label": "NewVMgroupD,nohigh-loadselection",
+      "model": "IQR",
+      "energy_kwh": 8.60791,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "heavy",
+      "label": "NewVMgroupD,nohigh-loadselection",
+      "model": "current",
+      "energy_kwh": 8.60791,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "diurnal",
+      "label": "Repeatedsyntheticcompatibilitycontrol",
+      "model": "blend_lad",
+      "energy_kwh": 8.227,
+      "work_loss_percent": 0.001289578345,
+      "migrations": 18
+    },
+    {
+      "case": "real_a",
+      "label": "NewVMgroupA",
+      "model": "blend_lad",
+      "energy_kwh": 12.636708,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_b",
+      "label": "NewVMgroupB",
+      "model": "blend_lad",
+      "energy_kwh": 12.633343,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "real_c",
+      "label": "NewVMgroupC",
+      "model": "blend_lad",
+      "energy_kwh": 12.630118,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    },
+    {
+      "case": "heavy",
+      "label": "NewVMgroupD,nohigh-loadselection",
+      "model": "blend_lad",
+      "energy_kwh": 8.60791,
+      "work_loss_percent": 0.0,
+      "migrations": 0
+    }
+  ]
+}

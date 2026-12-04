@@ -1,0 +1,15 @@
+{
+  "scope": "First policy outcome exposure for final98 previously unparsed FastStorage files; same provider, not independent provider. No model/setting changes after outcomes.",
+  "selection": "Numeric files1153..1250,first76complete VMs earliest common UTCday,time/completeness only,no CPU-load selection or scaling",
+  "candidate": "Frozen step-LAD,reactive95,forecastphysical100exceptmissing/previouschange>5%headroom,MMT,currentbestfit,sharedposttransferreview",
+  "controls": "current95samepacking/review and repeatedTHR/IQR",
+  "reporting": "Consecutive20/20/20/16VMgroups; legacyheavy slot is groupD not high-load selection; repeateddiurnal compatibilitycontrol is not newvalidation",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "b6aa7c4b5fdcd2a62cc5372e03766655e8fe0c40b96941f6b64d690119435417",
+    "scripts/research/UnderloadReservationPlanner.java": "b256665ee06a952f91cf102225de7ad8a734f7b6f81c6cb3b31cdd3197e22db3",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7",
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946",
+    "scripts/research/FluidHost.java": "632eda79ef79e16c60e332629b18909f4eb765781cd3ab4f362b3f5148f7b4e5"
+  }
+}
