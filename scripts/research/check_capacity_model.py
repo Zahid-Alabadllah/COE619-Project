@@ -140,10 +140,10 @@ def main():
                 group_scores[key]=(point,actual,bound)
         elif line.startswith('CAPACITY_RISK '):
             p=fields(line)
-            assert (p['warning']=='true')==(float(p['forecast'])>metadata['risk_threshold'])
+            assert (p['warning']=='true')==(float(p['forecast'])>float(p.get('threshold',metadata['risk_threshold'])))
             counts['overload_warnings']+=p['warning']=='true'
         elif line.startswith('DESTINATION_RISK '):
-            p=fields(line);assert (p['accepted']=='true')==(float(p['forecast'])<=metadata['risk_threshold'])
+            p=fields(line);assert (p['accepted']=='true')==(float(p['forecast'])<=float(p.get('threshold',metadata['risk_threshold'])))
             counts['destination_rejections']+=p['accepted']=='false'
         elif line.startswith('FLUID_WORK_AUDIT '):
             p=fields(line);work_ledgers[p['scenario'],p['policy']]=p

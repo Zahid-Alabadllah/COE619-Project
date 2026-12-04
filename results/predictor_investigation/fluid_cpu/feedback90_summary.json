@@ -1,0 +1,59 @@
+{
+  "scope": "Examined developmental cases. Event occurs after completed measured interval, no retroactive changes; sticky global99-to90rule. Source and event/work/ownership/transfer checks pass. Not application SLA or fresh validation.",
+  "new_policy_runs": 12,
+  "exact_forecasts": 23584,
+  "rows": [
+    {
+      "day": "20110420",
+      "mode": "current",
+      "energy_kwh": 17.633939,
+      "work_loss_percent": 0.014792486950000001,
+      "migrations": 207,
+      "events": []
+    },
+    {
+      "day": "20110420",
+      "mode": "blend_lad",
+      "energy_kwh": 17.986058,
+      "work_loss_percent": 0.0103170251,
+      "migrations": 179,
+      "events": []
+    },
+    {
+      "day": "20110409",
+      "mode": "current",
+      "energy_kwh": 21.79604,
+      "work_loss_percent": 0.02246828932,
+      "migrations": 180,
+      "events": [
+        {
+          "time": "300.0",
+          "host": "1",
+          "vm": "9",
+          "from": "3.4768000000000003",
+          "duration": "296.5232",
+          "host_demand": "8980.0",
+          "threshold": "0.90"
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "mode": "blend_lad",
+      "energy_kwh": 22.085759,
+      "work_loss_percent": 0.01709172064,
+      "migrations": 37,
+      "events": [
+        {
+          "time": "300.0",
+          "host": "1",
+          "vm": "9",
+          "from": "3.4768000000000003",
+          "duration": "296.5232",
+          "host_demand": "8980.0",
+          "threshold": "0.90"
+        }
+      ]
+    }
+  ]
+}

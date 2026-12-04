@@ -6,7 +6,7 @@ import org.cloudsimplus.schedulers.MipsShare;
 
 /** CPU ownership stays at the source until RAM transfer finishes. */
 public final class FluidHost extends ConsolidationExperiment.MigrationAwareHost {
-    private record WorkSlice(double time,MipsShare allocation,double demand,Map<FluidCpuModel,Double> models) { }
+    private record WorkSlice(double time,MipsShare allocation,double demand,Map<FluidCpuModel,Double> models,double hostDemand,boolean copying) { }
     private final Map<Vm,WorkSlice> work=new IdentityHashMap<>();
     private double offeredMi,deliveredMi;
     private long positiveSlices;
@@ -47,7 +47,7 @@ public final class FluidHost extends ConsolidationExperiment.MigrationAwareHost 
         if(models.isEmpty())return super.updateVmProcessing(vm,time,next);
         if(models.size()!=1 || vm.getCloudletScheduler().getCloudletExecList().size()!=1)
             throw new IllegalStateException("Temporal study expects one trace job per VM: vm="+vm.getId()+" models="+models.size()+" jobs="+vm.getCloudletScheduler().getCloudletExecList().size());
-        WorkSlice previous=work.getOrDefault(vm,new WorkSlice(time,new MipsShare(vm.getPesNumber(),0),0,Map.of()));
+        WorkSlice previous=work.getOrDefault(vm,new WorkSlice(time,new MipsShare(vm.getPesNumber(),0),0,Map.of(),0,false));
         double dt=time-previous.time();
         if(dt < -1e-9)throw new IllegalStateException("CPU processing time went backwards");
         if(dt>0) {
@@ -59,6 +59,10 @@ public final class FluidHost extends ConsolidationExperiment.MigrationAwareHost 
                 if(Math.abs(middle-entry.getValue())>1e-7)
                     throw new IllegalStateException("Missed CPU boundary host="+getId()+" vm="+vm.getId()+" previous="+previous.time()+" now="+time+" cached="+entry.getValue()+" middle="+middle);
             }
+            if(Boolean.getBoolean("coe619.feedbackHeadroom") && getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy
+                && dt>10 && !previous.copying() && previous.hostDemand()>getTotalMipsCapacity()+1e-6
+                && previous.demand()>previous.allocation().totalMips()+1e-6)
+                ResearchRiskPolicy.reportSustainedShortage(this,vm,previous.time(),time,previous.hostDemand());
             offeredMi+=previous.demand()*dt;
             deliveredMi+=Math.min(previous.demand(),previous.allocation().totalMips())*dt;
             positiveSlices++;
@@ -72,7 +76,8 @@ public final class FluidHost extends ConsolidationExperiment.MigrationAwareHost 
         double delay=vm.updateProcessing(time,new MipsShare(current)); // No elapsed time; refresh current observation.
         Map<FluidCpuModel,Double> demands=new IdentityHashMap<>();
         for(var model:models)demands.put(model,model.desiredAt(time));
-        work.put(vm,new WorkSlice(time,new MipsShare(current),FluidVmScheduler.rawDemand(vm,time),demands));
+        work.put(vm,new WorkSlice(time,new MipsShare(current),FluidVmScheduler.rawDemand(vm,time),demands,
+            getVmList().stream().filter(v->v.getHost()==this && !getVmsMigratingIn().contains(v)).mapToDouble(v->FluidVmScheduler.rawDemand(v,time)).sum(),getVmsMigratingOut().contains(vm)));
         return delay>0?Math.min(delay,next):next;
     }
     @Override public double getCpuMipsUtilization() {

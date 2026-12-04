@@ -1,0 +1,102 @@
+{
+  "scope": "Retrospective long slices>10s; source ownership from work slices; host capacity8000MIPS fixed study; transfer log timestamps rounded to milliseconds. Midpoint demand classification, not full-interval causal proof or SLA.",
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "LAD99",
+      "long_interval_loss_mi": {},
+      "examples": []
+    },
+    {
+      "day": "20110420",
+      "model": "LAD90",
+      "long_interval_loss_mi": {},
+      "examples": []
+    },
+    {
+      "day": "20110409",
+      "model": "LAD99",
+      "long_interval_loss_mi": {
+        "raw_host_demand_exceeds8000": 290592.7359999998
+      },
+      "examples": [
+        {
+          "host": "1",
+          "vm": "9",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 1500.0,
+          "allocation": 1336.30289532294,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        },
+        {
+          "host": "1",
+          "vm": "10",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 1420.0,
+          "allocation": 1265.033407572383,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        },
+        {
+          "host": "1",
+          "vm": "11",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 920.0,
+          "allocation": 819.5991091314031,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        },
+        {
+          "host": "1",
+          "vm": "12",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 1300.0,
+          "allocation": 1158.129175946548,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        },
+        {
+          "host": "1",
+          "vm": "13",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 1540.0,
+          "allocation": 1371.9376391982184,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        },
+        {
+          "host": "1",
+          "vm": "14",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 1320.0,
+          "allocation": 1175.946547884187,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        },
+        {
+          "host": "1",
+          "vm": "15",
+          "start": 3.4768000000000003,
+          "end": 300.0,
+          "demand": 980.0,
+          "allocation": 873.0512249443208,
+          "host_demand_at_midpoint": 8980.0,
+          "category": "raw_host_demand_exceeds8000"
+        }
+      ]
+    },
+    {
+      "day": "20110409",
+      "model": "LAD90",
+      "long_interval_loss_mi": {},
+      "examples": []
+    }
+  ]
+}

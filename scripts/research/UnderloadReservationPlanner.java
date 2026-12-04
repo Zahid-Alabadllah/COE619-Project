@@ -172,7 +172,7 @@ public final class UnderloadReservationPlanner {
         double future=groupRiskForecast(host,unique);
         future/=host.getTotalMipsCapacity();
         boolean safe=future<=ConsolidationExperiment.resolvedUpperThreshold(policy,host);
-        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe);
+        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s threshold=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe,ConsolidationExperiment.resolvedUpperThreshold(policy,host));
         return safe;
     }
     public static double prospectiveRawCpu(VmAllocationPolicyMigrationAbstract policy,Host host,Vm candidate,Vm temporary) {

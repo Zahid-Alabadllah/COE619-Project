@@ -1,0 +1,16 @@
+{
+  "scope": "Development on examined heavy Apr20/Apr09, not fresh validation. No percase routing; same rule in all runs.",
+  "rule": "Start99%; after a completed>10second interval with VMworkloss, snapshot host raw demand>physicalCPU, and VM not copying, switch global policy admission/overload threshold to90% for rest of this simulation. No retroactive changes.",
+  "rationale": "Prior forensic audit found sustained capacity shortage in second case;10s separator is project design beyond3.2768s standard transfers in this setup, NOT SLA standard.",
+  "arms": [
+    "current99 with feedback",
+    "LAD99 with feedback"
+  ],
+  "unchanged": "MMTselection,currentbestfit,forecastformula,physicalresources,work/energy accounting; compare repeatedTHR/IQR and oldfixed99/90controls.",
+  "success": "Report energy/work loss jointly; attribute prediction only beyond identical current-feedback controller. No absolute acceptable SLA limit assumed.",
+  "sources": {
+    "scripts/research/FluidHost.java": "632eda79ef79e16c60e332629b18909f4eb765781cd3ab4f362b3f5148f7b4e5",
+    "scripts/research/ResearchRiskPolicy.java": "0c0ad6cbefc4d73315ec1123cb6e0fcd898152485163984232bb8b5a61eb314f",
+    "scripts/research/UnderloadReservationPlanner.java": "0f19714df01ecb5ae4c11d831d1fd72f1b2e9a022c440a8f067747df19b110ca"
+  }
+}

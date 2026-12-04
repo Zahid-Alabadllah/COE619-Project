@@ -10,6 +10,7 @@ param(
     [switch]$CollectVmDemand,
     [switch]$EarlySourceForecast,
     [switch]$GlobalPacking,
+    [switch]$FeedbackHeadroom,
     [switch]$FluidCpu,
     [ValidateSet('','current','blend','blend_cautious','blend_lad','robust','trend','trend_guard','trend_q90','persistence_guard','persistence_q90','oracle_diagnostic')][string]$RiskMode='',
     [ValidateSet('power','current','forecast')][string]$DestinationRanking='power',
@@ -46,6 +47,7 @@ if ($FluidCpu -and (!$ReadOnlyUnderload -or !$GlobalPacking -or !$AuditCpuDemand
 if ($FluidCpu -and (!$ExactWindow -or !$FullDay -or $MixedJobs)) {throw 'Time-consistent fluid study currently requires persistent full-day jobs and ExactWindow; MixedJobs is not validated'}
 if ($RiskMode -and (!$GlobalPacking -or !$CollectVmDemand -or $EarlySourceForecast -or $VmGroupAdmission)) {throw 'Risk comparison requires global current-demand packing and VM observations only'}
 if ($PredictiveUnderloadAdmission -and (!$UnderloadDemandAdmission -or $Model -ne 'robust_guard')) { throw 'Predictive admission requires robust_guard and demand admission' }
+if ($FeedbackHeadroom -and (!$FluidCpu -or $RiskThreshold -ne 0.99 -or $RiskMode -notin @('current','blend_lad'))) { throw 'Feedback study requires FluidCpu, base threshold99%, and current or LAD mode' }
 $codeRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Push-Location $codeRoot
 $priorJavaOptions = $env:JAVA_TOOL_OPTIONS
@@ -69,6 +71,7 @@ try {
     if ($VmGroupAdmission) { $properties += ' -Dcoe619.vmGroupAdmission=true' }
     if ($CollectVmDemand) { $properties += ' -Dcoe619.collectVmDemand=true' }
     if ($EarlySourceForecast) { $properties += ' -Dcoe619.earlySourceForecast=true' }
+    if ($FeedbackHeadroom) { $properties += ' -Dcoe619.feedbackHeadroom=true' }
     if ($GlobalPacking) { $properties += ' -Dcoe619.globalPacking=true' }
     if ($FluidCpu) { $properties += ' -Dcoe619.fluidCpu=true' }
     if ($RiskMode) { $properties += " -Dcoe619.riskMode=$RiskMode" }
@@ -119,7 +122,7 @@ try {
         underload_demand_sources=$UnderloadDemandSources.IsPresent
         vm_group_admission=$VmGroupAdmission.IsPresent; collect_vm_demand=$CollectVmDemand.IsPresent
         early_source_forecast=$EarlySourceForecast.IsPresent
-        vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){$RiskThreshold}else{$null})
+        feedback_headroom=$FeedbackHeadroom.IsPresent; vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){$RiskThreshold}else{$null})
         forecast_is_causal=($RiskMode -ne 'oracle_diagnostic')
         fluid_cpu=$FluidCpu.IsPresent; nominal_cpu_overcommit=$(if($FluidCpu){2}else{1})
         fluid_model_revision=$(if($FluidCpu){'time_consistent_v2'}else{$null})
