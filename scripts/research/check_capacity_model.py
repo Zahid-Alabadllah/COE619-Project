@@ -58,6 +58,18 @@ def main():
             near(value,inputs[vm][int(time//300)%288]/100,'observed raw input')
             if observations[vm]:assert time-observations[vm][-1][0]>=300-1e-6
             observations[vm].append((time,value));counts['raw_samples']+=1
+        elif line.startswith('FORECAST_STEP_LIMIT '):
+            p=fields(line);time=float(p['time']);ids=p['vms'].split(';');previous_bin=int(time//300)-1
+            current=sum(capacities[v]*inputs[v][int(time//300)%288]/100 for v in ids);past=0.;missing=False
+            for vm in ids:
+                prior=[(t,y) for t,y in observations[vm] if t<time-1e-6 and int(t//300)==previous_bin]
+                if prior:past+=prior[-1][1]*capacities[vm]
+                else:missing=True
+            near(current,float(p['current']),'step current');near(past,float(p['past']),'step observed past')
+            assert (p['missing']=='true')==missing
+            headroom=(1-metadata['risk_threshold'])*8000;near(headroom,float(p['headroom']),'step headroom')
+            expected=metadata['risk_threshold'] if missing or abs(current-past)>headroom+1e-6 else metadata['forecast_risk_threshold']
+            near(expected,float(p['threshold']),'causal step threshold');counts['step_limit_checks']+=1
         elif line.startswith('VM_BLEND_FORECAST '):
             from evaluate_blend_selector import select as blend
             if metadata['risk_mode']=='blend_cautious':from evaluate_regularized_blend import select as blend

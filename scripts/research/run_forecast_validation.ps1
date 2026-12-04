@@ -18,6 +18,7 @@ param(
     [ValidateSet('mmt','current','forecast','decline')][string]$VmSelection='mmt',
     [ValidateRange(0.5,1.0)][double]$RiskThreshold=0.99,
     [ValidateRange(0.0,1.0)][double]$ForecastRiskThreshold=0,
+    [ValidateSet("static","step")][string]$ForecastRule="static",
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",
@@ -77,6 +78,7 @@ try {
     if ($FeedbackHeadroom) { $properties += ' -Dcoe619.feedbackHeadroom=true' }
     if ($GlobalPacking) { $properties += ' -Dcoe619.globalPacking=true' }
     if ($FluidCpu) { $properties += ' -Dcoe619.fluidCpu=true' }
+    $properties += " -Dcoe619.forecastRule=$ForecastRule"
     if ($ForecastRiskThreshold -gt 0) { $properties += " -Dcoe619.forecastRiskThreshold=$($ForecastRiskThreshold.ToString([System.Globalization.CultureInfo]::InvariantCulture))" }
     if ($RiskMode) { $properties += " -Dcoe619.riskMode=$RiskMode" }
     $properties += " -Dcoe619.destinationRanking=$DestinationRanking -Dcoe619.vmSelection=$VmSelection -Dcoe619.riskThreshold=$($RiskThreshold.ToString([System.Globalization.CultureInfo]::InvariantCulture))"
@@ -129,7 +131,7 @@ try {
         vm_group_admission=$VmGroupAdmission.IsPresent; collect_vm_demand=$CollectVmDemand.IsPresent
         early_source_forecast=$EarlySourceForecast.IsPresent
         post_transfer_review=$PostTransferReview.IsPresent; feedback_headroom=$FeedbackHeadroom.IsPresent; vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){$RiskThreshold}else{$null})
-        forecast_risk_threshold=$(if($ForecastRiskThreshold -gt 0){$ForecastRiskThreshold}else{$null}); forecast_threshold_follows_reactive=($ForecastRiskThreshold -eq 0)
+        forecast_rule=$ForecastRule; forecast_risk_threshold=$(if($ForecastRiskThreshold -gt 0){$ForecastRiskThreshold}else{$null}); forecast_threshold_follows_reactive=($ForecastRiskThreshold -eq 0)
         forecast_is_causal=($RiskMode -ne 'oracle_diagnostic')
         fluid_cpu=$FluidCpu.IsPresent; nominal_cpu_overcommit=$(if($FluidCpu){2}else{1})
         fluid_model_revision=$(if($FluidCpu){'time_consistent_v2'}else{$null})

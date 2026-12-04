@@ -30,10 +30,28 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         feedbackState(host.getSimulation());
         return Boolean.getBoolean("coe619.feedbackHeadroom") && feedbackActive?Math.min(.90,riskThreshold()):riskThreshold();
     }
-    public double forecastRiskThreshold(Host host){
-        double value=Double.parseDouble(System.getProperty("coe619.forecastRiskThreshold",Double.toString(getOverUtilizationThreshold(host))));
-        if(!Double.isFinite(value) || value<=0 || value>1)throw new IllegalArgumentException("Invalid forecast risk threshold");
-        return value;
+    public double forecastRiskThreshold(Host host){return forecastRiskThreshold(host,host.getVmList());}
+    public double forecastRiskThreshold(Host host,java.util.Collection<Vm> members){
+        double physical=Double.parseDouble(System.getProperty("coe619.forecastRiskThreshold",Double.toString(getOverUtilizationThreshold(host))));
+        if(!Double.isFinite(physical) || physical<=0 || physical>1)throw new IllegalArgumentException("Invalid forecast risk threshold");
+        if(!System.getProperty("coe619.forecastRule","static").equals("step"))return physical;
+        var ordered=members.stream().distinct().sorted(Comparator.comparingLong(Vm::getId)).toList();
+        double now=host.getSimulation().clock(),current=0,past=0;boolean missing=false;
+        long previousBin=(long)Math.floor(now/300)-1;
+        for(Vm vm:ordered){
+            current+=ConsolidationExperiment.rawVmDemand(vm,now);
+            var history=ConsolidationExperiment.vmDemandObservations(vm);boolean found=false;
+            for(int i=history.size()-1;i>=0;i--){var point=history.get(i);long bin=(long)Math.floor(point.time()/300);
+                if(point.time()<now-1e-6 && bin==previousBin){past+=point.fraction()*vm.getTotalMipsCapacity();found=true;break;}
+                if(bin<previousBin)break;
+            }
+            if(!found)missing=true;
+        }
+        double headroom=(1-getOverUtilizationThreshold(host))*host.getTotalMipsCapacity();
+        double limit=missing || Math.abs(current-past)>headroom+1e-6?getOverUtilizationThreshold(host):physical;
+        String ids=ordered.stream().map(vm->Long.toString(vm.getId())).collect(java.util.stream.Collectors.joining(";"));
+        System.out.printf(java.util.Locale.ROOT,"FORECAST_STEP_LIMIT time=%s host=%d vms=%s current=%s past=%s missing=%s headroom=%s threshold=%s%n",now,host.getId(),ids,current,past,missing,headroom,limit);
+        return limit;
     }
     private static VmSelectionPolicy selection() {
         String mode=System.getProperty("coe619.vmSelection","mmt");

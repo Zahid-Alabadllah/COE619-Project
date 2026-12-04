@@ -1,0 +1,11 @@
+{
+  "scope": "Development on already examined heavyApr20/Apr09 and constructedramp. Not fresh validation; no scenario-dependent routes.",
+  "rule": "Current/admission95%. Forecast limit95% if missing precedingbin observations or absolute observed group-demand change>5%physicalcapacity; otherwise forecast limit100%. Fixed numerical tolerance1e-6MIPS. Currentgroup membership reconstructed from perVMpast observations; no future values.",
+  "controls": "Verifiedfixed95/95,fixed95/100,current95,allsharedreview andsameMMT/resources. No acceptableSLA/probabilisticguarantee claimed.",
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "b6aa7c4b5fdcd2a62cc5372e03766655e8fe0c40b96941f6b64d690119435417",
+    "scripts/research/UnderloadReservationPlanner.java": "b256665ee06a952f91cf102225de7ad8a734f7b6f81c6cb3b31cdd3197e22db3",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946"
+  }
+}
