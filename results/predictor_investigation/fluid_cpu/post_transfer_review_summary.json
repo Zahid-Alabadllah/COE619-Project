@@ -1,0 +1,71 @@
+{
+  "scope": "Shared post-transfer review timing on examined heavycases, allTHR/IQR rerun under same rule. Timing contributions must not be credited solely to forecast. Accounting unchanged.",
+  "policy_runs": 12,
+  "exact_forecasts": 48423,
+  "rows": [
+    {
+      "day": "20110420",
+      "model": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246,
+      "review_events": 3
+    },
+    {
+      "day": "20110420",
+      "model": "IQR",
+      "energy_kwh": 20.363413,
+      "cpu_work_loss_percent": 0.01192539287,
+      "migrations": 317,
+      "review_events": 10
+    },
+    {
+      "day": "20110420",
+      "model": "current",
+      "energy_kwh": 17.633939,
+      "cpu_work_loss_percent": 0.014792486950000001,
+      "migrations": 207,
+      "review_events": 8
+    },
+    {
+      "day": "20110420",
+      "model": "blend_lad",
+      "energy_kwh": 17.986058,
+      "cpu_work_loss_percent": 0.0103170251,
+      "migrations": 179,
+      "review_events": 10
+    },
+    {
+      "day": "20110409",
+      "model": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362,
+      "review_events": 2
+    },
+    {
+      "day": "20110409",
+      "model": "IQR",
+      "energy_kwh": 22.163662,
+      "cpu_work_loss_percent": 0.0088421405,
+      "migrations": 216,
+      "review_events": 12
+    },
+    {
+      "day": "20110409",
+      "model": "current",
+      "energy_kwh": 20.678904,
+      "cpu_work_loss_percent": 0.024628914,
+      "migrations": 343,
+      "review_events": 38
+    },
+    {
+      "day": "20110409",
+      "model": "blend_lad",
+      "energy_kwh": 21.433504,
+      "cpu_work_loss_percent": 0.01076702755,
+      "migrations": 178,
+      "review_events": 19
+    }
+  ]
+}

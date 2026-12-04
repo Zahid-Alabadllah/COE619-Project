@@ -11,6 +11,7 @@ param(
     [switch]$EarlySourceForecast,
     [switch]$GlobalPacking,
     [switch]$FeedbackHeadroom,
+    [switch]$PostTransferReview,
     [switch]$FluidCpu,
     [ValidateSet('','current','blend','blend_cautious','blend_lad','robust','trend','trend_guard','trend_q90','persistence_guard','persistence_q90','oracle_diagnostic')][string]$RiskMode='',
     [ValidateSet('power','current','forecast')][string]$DestinationRanking='power',
@@ -71,6 +72,7 @@ try {
     if ($VmGroupAdmission) { $properties += ' -Dcoe619.vmGroupAdmission=true' }
     if ($CollectVmDemand) { $properties += ' -Dcoe619.collectVmDemand=true' }
     if ($EarlySourceForecast) { $properties += ' -Dcoe619.earlySourceForecast=true' }
+    if ($PostTransferReview) { $properties += ' -Dcoe619.postTransferReview=true' }
     if ($FeedbackHeadroom) { $properties += ' -Dcoe619.feedbackHeadroom=true' }
     if ($GlobalPacking) { $properties += ' -Dcoe619.globalPacking=true' }
     if ($FluidCpu) { $properties += ' -Dcoe619.fluidCpu=true' }
@@ -122,7 +124,7 @@ try {
         underload_demand_sources=$UnderloadDemandSources.IsPresent
         vm_group_admission=$VmGroupAdmission.IsPresent; collect_vm_demand=$CollectVmDemand.IsPresent
         early_source_forecast=$EarlySourceForecast.IsPresent
-        feedback_headroom=$FeedbackHeadroom.IsPresent; vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){$RiskThreshold}else{$null})
+        post_transfer_review=$PostTransferReview.IsPresent; feedback_headroom=$FeedbackHeadroom.IsPresent; vm_selection=$VmSelection; destination_ranking=$DestinationRanking; global_packing=$GlobalPacking.IsPresent; risk_mode=$RiskMode; risk_threshold=$(if($RiskMode){$RiskThreshold}else{$null})
         forecast_is_causal=($RiskMode -ne 'oracle_diagnostic')
         fluid_cpu=$FluidCpu.IsPresent; nominal_cpu_overcommit=$(if($FluidCpu){2}else{1})
         fluid_model_revision=$(if($FluidCpu){'time_consistent_v2'}else{$null})

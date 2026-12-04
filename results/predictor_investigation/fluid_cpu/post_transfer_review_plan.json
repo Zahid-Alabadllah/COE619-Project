@@ -1,0 +1,10 @@
+{
+  "scope": "Development timing sensitivity on examined heavyApr20/Apr09. Shared rule applied toTHR/IQR and current/LAD, no additional feedbackheadroom.",
+  "rule": "After real migration completes, if any activehost currently has rawdemand>physicalCPU, schedule one deduplicated native optimization update after minimumeventdelay. No future data, no accounting change.",
+  "controls": "Same99%threshold,MMT,currentbestfit andphysicalresources. Compareforecast againstcurrent under identical reviewtiming; changedbaselinefigures must be labelled shared-controller contribution.",
+  "sources": {
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946",
+    "scripts/research/FluidHost.java": "632eda79ef79e16c60e332629b18909f4eb765781cd3ab4f362b3f5148f7b4e5",
+    "scripts/research/ResearchRiskPolicy.java": "0c0ad6cbefc4d73315ec1123cb6e0fcd898152485163984232bb8b5a61eb314f"
+  }
+}

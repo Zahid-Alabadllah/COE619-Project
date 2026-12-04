@@ -1,0 +1,6 @@
+{
+  "all_three_rows_identical": true,
+  "feedback_enabled": false,
+  "post_transfer_review_enabled": false,
+  "scope": "Exact known heavy-case compatibility after opt-in controller additions, not fresh validation"
+}
