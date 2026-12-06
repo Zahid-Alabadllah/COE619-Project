@@ -1,12 +1,12 @@
 COE619 QUICK SPEAKING NOTES
 
-Use these as cues. Pause on the charts and give Dr. Zhani time to ask questions.
+Aim for about 3 minutes on slides 1–5, leaving the rest of the 5–10 minute meeting for questions. Slide 6 is backup.
 
 1. Opening
 "Since our last meeting, I've tested a new way to predict CPU use and tried using that prediction to choose which virtual machine to move."
 
 2. What changed
-"Think of two VMs on one server. Each has its own file with a CPU reading every five minutes. Before, I used those files to run the VMs, measured their combined CPU use on the server, and forecast that server total. Now I forecast CPU for each VM separately and add the two forecasts to estimate what the server will need. The files stay separate in both versions."
+"Think of two VMs on one server. Each has its own file with a CPU reading every five minutes. Each file tells the simulator how much CPU that VM asks for at each five-minute step. Before, I forecast from the server’s recorded total CPU use. Now I forecast CPU for each VM separately and add the two forecasts to estimate what the server will need. The files stay separate in both versions."
 
 One line to remember: Before, combine the CPU readings, then forecast. Now, forecast each VM first, then combine.
 
@@ -18,8 +18,8 @@ If asked what the model name means: For each VM, I use first-order autoregressio
 4. Accuracy
 "On these three days, the green bars are lower. The new model made smaller average misses than the old one. Yellow is the simple guess that CPU stays where it is. These are older CPU recordings that I tested this semester."
 
-5. Migration test, if there is time
-"I tried moving the VM using the most CPU now, then choosing by the biggest expected drop. The forecast-based choice saved a little energy on one workload and used a little more on the other. Both tests used April 2011 recordings and ran in December 2026."
-
-6. Close
+5. Close
 "Next I'll check when a better VM choice actually lets a server stay off longer. I'd like your advice on how much CPU performance loss we should allow when judging energy savings."
+
+6. Backup, if asked about energy
+"I tried moving the VM using the most CPU now, then choosing by the biggest expected drop. The forecast-based choice saved a little energy on one workload and used a little more on the other. Both tests used April 2011 recordings and ran in December 2026."
