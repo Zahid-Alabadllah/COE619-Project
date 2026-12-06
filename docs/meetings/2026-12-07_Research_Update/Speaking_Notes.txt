@@ -11,7 +11,7 @@ SLIDE 3
 My first predictor used ordinary least squares to extend a time trend from ten host readings. I wanted a forecast that depended less on extreme errors and kept each VM’s history through migrations. I call the new model a per-VM LAD–AR(1) blend. LAD means least absolute deviations. AR(1) means that the fitted model uses one input to predict the next reading: the current CPU value.
 
 SLIDE 4
-These bars compare five-minute prediction errors on the same observations. Unchanged CPU means predicting that the next value will equal the current one. This is an important simple baseline.
+Blue is the original ordinary least squares forecast. Yellow is the simplest baseline, called persistence: if CPU is 60% now, predict 60% in five minutes. Green is the new per-VM blend. Each bar shows the average size of the miss in CPU percentage points. Lower is better.
 
 SLIDE 5
 Here I changed only the VM-selection rule. Both arms use the same LAD predictor, step-based risk limit, best-fit destination ranking and CPU-sharing simulator. Current-CPU selection chooses the VM with the most current demand per unit of RAM. The alternative chooses the largest forecast decline per unit of RAM. VM RAM is equal in these cases.
