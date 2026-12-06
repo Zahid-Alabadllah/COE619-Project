@@ -1,0 +1,76 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+const ROOT=process.cwd(), NM='C:/Users/zahed/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
+process.env.RUNTIME_NODE_MODULES=NM;
+const require=createRequire(path.join(NM,'entry.cjs'));
+const {Presentation,PresentationFile}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
+const SKILL='C:/Users/zahed/.codex/plugins/cache/openai-primary-runtime/presentations/26.1205.10035/skills/presentations';
+const {finalizePresentation,makeSpeakerNotesParagraphs,applyPresentationChartFont}=await import(pathToFileURL(SKILL+'/container_tools/artifact_tool_utils.mjs'));
+const {defineLayoutSlot,fillLayoutSlot,addSlideNumber}=await import(pathToFileURL(SKILL+'/container_tools/native_layout_slots.mjs'));
+const BUILD=path.join(ROOT,'target/meeting-build'),OUT=path.join(BUILD,'validated');
+await fs.mkdir(OUT,{recursive:true});
+const data=async f=>JSON.parse(await fs.readFile(path.join(ROOT,'results/predictor_investigation',f),'utf8'));
+const a=await data('rnd_lad_stable_recheck/results.json'),b=await data('rnd_lad_stable_fixed_days/results.json'),sel=await data('step_selection_validation/summary.json');
+const scores=[a.rows.find(r=>r.size===4).scores,...b.rows.filter(r=>r.size===4).map(r=>({...r.models,ols:r.models.ols10}))];
+const C={bg:'#F7F8F4',navy:'#172F3A',teal:'#008574',gray:'#59707B',blue:'#456C80',gold:'#D89A38',light:'#DCE7E2'};
+const p=Presentation.create({slideSize:{width:1280,height:720}});
+const font='Arial',blank={style:'solid',fill:'none',width:0};
+function box(s,name,text,x,y,w,h,size=20,color=C.navy,bold=false){const z=s.shapes.add({name,geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:blank});z.text=text;z.text.style={fontFamily:font,fontSize:size+'pt',color,bold,insets:0,verticalAlignment:'top',autoFit:'none'};return z;}
+function rect(s,x,y,w,h,color){return s.shapes.add({name:'Accent',geometry:'rect',position:{left:x,top:y,width:w,height:h},fill:color,line:blank});}
+const master=p.masters.add('Research body');
+addSlideNumber(master,{position:{left:1175,top:673,width:40,height:22},style:{fontFamily:font,fontSize:'11pt',color:C.gray,alignment:'right',insets:0}});
+const layout=p.layouts.add('Research update');layout.setParentLayoutId(master.id);
+const titleSlot=defineLayoutSlot(layout,{name:'Title',type:'title',index:0,position:{left:64,top:44,width:1150,height:62},style:{fontFamily:font,fontSize:'32pt',bold:true,color:C.navy,insets:0}});
+const subSlot=defineLayoutSlot(layout,{name:'Subtitle',type:'subtitle',index:1,position:{left:64,top:117,width:1150,height:66},style:{fontFamily:font,fontSize:'18pt',color:C.gray,insets:0}});
+const sourceSlot=defineLayoutSlot(layout,{name:'Source footnote',type:'body',index:2,position:{left:64,top:672,width:1080,height:32},style:{fontFamily:font,fontSize:'10pt',italic:true,color:C.gray,insets:0}});
+const scripts=[];
+function notes(s,cues,sources){s.speakerNotes.text=makeSpeakerNotesParagraphs({cues,sources});scripts.push(cues[0]);}
+function slide(title,subtitle,source){const s=p.slides.add({layoutId:layout.id});s.background.fill=C.bg;fillLayoutSlot(s,titleSlot,title);fillLayoutSlot(s,subSlot,subtitle);fillLayoutSlot(s,sourceSlot,source);return s;}
+function chart(s,categories,series,x,y,w,h,max,format='0.00'){
+ const z=s.charts.add('bar',{position:{left:x,top:y,width:w,height:h},categories,series,barOptions:{direction:'column',grouping:'clustered',gapWidth:110,overlap:0},hasLegend:true,legend:{position:'top',textStyle:{typeface:font,fontSize:'15pt',fill:C.navy}},chartFill:C.bg,chartLine:blank,plotAreaFill:C.bg,plotAreaLine:blank,xAxis:{textStyle:{typeface:font,fontSize:'15pt',fill:C.navy},line:{style:'solid',fill:C.light,width:1}},yAxis:{min:0,max,numberFormatCode:format,textStyle:{typeface:font,fontSize:'13pt',fill:C.gray},majorGridlines:{style:'solid',fill:C.light,width:1}},dataLabels:{showValue:true,showCategoryName:false,showSeriesName:false,showLegendKey:false,showPercent:false,showBubbleSize:false,position:'outEnd',numberFormatCode:format,numberFormatSourceLinked:false,textStyle:{typeface:font,fontSize:'14pt',fill:C.navy}}});applyPresentationChartFont(z,{fontFamily:font});return z;
+}
+// Plain academic cover matches the prior meeting's restrained design.
+let s=p.slides.add();s.background.fill=C.bg;
+rect(s,64,96,72,8,C.teal);
+box(s,'Kicker','COE 619  /  RESEARCH PROGRESS',64,138,1100,40,17,C.teal,true);
+box(s,'Title','Energy-aware predictive\nVM consolidation',64,213,1145,180,42,C.navy,true);
+box(s,'Subtitle','A focused update on forecasting and VM selection',64,417,1100,58,23,C.gray);
+box(s,'Presenter','Zahid Alabadllah\nAdvisor: Dr. Mohamed Faten Zhani',64,518,1100,70,18,C.navy);
+const date=box(s,'Date','7 December 2026',64,626,900,35,17,C.gray);date.text.italic=true;
+notes(s,['I have a short update on two parts of the project: improving the CPU forecast and testing how to use it when choosing a VM to migrate. These are selected research results, rather than the full experiment history.'],['Prepared 6 December 2026 for the planned 7 December discussion. Project title and identity from project records.']);
+s=slide('A more robust five-minute forecast','Use recent CPU observations, then check whether the forecast improves decisions','Source: COE619 predictor implementation and integration checks');
+const items=[['Observe','Read each VM\'s recent CPU use.'],['Predict','Fit the relationship between\nconsecutive readings using\nabsolute prediction errors.'],['Blend','Combine the estimate with\ncurrent CPU, using only\npast observed errors.']];
+items.forEach((v,i)=>{let x=64+i*392;box(s,'Step '+i,'0'+(i+1),x,222,340,50,28,C.teal,true);box(s,'Panel heading',v[0],x,296,340,46,26,C.navy,true);rect(s,x,354,340,2,C.light);box(s,'Explanation '+i,v[1],x,383,340,145,20,C.navy);});
+box(s,'Conclusion','The next reading is five minutes ahead. The predictor uses no future samples.',64,578,1130,60,21,C.teal,true);
+notes(s,['The original predictor fitted a simple line through recent CPU readings. This candidate predicts the next reading from previous readings, using least absolute deviations, or LAD. In plain English, it minimizes total absolute error, so large errors have less influence than in squared-error fitting.','The blend learns from errors that have already occurred. It can stay close to the latest CPU value when the fitted model has not been helpful. The underlying model uses up to 20 resolved pairs, and the blend uses up to 20 resolved errors. This is our experimental design, not a claimed universal standard.','The research helpers are opt-in. The PR2/default OLS evidence remains preserved. Java and Python forecast parity and simulator checks are documented separately.'],['scripts/research/CpuLadModel.java; scripts/research/CpuForecastBlend.java; docs/RESUME_PREDICTOR.md; results/predictor_investigation/fluid_cpu/lad_stable_causal_checks.json']);
+s=slide('Lower average forecast error on three tested days','Real workload data from 1–3 September 2013, grouped into sets of four VMs','Source: COE619 numerical-repair accuracy rechecks, Bitbrains Rnd workload');
+box(s,'Panel heading','Average absolute error (CPU percentage points)',64,195,1100,35,17,C.navy);
+chart(s,['1 September','2 September','3 September'],[{name:'Original OLS',values:scores.map(x=>Number(x.ols.mae_pp.toFixed(12))),fill:C.blue},{name:'Unchanged CPU',values:scores.map(x=>Number(x.persistence.mae_pp.toFixed(12))),fill:C.gold},{name:'New predictor',values:scores.map(x=>Number(x.blend.mae_pp.toFixed(12))),fill:C.teal}],64,245,1130,320,.7,'0.000');
+box(s,'Interpretation','Lower is better. Average error improved, while some large-error scores worsened.',64,590,1130,60,19,C.navy);
+notes(s,['These bars compare five-minute prediction errors on the same observations. Unchanged CPU means predicting that the next value will equal the current one. This is an important simple baseline.','For example, predicting 60% when actual CPU is 62% gives an absolute error of two percentage points. The chart averages absolute differences for fixed groups of four VMs. It does not directly measure energy savings.','These are September data dates, not dates when I performed the research. The chart uses all three days from the checked cohort, with 76 complete VMs on September 1 and 74 on each following day. The two grouping views overlap and are not independent datasets.','The original first-use September results survived a numerical tie-breaking repair. The values shown are repair rechecks of examined data, not new independent validation. Average error also improved 4.1–6.4% versus the previous blend across the four- and eight-VM views. Some RMSE results worsened; OLS remains stronger on the synthetic day/night case.'],['results/predictor_investigation/rnd_lad_stable_recheck/results.json: rows size4, scores ols/persistence/blend.mae_pp','results/predictor_investigation/rnd_lad_stable_fixed_days/results.json: rows size4, models ols10/persistence/blend.mae_pp']);
+s=slide('Using the forecast to choose which VM moves','Two heavy development cases, with the same predictor and safety rules in both arms','Source: COE619 matched VM-selection experiment, fixed 24-hour simulations');
+const get=(day,selection)=>sel.rows.find(r=>r.day===day&&r.selection===selection&&r.policy==='LR');
+chart(s,['Heavy A','Heavy B'],[{name:'Choose by current CPU',values:['20110420','20110409'].map(d=>get(d,'current').energy_kwh),fill:C.blue},{name:'Choose by forecast decline',values:['20110420','20110409'].map(d=>get(d,'decline').energy_kwh),fill:C.teal}],64,208,745,360,25,'0.00');
+box(s,'Panel heading','Energy (kWh)',64,180,500,30,17,C.navy);
+box(s,'Panel heading','Heavy A',863,233,330,40,23,C.navy,true);box(s,'Case A result','1.15% less energy\n22% less CPU work loss\n37 fewer migrations',863,288,330,130,20,C.teal);
+box(s,'Panel heading','Heavy B',863,443,330,40,23,C.navy,true);box(s,'Case B result','0.13% more energy\nLower CPU work loss\n15 fewer migrations',863,494,330,120,20,C.gray);
+box(s,'Limit','A useful result in one case. The existing minimum-migration-time choice still uses less energy in both.',64,593,730,62,17,C.gray);
+notes(s,['Here I changed only the VM-selection rule. Both arms use the same LAD predictor, step-based risk limit, best-fit destination ranking and CPU-sharing simulator. Current-CPU selection chooses the VM with the most current demand per unit of RAM. The alternative chooses the largest forecast decline per unit of RAM. VM RAM is equal in these cases.','Heavy A uses April 20, 2011 traces and Heavy B uses April 9, 2011 traces. They are previously examined development cases, not fresh validation. The first case is a scoped energy benefit from using forecasts in VM selection. The second case shows the trade-off, so this is not a universal win.','CPU work loss is the fraction of requested simulated CPU work that was not delivered. It includes contention and migration effects. It is our continuous work metric, not an application response-time guarantee or published PDM. Heavy A loss falls from 0.01148296147% to 0.008965886225%, about21.92% relative. Heavy B loss falls from0.006981526755% to0.006360058712%.','Current selection is an experimental comparator, not THR or IQR. The existing minimum-migration-time choice uses slightly less energy in both cases. I have therefore kept the new selection option experimental. All12 policy runs passed physical checks and 97662 forecasts matched independent replay.'],['results/predictor_investigation/step_selection_validation/summary.json: rows LR, selections current and decline','results/predictor_investigation/fluid_cpu/step_forecast_summary.json: existing minimum-migration-time comparator']);
+s=slide('Next: make the energy benefit consistent','Energy saving remains the objective, with a clear limit on CPU performance loss','Source: COE619 research checkpoint, 6 December 2026');
+box(s,'Panel heading','Completed checkpoint',64,230,520,45,25,C.navy,true);rect(s,64,286,520,2,C.light);
+box(s,'Completed','A stronger forecast on the tested real data.\n\nA working link from forecasts to VM choice.\n\nVerified simulation and replay checks.',64,321,520,230,21,C.navy);
+box(s,'Panel heading','Next experiment',690,230,520,45,25,C.navy,true);rect(s,690,286,520,2,C.light);
+box(s,'Next','Check when a chosen move helps a host shut down.\n\nValidate the frozen rule on further workloads.\n\nAgree an acceptable CPU-loss limit.',690,321,520,230,21,C.navy);
+box(s,'Closing','Current conclusion: promising progress, with energy trade-offs still under study',64,597,1150,50,20,C.teal,true);
+notes(s,['This is the stopping point I wanted to show today: the predictor is more accurate on the tested real data, it is integrated, and there is a scoped benefit from using forecasts in VM selection. I am not claiming the project is finished.','I will examine whether the selected migration actually allows a host to switch off or avoids another move later. Then I will freeze that decision rule and test it on further workloads.','One question for discussion: which CPU-performance constraint should we use when judging energy savings? The simulator reports CPU work not delivered, but an acceptable threshold needs to match the project evaluation objective.','Further checks, including quiet unused VM groups and synthetic stress cases, show ties or trade-offs. They remain in the research record. These selected slides do not imply that all tested workloads improved. PR2 is unchanged.'],['docs/RESUME_PREDICTOR.md; results/predictor_investigation/step_stress_validation/summary.json; results/predictor_investigation/step_rule_real_holdout/summary.json']);
+for(let i=0;i<p.slides.items.length;i++){const img=await p.export({slide:p.slides.items[i],format:'png',scale:1});await fs.writeFile(path.join(BUILD,`slide-${i+1}.png`),new Uint8Array(await img.arrayBuffer()));}
+const draft=path.join(BUILD,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(draft);
+await fs.writeFile(path.join(ROOT,'docs/meetings/2026-12-07_Research_Update/Speaking_Notes.txt'),scripts.map((x,i)=>`SLIDE ${i+1}\n${x}`).join('\n\n'));
+const annotated=path.join(BUILD,'annotated-4.pptx');
+execFileSync('C:/Users/zahed/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe',[path.join(ROOT,'docs/meetings/2026-12-07_Research_Update/chart_sources.py'),draft,annotated],{stdio:'inherit'});
+const final=path.join(OUT,'COE619_Research_Progress.pptx');
+await finalizePresentation({workspaceDir:ROOT,candidatePath:annotated,finalPath:final,pythonExecutable:'C:/Users/zahed/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe',integrityValidatorPath:SKILL+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:SKILL+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry'],explicitTotalSlideCount:5,requiredNativeChartOwnerSlides:[3,4],fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(BUILD,'validation.json')});
+console.log(final);
