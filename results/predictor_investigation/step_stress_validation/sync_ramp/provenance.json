@@ -1,0 +1,30 @@
+{
+  "kind": "frozen_synthetic_validation",
+  "day_semantics": "Day argument is output registry key, not trace date",
+  "scenario": "sync_ramp",
+  "description": "All 16 VMs: triangle 40 to 95 percent, period 2 hours, synchronized phase.",
+  "case_labels": {
+    "heavy": "Synthetic sync_ramp"
+  },
+  "executed_case": "heavy",
+  "inactive_cases": "Other manifest slots are unexecuted compatibility placeholders",
+  "derived_trace_sha256": {
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_0.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_1.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_2.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_3.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_4.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_5.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_6.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_7.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_8.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_9.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_10.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_11.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_12.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_13.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_14.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054",
+    "results/predictor_investigation/step_stress_validation/sync_ramp/traces/vm_15.txt": "f7023a9247a033cc68384e33a4df8642e5ffa6219e3eeec8d6e76d7db14dd054"
+  },
+  "plan": "results/predictor_investigation/step_stress_validation/plan.json"
+}

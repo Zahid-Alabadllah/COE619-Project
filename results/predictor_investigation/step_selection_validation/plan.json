@@ -1,0 +1,22 @@
+{
+  "scope": "Development interaction on two examined heavy cases, NOT independent validation. Fixed before outcomes, report both cases and all metrics.",
+  "candidate": "Step-LAD95/100 with shared post-transfer review and current best-fit; change only VM selection.",
+  "arms": [
+    "current: greatest current CPU per RAM",
+    "decline: greatest current minus forecast CPU per RAM"
+  ],
+  "days": [
+    "20110420",
+    "20110409"
+  ],
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "b6aa7c4b5fdcd2a62cc5372e03766655e8fe0c40b96941f6b64d690119435417",
+    "scripts/research/UnderloadReservationPlanner.java": "b256665ee06a952f91cf102225de7ad8a734f7b6f81c6cb3b31cdd3197e22db3",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7",
+    "scripts/research/FluidDatacenter.java": "e7465f3829bcf5f05eee635ca300f5c47a2cb23477f6b9cf1d332aaf37fde946",
+    "scripts/research/FluidHost.java": "632eda79ef79e16c60e332629b18909f4eb765781cd3ab4f362b3f5148f7b4e5"
+  },
+  "question": "Does forecast-informed VM choice save energy versus current-CPU choice under identical forecast/admission rules?",
+  "promotion": "No universal or SLA claim; any candidate requires fresh evaluation."
+}

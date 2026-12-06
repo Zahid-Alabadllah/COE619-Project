@@ -1,0 +1,74 @@
+COE619 | Short research progress brief | Prepared 6 December 2026
+Zahid Alabadllah | Advisor: Dr. Mohamed Faten Zhani
+Research since the November meeting. PR2 remains a separate frozen record.
+
+1. What changed
+- Built a stronger five-minute CPU predictor using recent VM history.
+  It fits a line to consecutive readings using absolute errors (LAD),
+  then blends that estimate with the current CPU value using past errors.
+- Average forecast error fell 4.1-6.4% versus our previous blend
+  across six grouped views of three September workload days.
+  It beat OLS and unchanged CPU on those views, but some large-error
+  scores worsened. These are numerical-repair rechecks of examined data,
+  not six independent datasets or a claim of universal accuracy.
+- Corrected CPU-work timing, migration bookkeeping and power accounting.
+- Added a separate CPU-sharing study where overload prevention matters.
+- Added a causal risk rule: use a stricter forecast limit when recent
+  load changes exceed the spare CPU margin. It never reads future samples.
+
+2. Current policy results on two heavy DEVELOPMENT cases
+Energy: lower is better. CPU loss: requested CPU work not delivered
+during the simulation, as a percentage of requested work.
+This is our simulation metric, not a measured application SLA.
+Case / policy           Energy kWh   CPU loss %   VM moves
+Heavy A / THR              21.221     0.007765        246
+Heavy A / IQR              20.363     0.011925        317
+Heavy A / Candidate        18.965     0.011029        272
+Heavy A / Forecast off     18.339     0.017402        323
+Heavy B / THR              23.555     0.010381        362
+Heavy B / IQR              22.164     0.008842        216
+Heavy B / Candidate        21.811     0.006249        130
+Heavy B / Forecast off     21.347     0.016406        293
+The candidate beats IQR on all three measures in these two cases.
+However, forecasting OFF saves still more energy and loses more CPU work.
+Therefore the IQR energy gain cannot be credited to prediction alone.
+
+3. New validation and limits
+- 18 constructed stress runs passed power, placement and CPU-work checks.
+- 54,839 forecast calculations matched the independent replay exactly.
+- Synchronized ramps and abrupt steps: forecasting made no difference.
+- Random bursts: forecasting reduced CPU loss and moves, but used 1.16%
+  more energy than the matching forecast-off control.
+- A separate unused-VM cohort was quiet: all policies tied. It does not
+  establish a predictive benefit under heavy load.
+
+4. Latest focused experiment: which VM should move?
+Choose the VM whose CPU demand is forecast to fall most, versus choosing
+the VM using the most CPU now. Everything else stays the same.
+- Heavy A: energy change -1.15%, CPU-loss change -0.002517 percentage points, -37 migrations.
+- Heavy B: energy change +0.13%, CPU-loss change -0.000621 percentage points, -15 migrations.
+A scoped prediction-driven benefit in Heavy A; Heavy B is a trade-off.
+Both are reused development cases. The existing minimum-migration-time
+selection still uses slightly less energy in both, so no replacement yet.
+
+5. What I can confidently say to my advisor
+I now have a stronger predictor and a more thoroughly checked simulator.
+The complete policy beats IQR in two development cases, but prediction
+itself still mainly trades extra energy for lower CPU loss. Forecast-based
+VM selection has one demonstrated energy benefit versus current-CPU
+selection, but it needs broader validation and does not beat every option.
+I need to agree an acceptable CPU-performance constraint before calling
+an energy/performance trade-off a final project success.
+
+Show in VS Code (from COE619-Project-Code):
+  python scripts/research/show_progress.py
+  scripts/research/CpuLadModel.java: forecast calculation
+  scripts/research/CpuForecastBlend.java: weighting from past errors
+  scripts/research/ResearchRiskPolicy.java: forecastRiskThreshold/isOverloaded
+Evidence: results/predictor_investigation/fluid_cpu/step_forecast_summary.json
+          results/predictor_investigation/step_stress_validation/summary.json
+          results/predictor_investigation/step_selection_validation/summary.json
+          results/predictor_investigation/rnd_lad_stable_recheck/results.json
+          results/predictor_investigation/rnd_lad_stable_fixed_days/results.json
+The LR output label identifies the experimental candidate in these runs;
+it does not mean the original OLS model. Check each run.json for settings.

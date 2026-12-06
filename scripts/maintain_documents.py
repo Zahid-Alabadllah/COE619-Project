@@ -48,6 +48,14 @@ def main():
             print('Sync:',b.relative_to(ROOT))
             if not args.dry_run:
                 b.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(a,b)
+    # Current short research meeting brief, generated from verified summaries.
+    meeting='2026-12-06_Research_Progress'
+    a=CODE/'docs/meetings'/meeting/'Research_Progress_Brief.txt'
+    b=COURSE/'02_Progress_Meetings'/meeting/a.name
+    if a.is_file() and (not b.exists() or a.read_bytes()!=b.read_bytes()):
+        print('Sync:',b.relative_to(ROOT))
+        if not args.dry_run:
+            b.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(a,b)
     if not args.clean: return
     target=CODE/"target"
     candidates=[target/n for n in ("pr2-template","meeting-deck","framework-patch","source-check","meeting-build","classes","maven-status","generated-sources","test-classes","default-smoke","corrected-default-repeat","debug-smoke","mean-metric-regression")]

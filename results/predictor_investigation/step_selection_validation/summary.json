@@ -1,0 +1,133 @@
+{
+  "scope": "Development interaction on two examined heavy cases, NOT independent validation. Fixed before outcomes, report both cases and all metrics.",
+  "policy_runs": 12,
+  "exact_forecasts": 97662,
+  "rows": [
+    {
+      "day": "20110420",
+      "selection": "current",
+      "policy": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246
+    },
+    {
+      "day": "20110420",
+      "selection": "current",
+      "policy": "IQR",
+      "energy_kwh": 20.363413,
+      "cpu_work_loss_percent": 0.01192539287,
+      "migrations": 317
+    },
+    {
+      "day": "20110420",
+      "selection": "current",
+      "policy": "LR",
+      "energy_kwh": 19.213711,
+      "cpu_work_loss_percent": 0.01148296147,
+      "migrations": 247
+    },
+    {
+      "day": "20110420",
+      "selection": "decline",
+      "policy": "THR",
+      "energy_kwh": 21.220809,
+      "cpu_work_loss_percent": 0.007764725813,
+      "migrations": 246
+    },
+    {
+      "day": "20110420",
+      "selection": "decline",
+      "policy": "IQR",
+      "energy_kwh": 20.363413,
+      "cpu_work_loss_percent": 0.01192539287,
+      "migrations": 317
+    },
+    {
+      "day": "20110420",
+      "selection": "decline",
+      "policy": "LR",
+      "energy_kwh": 18.993485,
+      "cpu_work_loss_percent": 0.008965886225,
+      "migrations": 210
+    },
+    {
+      "day": "20110409",
+      "selection": "current",
+      "policy": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362
+    },
+    {
+      "day": "20110409",
+      "selection": "current",
+      "policy": "IQR",
+      "energy_kwh": 22.163662,
+      "cpu_work_loss_percent": 0.0088421405,
+      "migrations": 216
+    },
+    {
+      "day": "20110409",
+      "selection": "current",
+      "policy": "LR",
+      "energy_kwh": 21.796374,
+      "cpu_work_loss_percent": 0.006981526755,
+      "migrations": 127
+    },
+    {
+      "day": "20110409",
+      "selection": "decline",
+      "policy": "THR",
+      "energy_kwh": 23.555276,
+      "cpu_work_loss_percent": 0.0103811144,
+      "migrations": 362
+    },
+    {
+      "day": "20110409",
+      "selection": "decline",
+      "policy": "IQR",
+      "energy_kwh": 22.163662,
+      "cpu_work_loss_percent": 0.0088421405,
+      "migrations": 216
+    },
+    {
+      "day": "20110409",
+      "selection": "decline",
+      "policy": "LR",
+      "energy_kwh": 21.825255,
+      "cpu_work_loss_percent": 0.006360058712,
+      "migrations": 112
+    }
+  ],
+  "comparisons": [
+    {
+      "day": "20110420",
+      "reference": "current_selection",
+      "energy_change_percent": -1.146191904312499,
+      "cpu_work_loss_change_percentage_points": -0.0025170752450000005,
+      "migration_change": -37
+    },
+    {
+      "day": "20110420",
+      "reference": "mmt_selection",
+      "energy_change_percent": 0.1526216743131359,
+      "cpu_work_loss_change_percentage_points": -0.002062692305,
+      "migration_change": -62
+    },
+    {
+      "day": "20110409",
+      "reference": "current_selection",
+      "energy_change_percent": 0.13250369075148427,
+      "cpu_work_loss_change_percentage_points": -0.0006214680430000001,
+      "migration_change": -15
+    },
+    {
+      "day": "20110409",
+      "reference": "mmt_selection",
+      "energy_change_percent": 0.06610475333890253,
+      "cpu_work_loss_change_percentage_points": 0.00011067172099999935,
+      "migration_change": -18
+    }
+  ]
+}

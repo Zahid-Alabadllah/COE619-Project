@@ -1,0 +1,218 @@
+{
+  "scope": "Prospective constructed stress validation, not real data; retain all outcomes, no tuning after exposure.",
+  "policy_runs": 18,
+  "exact_forecast_replays": 54839,
+  "step_limit_checks": 19328,
+  "rows": [
+    {
+      "case": "sync_ramp",
+      "arm": "current",
+      "policy": "THR",
+      "energy_kwh": 23.067164,
+      "cpu_work_loss_percent": 0.0063596202740000005,
+      "migrations": 307
+    },
+    {
+      "case": "sync_ramp",
+      "arm": "current",
+      "policy": "IQR",
+      "energy_kwh": 21.536513,
+      "cpu_work_loss_percent": 0.007252314072999999,
+      "migrations": 323
+    },
+    {
+      "case": "sync_ramp",
+      "arm": "current",
+      "policy": "LR",
+      "energy_kwh": 19.213549,
+      "cpu_work_loss_percent": 0.005362809871,
+      "migrations": 204
+    },
+    {
+      "case": "sync_ramp",
+      "arm": "blend_lad",
+      "policy": "THR",
+      "energy_kwh": 23.067164,
+      "cpu_work_loss_percent": 0.0063596202740000005,
+      "migrations": 307
+    },
+    {
+      "case": "sync_ramp",
+      "arm": "blend_lad",
+      "policy": "IQR",
+      "energy_kwh": 21.536513,
+      "cpu_work_loss_percent": 0.007252314072999999,
+      "migrations": 323
+    },
+    {
+      "case": "sync_ramp",
+      "arm": "blend_lad",
+      "policy": "LR",
+      "energy_kwh": 19.213549,
+      "cpu_work_loss_percent": 0.005362809871,
+      "migrations": 204
+    },
+    {
+      "case": "steps",
+      "arm": "current",
+      "policy": "THR",
+      "energy_kwh": 22.008155,
+      "cpu_work_loss_percent": 0.045705767630000005,
+      "migrations": 503
+    },
+    {
+      "case": "steps",
+      "arm": "current",
+      "policy": "IQR",
+      "energy_kwh": 22.255167,
+      "cpu_work_loss_percent": 0.04118937969,
+      "migrations": 539
+    },
+    {
+      "case": "steps",
+      "arm": "current",
+      "policy": "LR",
+      "energy_kwh": 17.464588,
+      "cpu_work_loss_percent": 0.059376745499999994,
+      "migrations": 384
+    },
+    {
+      "case": "steps",
+      "arm": "blend_lad",
+      "policy": "THR",
+      "energy_kwh": 22.008155,
+      "cpu_work_loss_percent": 0.045705767630000005,
+      "migrations": 503
+    },
+    {
+      "case": "steps",
+      "arm": "blend_lad",
+      "policy": "IQR",
+      "energy_kwh": 22.255167,
+      "cpu_work_loss_percent": 0.04118937969,
+      "migrations": 539
+    },
+    {
+      "case": "steps",
+      "arm": "blend_lad",
+      "policy": "LR",
+      "energy_kwh": 17.464588,
+      "cpu_work_loss_percent": 0.059376745499999994,
+      "migrations": 384
+    },
+    {
+      "case": "bursts",
+      "arm": "current",
+      "policy": "THR",
+      "energy_kwh": 19.372632,
+      "cpu_work_loss_percent": 0.027797615689999996,
+      "migrations": 578
+    },
+    {
+      "case": "bursts",
+      "arm": "current",
+      "policy": "IQR",
+      "energy_kwh": 19.75274,
+      "cpu_work_loss_percent": 0.03290294856,
+      "migrations": 707
+    },
+    {
+      "case": "bursts",
+      "arm": "current",
+      "policy": "LR",
+      "energy_kwh": 17.414855,
+      "cpu_work_loss_percent": 0.03830122056,
+      "migrations": 428
+    },
+    {
+      "case": "bursts",
+      "arm": "blend_lad",
+      "policy": "THR",
+      "energy_kwh": 19.372632,
+      "cpu_work_loss_percent": 0.027797615689999996,
+      "migrations": 578
+    },
+    {
+      "case": "bursts",
+      "arm": "blend_lad",
+      "policy": "IQR",
+      "energy_kwh": 19.75274,
+      "cpu_work_loss_percent": 0.03290294856,
+      "migrations": 707
+    },
+    {
+      "case": "bursts",
+      "arm": "blend_lad",
+      "policy": "LR",
+      "energy_kwh": 17.617627,
+      "cpu_work_loss_percent": 0.03337446793,
+      "migrations": 387
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "sync_ramp",
+      "reference": "current95",
+      "energy_change_percent": 0.0,
+      "cpu_work_loss_change_percentage_points": 0.0,
+      "migration_change": 0
+    },
+    {
+      "case": "sync_ramp",
+      "reference": "THR",
+      "energy_change_percent": -16.706063216093657,
+      "cpu_work_loss_change_percentage_points": -0.0009968104030000004,
+      "migration_change": -103
+    },
+    {
+      "case": "sync_ramp",
+      "reference": "IQR",
+      "energy_change_percent": -10.786165801306824,
+      "cpu_work_loss_change_percentage_points": -0.0018895042019999996,
+      "migration_change": -119
+    },
+    {
+      "case": "steps",
+      "reference": "current95",
+      "energy_change_percent": 0.0,
+      "cpu_work_loss_change_percentage_points": 0.0,
+      "migration_change": 0
+    },
+    {
+      "case": "steps",
+      "reference": "THR",
+      "energy_change_percent": -20.64492457454975,
+      "cpu_work_loss_change_percentage_points": 0.013670977869999993,
+      "migration_change": -119
+    },
+    {
+      "case": "steps",
+      "reference": "IQR",
+      "energy_change_percent": -21.52569333674288,
+      "cpu_work_loss_change_percentage_points": 0.018187365809999995,
+      "migration_change": -155
+    },
+    {
+      "case": "bursts",
+      "reference": "current95",
+      "energy_change_percent": 1.1643622642852902,
+      "cpu_work_loss_change_percentage_points": -0.004926752629999998,
+      "migration_change": -41
+    },
+    {
+      "case": "bursts",
+      "reference": "THR",
+      "energy_change_percent": -9.059197531858354,
+      "cpu_work_loss_change_percentage_points": 0.005576852240000004,
+      "migration_change": -191
+    },
+    {
+      "case": "bursts",
+      "reference": "IQR",
+      "energy_change_percent": -10.809199128829727,
+      "cpu_work_loss_change_percentage_points": 0.0004715193700000021,
+      "migration_change": -320
+    }
+  ],
+  "limitations": "Constructed stress tests, not independent real-world datasets; CPU-work loss is our simulation metric, not a guaranteed application SLA. THR/IQR comparisons do not isolate forecasting."
+}
