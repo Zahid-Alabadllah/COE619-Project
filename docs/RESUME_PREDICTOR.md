@@ -156,3 +156,12 @@ Next research target: understand when forecast-informed selection actually close
 ## 6 December 2026: selected short advisor presentation
 
 User requested a small visual update for tomorrow, not the full research history. Prepared five slides for7December: project cover, plain forecast method, all three checked September4VM accuracy views, both matched VM-selection energy outcomes, and next step. Clearly distinguishes development evidence and prediction-specific trade-offs. Original PR2 remains unchanged. Uses the previous meeting cream/navy/teal Arial style. Both charts are native/editable with embedded source notes. Numerical claims sourced from verified JSON; data dates2013/2011 are distinct from work dates2026. Reviewed all five slides rendered by native PowerPoint. Final PPTX and quick script synced to Course_Documents/02_Progress_Meetings/2026-12-07_Research_Update. Full presenter notes retain qualifications and file-level sources. Editable builder and Evidence.json retained in docs/meetings. Remaining research is preserved for later reporting with actual dates, not backdated work.
+
+
+### VM-selection follow-up: where the energy difference comes from
+
+Replayed the completed migrations in both matched selection arms and reconciled the energy breakdown against the active-host hours and continuous work ledger. In Heavy A, choosing by predicted CPU decline cut powered host time by 1.259 host-hours. That saved 0.22034 kWh of base server energy while the additional CPU work delivered cost 0.00012 kWh, yielding a net saving of 0.22023 kWh. In Heavy B, the same rule added 0.165 powered host-hours and 0.02888 kWh despite 15 fewer moves.
+
+The reconstructed resident occupancy changed by -1.250 host-hours and +0.167 host-hours respectively. Completed moves that emptied their source fell from 66 to 56 and 17 to 15. Counting empty-source moves alone therefore does not explain the energy result. The duration for which hosts can stay empty is a better diagnostic. Ownership is reconstructed at millisecond transfer-completion resolution. An empty-source completion is not a recorded power-off event.
+
+This is a retrospective explanation of two examined development cases. The next policy experiment should test a forecast over a short sustained window for whether a proposed move can keep a host empty, compared against an otherwise identical current-demand rule. Evidence: step_selection_validation/energy_mechanism.json. Reproduce with python scripts/research/audit_selection_energy.py.

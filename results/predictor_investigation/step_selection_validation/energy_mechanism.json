@@ -1,0 +1,67 @@
+{
+  "scope": "Retrospective decomposition of examined heavy development runs.",
+  "occupancy_note": "Transfers reconstruct resident occupancy from first work slices. Initial residents are treated as present at time zero. Empty-source completions are not direct power-off events.",
+  "energy_note": "The fluid model charges 175 W per active host plus 75/8000 joules per delivered MI. Power time is reconstructed from total energy and delivered work and checked against active_host_hours.",
+  "rows": [
+    {
+      "day": "20110420",
+      "current": {
+        "energy_kwh": 19.213711397222223,
+        "powered_host_hours": 83.30990799559419,
+        "base_energy_kwh": 14.579233899228983,
+        "work_energy_kwh": 4.63447749799324,
+        "emptied_source_events": 66,
+        "occupied_host_hours": 83.2489786111111,
+        "migrations": 247
+      },
+      "decline": {
+        "energy_kwh": 18.993485175,
+        "powered_host_hours": 82.05080577328174,
+        "base_energy_kwh": 14.358891010324303,
+        "work_energy_kwh": 4.634594164675696,
+        "emptied_source_events": 56,
+        "occupied_host_hours": 81.9989786111111,
+        "migrations": 210
+      },
+      "decline_minus_current": {
+        "energy_kwh": -0.2202262222222231,
+        "powered_host_hours": -1.2591022223124497,
+        "base_energy_kwh": -0.22034288890468012,
+        "work_energy_kwh": 0.00011666668245613465,
+        "emptied_source_events": -10,
+        "occupied_host_hours": -1.25,
+        "migrations": -37
+      }
+    },
+    {
+      "day": "20110409",
+      "current": {
+        "energy_kwh": 21.796374419444444,
+        "powered_host_hours": 94.59864044035928,
+        "base_energy_kwh": 16.554762077062872,
+        "work_energy_kwh": 5.24161234238157,
+        "emptied_source_events": 17,
+        "occupied_host_hours": 94.58140166666666,
+        "migrations": 127
+      },
+      "decline": {
+        "energy_kwh": 21.825255086111113,
+        "powered_host_hours": 94.76348666576851,
+        "base_energy_kwh": 16.583610166509487,
+        "work_energy_kwh": 5.241644919601623,
+        "emptied_source_events": 15,
+        "occupied_host_hours": 94.74806833333332,
+        "migrations": 112
+      },
+      "decline_minus_current": {
+        "energy_kwh": 0.02888066666666944,
+        "powered_host_hours": 0.1648462254092351,
+        "base_energy_kwh": 0.028848089446615433,
+        "work_energy_kwh": 3.257722005312047e-05,
+        "emptied_source_events": -2,
+        "occupied_host_hours": 0.1666666666666572,
+        "migrations": -15
+      }
+    }
+  ]
+}
