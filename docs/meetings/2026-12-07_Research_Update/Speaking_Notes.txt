@@ -1,20 +1,21 @@
-QUICK SPEAKING SCRIPT
-Detailed explanations and sources are inside the PowerPoint notes.
+COE619 QUICK SPEAKING NOTES
 
-SLIDE 1
-I have a short update on two parts of the project: improving the CPU forecast and testing how to use it when choosing a VM to migrate. These are selected research results, rather than the full experiment history.
+Use these as cues. Pause on the charts and give Dr. Zhani time to ask questions.
 
-SLIDE 2
-PR2 used ordinary least squares, or OLS, to project a host CPU trend five minutes ahead. One large error counts strongly when we square it, and a migration can change the workload on a host even if each VM keeps doing the same work. That motivated a per-VM forecast with a fit based on absolute errors and a fallback toward the latest reading.
+1. Opening
+"Since our last meeting, I've tested a new way to predict CPU use and tried using that prediction to choose which virtual machine to move."
 
-SLIDE 3
-Each virtual machine gets its own five-minute forecast. AR(1) uses the current CPU reading to predict the next. LAD chooses the line with the smallest total size of misses. Then we start at the current reading and keep the share of the model’s predicted change that would have worked best on past readings. If CPU is 60% now and the model predicts 70%, keeping half of the 10-point rise gives a 65% forecast. Half is just an example. We pick one share for each VM using the total size of the misses across its recent forecasts. It can range from none to all and can change each time.
+2. What changed
+"Before, I forecast CPU for the whole server. A move changes what's running on that server. Now I forecast each virtual machine on its own, so its history follows it when it moves."
 
-SLIDE 4
-Blue is the original ordinary least squares forecast. Yellow is the simplest baseline, called persistence: if CPU is 60% now, predict 60% in five minutes. Green is the new per-VM blend. Each bar shows the average size of the miss in CPU percentage points. Lower is better.
+3. How it works
+"Say a VM is at 60% and the model expects 70%. If keeping half of that 10-point rise worked best on recent examples, I predict 65%. The share can change each time."
 
-SLIDE 5
-Here I changed only the VM-selection rule. Both arms use the same LAD predictor, step-based risk limit, best-fit destination ranking and CPU-sharing simulator. Current-CPU selection chooses the VM with the most current demand per unit of RAM. The alternative chooses the largest forecast decline per unit of RAM. VM RAM is equal in these cases.
+4. Accuracy
+"On these three days, the green bars are lower. The new model made smaller average misses than the old one. Yellow is the simple guess that CPU stays where it is. These are older CPU recordings that I tested this semester."
 
-SLIDE 6
-This is the stopping point I wanted to show today: the predictor is more accurate on the tested real data, it is integrated, and there is a scoped benefit from using forecasts in VM selection. I am not claiming the project is finished.
+5. Migration test, if there is time
+"I tried moving the VM using the most CPU now, then choosing by the biggest expected drop. The forecast-based choice saved a little energy on one workload and used a little more on the other. Both tests used April 2011 recordings and ran in December 2026."
+
+6. Close
+"Next I'll check when a better VM choice actually lets a server stay off longer. I'd like your advice on how much CPU performance loss we should allow when judging energy savings."
