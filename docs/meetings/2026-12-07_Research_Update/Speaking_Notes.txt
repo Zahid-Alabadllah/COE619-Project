@@ -8,7 +8,7 @@ SLIDE 2
 PR2 used ordinary least squares, or OLS, to project a host CPU trend five minutes ahead. One large error counts strongly when we square it, and a migration can change the workload on a host even if each VM keeps doing the same work. That motivated a per-VM forecast with a fit based on absolute errors and a fallback toward the latest reading.
 
 SLIDE 3
-Each virtual machine gets its own five-minute forecast. AR(1) uses the current CPU reading to predict the next. LAD chooses the line with the smallest total size of misses. Then we start at the current reading and keep the share of the model’s predicted change that would have worked best on past readings. If CPU is 60% now and the model predicts 70%, keeping half of the 10-point rise gives a 65% forecast. Half is just an example. The share can vary by VM and over time.
+Each virtual machine gets its own five-minute forecast. AR(1) uses the current CPU reading to predict the next. LAD chooses the line with the smallest total size of misses. Then we start at the current reading and keep the share of the model’s predicted change that would have worked best on past readings. If CPU is 60% now and the model predicts 70%, keeping half of the 10-point rise gives a 65% forecast. Half is just an example. We pick one share for each VM using the total size of the misses across its recent forecasts. It can range from none to all and can change each time.
 
 SLIDE 4
 Blue is the original ordinary least squares forecast. Yellow is the simplest baseline, called persistence: if CPU is 60% now, predict 60% in five minutes. Green is the new per-VM blend. Each bar shows the average size of the miss in CPU percentage points. Lower is better.
