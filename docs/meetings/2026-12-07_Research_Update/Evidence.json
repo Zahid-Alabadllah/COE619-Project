@@ -5,8 +5,8 @@
   "selected_scope": "OLS rationale, LAD AR(1) algorithm, historical trace dates, two matched VM-selection cases and next step.",
   "style_reference": "../Course_Documents/02_Progress_Meetings/2026-11-16_PR2/COE619_PR2_Progress_Meeting.pptx",
   "powerpoint_opened_and_all_slides_rendered": true,
-  "visual_review": "Checked slide 3 in PowerPoint after clarifying how the blend share can change.",
-  "pptx_sha256": "e363de8bc65d786eafb842d0db71050f9c305e40b20be592ceb81721174f73c3",
+  "visual_review": "Checked slide 5 in PowerPoint after labeling the recording and evaluation dates.",
+  "pptx_sha256": "e1c1d3bcef44c46174bbc3785afa6bece6d078a111002c6f54b99bb7ef9dff6e",
   "sources": [
     "rnd_lad_stable_recheck/results.json",
     "rnd_lad_stable_fixed_days/results.json",
