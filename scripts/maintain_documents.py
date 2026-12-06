@@ -51,7 +51,7 @@ def main():
     # Current short research meeting brief, generated from verified summaries.
     meeting='2026-12-06_Research_Progress'
     a=CODE/'docs/meetings'/meeting/'Research_Progress_Brief.txt'
-    b=COURSE/'02_Progress_Meetings'/meeting/a.name
+    b=COURSE/'02_Progress_Meetings'/'2026-12-07_Research_Update'/'Evidence'/a.name
     if a.is_file() and (not b.exists() or a.read_bytes()!=b.read_bytes()):
         print('Sync:',b.relative_to(ROOT))
         if not args.dry_run:
