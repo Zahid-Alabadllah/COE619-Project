@@ -1,12 +1,12 @@
 {
   "prepared": "2026-12-06",
   "planned_meeting": "2026-12-07",
-  "slides": 5,
-  "selected_scope": "Forecast method, three-day accuracy, matched VM-selection tradeoffs, next step. Not full research history.",
+  "slides": 6,
+  "selected_scope": "OLS rationale, LAD AR(1) algorithm, historical trace dates, two matched VM-selection cases and next step.",
   "style_reference": "../Course_Documents/02_Progress_Meetings/2026-11-16_PR2/COE619_PR2_Progress_Meeting.pptx",
   "powerpoint_opened_and_all_slides_rendered": true,
-  "visual_review": "All five native PowerPoint renders inspected; no clipping or overlap.",
-  "pptx_sha256": "aa1345080f34f0f7cb38ef56033c3163bd8e3b83417d31e0a39e52fcb66a6211",
+  "visual_review": "PowerPoint rendered six slides. Revised slides 2 through 5 inspected at presentation size.",
+  "pptx_sha256": "707bd530d04592d3851c5f09bb903244eae525279ad399bf6d67485d31a725fc",
   "sources": [
     "rnd_lad_stable_recheck/results.json",
     "rnd_lad_stable_fixed_days/results.json",

@@ -1,20 +1,20 @@
 QUICK SPEAKING SCRIPT
-About four minutes. Detailed explanations and sources are inside the PowerPoint notes.
+Detailed explanations and sources are inside the PowerPoint notes.
 
 SLIDE 1
 I have a short update on two parts of the project: improving the CPU forecast and testing how to use it when choosing a VM to migrate. These are selected research results, rather than the full experiment history.
 
 SLIDE 2
-The original predictor fitted a simple line through recent CPU readings. This candidate predicts the next reading from previous readings, using least absolute deviations, or LAD. In plain English, it minimizes total absolute error, so large errors have less influence than in squared-error fitting.
+PR2 used ordinary least squares, or OLS, to project a host CPU trend five minutes ahead. One large error counts strongly when we square it, and a migration can change the workload on a host even if each VM keeps doing the same work. That motivated a per-VM forecast with a fit based on absolute errors and a fallback toward the latest reading.
 
 SLIDE 3
-These bars compare five-minute prediction errors on the same observations. Unchanged CPU means predicting that the next value will equal the current one. This is an important simple baseline.
+My first predictor used ordinary least squares to extend a time trend from ten host readings. I wanted a forecast that depended less on extreme errors and kept each VM’s history through migrations. I call the new model a per-VM LAD–AR(1) blend. LAD means least absolute deviations. AR(1) means that the fitted model uses one input to predict the next reading: the current CPU value.
 
 SLIDE 4
-Here I changed only the VM-selection rule. Both arms use the same LAD predictor, step-based risk limit, best-fit destination ranking and CPU-sharing simulator. Current-CPU selection chooses the VM with the most current demand per unit of RAM. The alternative chooses the largest forecast decline per unit of RAM. VM RAM is equal in these cases.
+These bars compare five-minute prediction errors on the same observations. Unchanged CPU means predicting that the next value will equal the current one. This is an important simple baseline.
 
 SLIDE 5
-This is the stopping point I wanted to show today: the predictor is more accurate on the tested real data, it is integrated, and there is a scoped benefit from using forecasts in VM selection. I am not claiming the project is finished.
+Here I changed only the VM-selection rule. Both arms use the same LAD predictor, step-based risk limit, best-fit destination ranking and CPU-sharing simulator. Current-CPU selection chooses the VM with the most current demand per unit of RAM. The alternative chooses the largest forecast decline per unit of RAM. VM RAM is equal in these cases.
 
-If asked about CPU loss: it is requested simulated CPU work that was not delivered, including migration and contention effects.
-If asked about accuracy: predicting60% when actual CPU is62% means an error of2 percentage points.
+SLIDE 6
+This is the stopping point I wanted to show today: the predictor is more accurate on the tested real data, it is integrated, and there is a scoped benefit from using forecasts in VM selection. I am not claiming the project is finished.

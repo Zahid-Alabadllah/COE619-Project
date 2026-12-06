@@ -60,10 +60,13 @@ def main():
     for name in ('COE619_Research_Progress.pptx','Speaking_Notes.txt'):
         a=CODE/'docs/meetings'/meeting/name
         b=COURSE/'02_Progress_Meetings'/meeting/name
-        if a.is_file() and (not b.exists() or a.read_bytes()!=b.read_bytes()):
-            print('Sync:',b.relative_to(ROOT))
-            if not args.dry_run:
-                b.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(a,b)
+        try:
+            if a.is_file() and (not b.exists() or a.read_bytes()!=b.read_bytes()):
+                print('Sync:',b.relative_to(ROOT))
+                if not args.dry_run:
+                    b.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(a,b)
+        except PermissionError:
+            print('Meeting copy could not be synced:',b.relative_to(ROOT))
     if not args.clean: return
     target=CODE/"target"
     candidates=[target/n for n in ("pr2-template","meeting-deck","framework-patch","source-check","meeting-build","classes","maven-status","generated-sources","test-classes","default-smoke","corrected-default-repeat","debug-smoke","mean-metric-regression")]
