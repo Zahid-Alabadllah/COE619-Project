@@ -7,7 +7,7 @@ const ROOT=process.cwd(), NM='C:/Users/zahed/.cache/codex-runtimes/codex-primary
 process.env.RUNTIME_NODE_MODULES=NM;
 const require=createRequire(path.join(NM,'entry.cjs'));
 const {Presentation,PresentationFile}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
-const SKILL='C:/Users/zahed/.codex/plugins/cache/openai-primary-runtime/presentations/26.1205.10035/skills/presentations';
+const SKILL='C:/Users/zahed/.codex/plugins/cache/openai-primary-runtime/presentations/26.1205.12249/skills/presentations';
 const {finalizePresentation,makeSpeakerNotesParagraphs,applyPresentationChartFont}=await import(pathToFileURL(SKILL+'/container_tools/artifact_tool_utils.mjs'));
 const {defineLayoutSlot,fillLayoutSlot,addSlideNumber}=await import(pathToFileURL(SKILL+'/container_tools/native_layout_slots.mjs'));
 await fs.mkdir(path.join(ROOT,'target/meeting-build'),{recursive:true});
@@ -48,12 +48,9 @@ rect(s,64,266,520,2,C.light);
 box(s,'Previous approach','Ordinary least squares fits a line through ten recent host CPU readings and extends it five minutes.\n\nSquaring the errors gives large misses more influence. VM moves also change the mix of work on each host.',64,299,520,255,20,C.navy);
 box(s,'Panel heading','New: forecast each VM',682,210,532,48,24,C.navy,true);
 rect(s,682,266,532,2,C.light);
-box(s,'New approach','Learn how one CPU reading predicts the next using absolute errors.\n\nBlend that estimate with current CPU based on past results. The VM keeps its history when it moves.',682,299,532,255,20,C.navy);
+box(s,'New approach','Predict CPU use five minutes ahead for each VM.\n\nAdd those predictions to estimate how much CPU the server will need. Each VM keeps its history when it moves.',682,299,532,255,20,C.navy);
 box(s,'Definitions','Before: combine CPU use, then forecast. Now: forecast each VM first, then combine.',64,576,1150,65,18,C.teal,true);
-notes(s,[
- 'PR2 used ordinary least squares, or OLS, to project a host CPU trend five minutes ahead. One large error counts strongly when we square it, and a migration can change the workload on a host even if each VM keeps doing the same work. That motivated a per-VM forecast with a fit based on absolute errors and a fallback toward the latest reading.',
- 'The name is a per-VM LAD–AR(1) blend. LAD means least absolute deviations. AR(1) stands for first-order autoregression. The fit uses the current CPU value to predict the next reading. The original OLS model remains a useful baseline and still did better on our synthetic day/night case.'
-],['src/main/java/kfupm/coe619/PredictiveLinearRegressionPolicy.java; scripts/research/CpuLadModel.java; scripts/research/CpuForecastBlend.java']);
+notes(s,["The old model forecast the server's total CPU use. The new model makes a forecast for each VM and adds them up. Picture two VMs on one server. Each has a file that tells the simulator how much CPU it needs every five minutes. Before, I forecast from the server's recorded total. Now I forecast each VM's CPU demand first, then add the two forecasts. The files stay separate."],['src/main/java/kfupm/coe619/PredictiveLinearRegressionPolicy.java; scripts/research/CpuLadModel.java; scripts/research/CpuForecastBlend.java']);
 s=slide('How the LAD–AR(1) blend predicts CPU','Estimate the next five-minute reading for each VM, then add the VM forecasts by host','Source: COE619 LAD model, forecast blend and VM history implementation');
 const items=[
  ['Per VM','Forecast each virtual machine\nseparately using its own CPU\nreadings, five minutes apart.'],
@@ -64,6 +61,7 @@ items.forEach((v,i)=>{const x=64+i*392;box(s,'Step '+i,'0'+(i+1),x,224,340,40,23
 box(s,'Worked example','CPU now: 60%. Model says: 70%. Predicted rise: 10 percentage points.\nIf the chosen share is half, add 5 points to 60%. Final forecast: 65%.',64,475,1150,87,19,C.navy,true);
 box(s,'Conclusion','The share can range from none to all. With too little history, use the current CPU reading.',64,584,1150,55,19,C.teal,true);
 notes(s,[
+ "Per VM means I forecast each virtual machine separately. AR(1), or first-order autoregression, learns from pairs of past readings and uses the latest measured reading to predict the next. LAD, or least absolute deviations, fits the line with the smallest total miss. The blend uses past results to decide how much of the predicted change to keep. Say CPU is at 60% and the model predicts 70%. If half the rise worked best on recent examples, my forecast is 65%. That share can change.",
  'Each virtual machine gets its own five-minute forecast. AR(1) uses the current CPU reading to predict the next. LAD chooses the line with the smallest total size of misses. Then we start at the current reading and keep the share of the model’s predicted change that would have worked best on past readings. If CPU is 60% now and the model predicts 70%, keeping half of the 10-point rise gives a 65% forecast. Half is just an example. We pick one share for each VM using the total size of the misses across its recent forecasts. It can range from none to all and can change each time.',
  'At runtime, take the current CPU fraction and walk back through consecutive five-minute bins in that VM’s own observed history. Fit next CPU = intercept + slope × current CPU on up to 20 completed reading pairs. The fit minimizes the sum of absolute errors. For tied fits within numerical tolerance, prefer the slope closest to zero. Clip its forecast to 0–100%.',
  'The final estimate is current CPU + w × (LAD estimate − current CPU). Choose w between zero and one to minimize past absolute blend errors. The code takes a weighted median of (actual change)/(LAD-predicted change), weighted by the magnitude of each LAD-predicted change. It uses up to 20 eligible past pairs after the initial fit history. If fewer than 10 eligible time pairs are available for the blend, or none propose a meaningful change, use current CPU.',

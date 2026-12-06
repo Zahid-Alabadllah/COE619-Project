@@ -6,14 +6,10 @@ Aim for about 3 minutes on slides 1–5, leaving the rest of the 5–10 minute m
 "Since our last meeting, I've tested a new way to predict CPU use and tried using that prediction to choose which virtual machine to move."
 
 2. What changed
-"Think of two VMs on one server. Each has its own file with a CPU reading every five minutes. Each file tells the simulator how much CPU that VM asks for at each five-minute step. Before, I forecast from the server’s recorded total CPU use. Now I forecast CPU for each VM separately and add the two forecasts to estimate what the server will need. The files stay separate in both versions."
-
-One line to remember: Before, combine the CPU readings, then forecast. Now, forecast each VM first, then combine.
+"The old model forecast the server's total CPU use. The new model makes a forecast for each VM and adds them up. Picture two VMs on one server. Each has a file that tells the simulator how much CPU it needs every five minutes. Before, I forecast from the server's recorded total. Now I forecast each VM's CPU demand first, then add the two forecasts. The files stay separate."
 
 3. How it works
-"Say a VM is at 60% and the model expects 70%. If keeping half of that 10-point rise worked best on recent examples, I predict 65%. The share can change each time."
-
-If asked what the model name means: For each VM, I use first-order autoregression to predict CPU use five minutes ahead from its latest measured reading. I fit the relationship using least absolute deviations, which minimizes the total size of the misses. Then I use past results to decide how much of the predicted change to keep. When a new measurement comes in, that actual reading becomes the input for the next forecast.
+"Per VM means I forecast each virtual machine separately. AR(1), or first-order autoregression, learns from pairs of past readings and uses the latest measured reading to predict the next. LAD, or least absolute deviations, fits the line with the smallest total miss. The blend uses past results to decide how much of the predicted change to keep. Say CPU is at 60% and the model predicts 70%. If half the rise worked best on recent examples, my forecast is 65%. That share can change."
 
 4. Accuracy
 "On these three days, the green bars are lower. The new model made smaller average misses than the old one. Yellow is the simple guess that CPU stays where it is. These are older CPU recordings that I tested this semester."
