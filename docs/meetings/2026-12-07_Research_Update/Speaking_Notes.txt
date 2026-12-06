@@ -6,7 +6,9 @@ Use these as cues. Pause on the charts and give Dr. Zhani time to ask questions.
 "Since our last meeting, I've tested a new way to predict CPU use and tried using that prediction to choose which virtual machine to move."
 
 2. What changed
-"Before, I forecast CPU for the whole server. A move changes what's running on that server. Now I forecast each virtual machine on its own, so its history follows it when it moves."
+"Think of two VMs on one server. Each has its own file with a CPU reading every five minutes. Before, I used those files to run the VMs, measured their combined CPU use on the server, and forecast that server total. Now I forecast CPU for each VM separately and add the two forecasts to estimate what the server will need. The files stay separate in both versions."
+
+One line to remember: Before, combine the CPU readings, then forecast. Now, forecast each VM first, then combine.
 
 3. How it works
 "Say a VM is at 60% and the model expects 70%. If keeping half of that 10-point rise worked best on recent examples, I predict 65%. The share can change each time."
