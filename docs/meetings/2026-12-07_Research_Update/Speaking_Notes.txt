@@ -11,6 +11,8 @@ Use these as cues. Pause on the charts and give Dr. Zhani time to ask questions.
 3. How it works
 "Say a VM is at 60% and the model expects 70%. If keeping half of that 10-point rise worked best on recent examples, I predict 65%. The share can change each time."
 
+If asked what LAD-AR(1) means: LAD stands for least absolute deviations. It fits the line by minimizing the total size of the misses. AR(1) is first-order autoregression. It uses the current CPU reading to predict the next one. I chose it to see how much the latest reading tells us about CPU use five minutes later.
+
 4. Accuracy
 "On these three days, the green bars are lower. The new model made smaller average misses than the old one. Yellow is the simple guess that CPU stays where it is. These are older CPU recordings that I tested this semester."
 
