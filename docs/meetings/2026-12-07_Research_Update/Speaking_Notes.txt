@@ -15,7 +15,7 @@ Aim for about 3 minutes on slides 1–5, leaving the rest of the 5–10 minute m
 "On these three days, the green bars are lower. The new model made smaller average misses than the old one. Yellow is the simple guess that CPU stays where it is. These are older CPU recordings that I tested this semester."
 
 5. Close
-"Next I'll check when a better VM choice actually lets a server stay off longer. I'd like your advice on how much CPU performance loss we should allow when judging energy savings."
+"Next I’ll test whether the forecast helps keep a server off longer. If a policy saves energy but gives VMs less CPU work than they requested, what percentage can go undelivered before we rule out that policy?"
 
 6. Backup, if asked about energy
 "I tried moving the VM using the most CPU now, then choosing by the biggest expected drop. The forecast-based choice saved a little energy on one workload and used a little more on the other. Both tests used April 2011 recordings and ran in December 2026."
