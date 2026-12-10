@@ -1,0 +1,447 @@
+{
+  "scope": "First exposure of these workload inputs to whole-plan policy. Bitbrains is the same provider as earlier work. Constructed workload is synthetic.",
+  "rows": [
+    {
+      "case": "rnd_new_vms",
+      "arms": {
+        "current": {
+          "energy_kwh": 8.54315135,
+          "powered_host_hours": 47.99994444276755,
+          "base_energy_kwh": 8.39999027748432,
+          "work_energy_kwh": 0.14316107251567878,
+          "emptied_source_events": 0,
+          "occupied_host_hours": 48.0,
+          "migrations": 0,
+          "empty_periods": [],
+          "cpu_work_loss_percent": 0.0,
+          "post_migration_empty_hours": 0.0
+        },
+        "planscore": {
+          "energy_kwh": 8.54315135,
+          "powered_host_hours": 47.99994444276755,
+          "base_energy_kwh": 8.39999027748432,
+          "work_energy_kwh": 0.14316107251567878,
+          "emptied_source_events": 0,
+          "occupied_host_hours": 48.0,
+          "migrations": 0,
+          "empty_periods": [],
+          "cpu_work_loss_percent": 0.0,
+          "post_migration_empty_hours": 0.0
+        }
+      },
+      "delta": {
+        "energy_kwh": 0.0,
+        "powered_host_hours": 0.0,
+        "base_energy_kwh": 0.0,
+        "work_energy_kwh": 0.0,
+        "emptied_source_events": 0,
+        "occupied_host_hours": 0.0,
+        "migrations": 0,
+        "cpu_work_loss_percent": 0.0,
+        "post_migration_empty_hours": 0.0
+      },
+      "meets_all_three": false,
+      "checks": {
+        "current": {
+          "raw_samples": 13824,
+          "zero_power_checks": 6,
+          "clean_placement_checks": 3,
+          "continuous_work_checks": 3
+        },
+        "planscore": {
+          "raw_samples": 13824,
+          "zero_power_checks": 6,
+          "clean_placement_checks": 3,
+          "plan_comparisons": 575,
+          "changed_plans": 0,
+          "continuous_work_checks": 3
+        }
+      }
+    },
+    {
+      "case": "staggered_plateaus",
+      "arms": {
+        "current": {
+          "energy_kwh": 19.691833141666667,
+          "powered_host_hours": 83.511666219043,
+          "base_energy_kwh": 14.614541588332523,
+          "work_energy_kwh": 5.0772915533341445,
+          "emptied_source_events": 13,
+          "occupied_host_hours": 83.49806833333332,
+          "migrations": 90,
+          "empty_periods": [
+            {
+              "host": "1",
+              "start": 5403.277,
+              "end": 11703.277,
+              "seconds": 6300.0,
+              "departed_vms": [
+                "15",
+                "14",
+                "13",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 11703.277,
+              "end": 12303.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "12",
+                "0",
+                "13",
+                "11",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 12603.277,
+              "end": 14403.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 14403.277,
+              "end": 18003.277,
+              "seconds": 3599.999999999998,
+              "departed_vms": [
+                "9",
+                "7",
+                "6",
+                "1",
+                "5",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 27003.277,
+              "end": 27603.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "10",
+                "9",
+                "13",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 29403.277,
+              "end": 36003.277,
+              "seconds": 6600.000000000004,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 36003.277,
+              "end": 39603.277,
+              "seconds": 3600.0,
+              "departed_vms": [
+                "8",
+                "12",
+                "3",
+                "1",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 48603.277,
+              "end": 57603.277,
+              "seconds": 9000.0,
+              "departed_vms": [
+                "15",
+                "10",
+                "14",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 57903.277,
+              "end": 61203.277,
+              "seconds": 3300.0,
+              "departed_vms": [
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 70203.277,
+              "end": 70503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "11",
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 72003.277,
+              "end": 72303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 72303.277,
+              "end": 75603.277,
+              "seconds": 3300.0,
+              "departed_vms": [
+                "2",
+                "1",
+                "9",
+                "13",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 77103.277,
+              "end": 82803.277,
+              "seconds": 5700.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            }
+          ],
+          "cpu_work_loss_percent": 0.007654697083,
+          "post_migration_empty_hours": 12.5
+        },
+        "planscore": {
+          "energy_kwh": 19.487519197222223,
+          "powered_host_hours": 82.34408934020777,
+          "base_energy_kwh": 14.41021563453636,
+          "work_energy_kwh": 5.077303562685862,
+          "emptied_source_events": 12,
+          "occupied_host_hours": 82.33140166666666,
+          "migrations": 103,
+          "empty_periods": [
+            {
+              "host": "1",
+              "start": 5403.277,
+              "end": 11703.277,
+              "seconds": 6300.0,
+              "departed_vms": [
+                "15",
+                "14",
+                "13",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 11703.277,
+              "end": 14403.277,
+              "seconds": 2700.0,
+              "departed_vms": [
+                "1",
+                "7",
+                "6",
+                "5",
+                "9",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 14703.277,
+              "end": 18003.277,
+              "seconds": 3299.999999999998,
+              "departed_vms": [
+                "9",
+                "3",
+                "6",
+                "1",
+                "5",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 27003.277,
+              "end": 27303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7",
+                "11",
+                "13",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 27303.277,
+              "end": 32403.277,
+              "seconds": 5100.0,
+              "departed_vms": [
+                "3",
+                "15",
+                "14",
+                "13",
+                "8",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 32703.277,
+              "end": 36003.277,
+              "seconds": 3300.0000000000036,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 36003.277,
+              "end": 36903.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "15",
+                "9",
+                "7",
+                "2",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 37203.277,
+              "end": 39603.277,
+              "seconds": 2400.0,
+              "departed_vms": [
+                "11",
+                "10",
+                "3",
+                "7",
+                "5",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 48603.277,
+              "end": 57603.277,
+              "seconds": 9000.0,
+              "departed_vms": [
+                "15",
+                "9",
+                "13",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 57603.277,
+              "end": 61203.277,
+              "seconds": 3600.0,
+              "departed_vms": [
+                "11",
+                "15",
+                "7",
+                "1",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 70203.277,
+              "end": 79803.277,
+              "seconds": 9600.0,
+              "departed_vms": [
+                "4",
+                "9",
+                "13",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 80103.277,
+              "end": 82803.277,
+              "seconds": 2700.0,
+              "departed_vms": [
+                "13",
+                "12",
+                "3",
+                "1",
+                "0"
+              ],
+              "still_empty_at_end": false
+            }
+          ],
+          "cpu_work_loss_percent": 0.0074181845190000005,
+          "post_migration_empty_hours": 13.666666666666666
+        }
+      },
+      "delta": {
+        "energy_kwh": -0.2043139444444435,
+        "powered_host_hours": -1.16757687883522,
+        "base_energy_kwh": -0.2043259537961628,
+        "work_energy_kwh": 1.2009351717523487e-05,
+        "emptied_source_events": -1,
+        "occupied_host_hours": -1.1666666666666572,
+        "migrations": 13,
+        "cpu_work_loss_percent": -0.00023651256399999983,
+        "post_migration_empty_hours": 1.166666666666666
+      },
+      "meets_all_three": true,
+      "checks": {
+        "current": {
+          "raw_samples": 13824,
+          "zero_power_checks": 6,
+          "clean_placement_checks": 3,
+          "evacuation_plans": 13,
+          "single_destination_plans": 5,
+          "continuous_work_checks": 3
+        },
+        "planscore": {
+          "raw_samples": 13824,
+          "zero_power_checks": 6,
+          "clean_placement_checks": 3,
+          "plan_comparisons": 1082,
+          "changed_plans": 4,
+          "blend_forecasts": 980,
+          "continuous_work_checks": 3
+        }
+      }
+    }
+  ]
+}

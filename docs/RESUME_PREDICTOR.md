@@ -246,3 +246,12 @@ The scorer selected a different plan 18 times on each workload. Six policy runs 
 Ran the same whole-plan score on the previously examined smooth ramp, abrupt steps and irregular bursts. The first two tied their forecast-off controls exactly. The rule chose no alternate plans in 716 and 784 comparisons respectively. In the irregular bursts it changed 20 of 908 decisions, cut total powered time by 99.8 server-minutes, and saved 0.29113 kWh (1.67%). It also made 36 more migrations and raised CPU-work loss by 0.003602 percentage points. Thus the best tested scheme can save energy during bursts, with a repeated trade-off in CPU work and moves. Keep the current default. This is dependence on workload and policy in the simulator, not a new real-world validation.
 
 Nine runs passed power, placement and continuous CPU-work checks and matched the THR/IQR controls. The independent replay matched all 10,928 forecast calculations. Evidence: results/predictor_investigation/evacuation_plan_score/stress_summary.json. Reproduce with python -B scripts/research/summarize_evacuation_uptime.py --plan-score-stress.
+
+
+### First-use workload check of the frozen whole-plan rule
+
+The paired check used 16 previously unused July 1, 2013 Bitbrains Rnd files selected by file order and completeness, plus a new constructed workload with staggered high-load periods. Model, policy and evaluation criteria were frozen. Bitbrains is a previously studied provider, and this new cohort was very light. Both policies tied at 8.543151 kWh, 47.9999 powered host-hours, zero CPU work loss and zero migrations.
+
+On the constructed workload, energy fell from 19.691833 to 19.487519 kWh (1.04%); total powered time fell 70.1 server-minutes and time empty after migration rose 70 minutes. CPU work loss fell from 0.00765470% to 0.00741818%, while migrations rose from 90 to 103. The scorer chose a different plan 4 times. This is a clean energy and CPU-work gain on one new synthetic workload, plus a tie on light real data. It does not establish a gain on new active real workloads.
+
+All twelve policy runs passed power, placement and continuous-work checks, THR and IQR rows matched, and all 980 forecast calculations replayed exactly. Evidence and immutable trace inputs: results/predictor_investigation/evacuation_fresh_validation. Reproduce the summary with python -B scripts/research/summarize_fresh_plan_validation.py.

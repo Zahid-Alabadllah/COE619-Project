@@ -1,0 +1,45 @@
+{
+  "kind": "frozen_real_validation",
+  "day_semantics": "Day is an output registry key",
+  "case_labels": {
+    "heavy": "rnd_new_vms"
+  },
+  "derived_trace_sha256": {
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_0.txt": "95bba76a6a752eaf0e84519628b123461f3615315cc4a106c0922a2f7008e515",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_1.txt": "187e35975e19dd5568f86a53c8f59ebd7fdbf9bd0cbb01d0ec09a77d32acaf15",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_2.txt": "721d4ff8771a0daa77a58815d2c39c27fa2c62367734fd4a744d672e8dc93c32",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_3.txt": "9d7a8600a733a29f49d948abb68998238c5651eebdd9de4db15ba56947f12a5d",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_4.txt": "8c18e5b0b9d3b923edaaa695741d664658c3dbebdc195cfa4955deab8d896ee5",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_5.txt": "a970c9120cf55294846e84a481cd42e429dc6c3aaf59e8e6ca3cffc46ae980e9",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_6.txt": "390a5ddc7fd96a02e7302d0e733821af13d0338ca7c3c6ec55de523822101d81",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_7.txt": "8704534d183bea78d6b89e3af36f84c96bb0149976182305b56075d8a0f8c714",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_8.txt": "bf3f7752ccbbe59c5a051356a775274b11176c86dd89c078ccd8e06e56fc886e",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_9.txt": "c89c44f8fc9822d9c417d731b9b2ff35186095e68c186e3f4d94774953f9d6a6",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_10.txt": "821e815dc9b8a5f8093c9ed0ea2ad5c124a5a20e9ec498f1e513fd31cfc9d6cc",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_11.txt": "5005e2181b55e7f0942c9c7c835c541f502c1dcf43827f7e2c583aafe7c333b3",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_12.txt": "09ddb3820896c6d0d4f96e2bf9f6ffdb8fc16d6e28f09a68a17a5b97fa383e13",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_13.txt": "81905b01a751ab19b3c725817faeadf85fb7867c19a5078fad217d6fec8316a0",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_14.txt": "13ba748581cf6e1a067481a85dcbd8065048c62b83d4761f2a7c7477bdecd0a9",
+    "results/predictor_investigation/evacuation_fresh_validation/rnd_new_vms/traces/vm_15.txt": "733174ae806319bddf08851117d7f4683ca47acea9001d5ff2240ca0bc1ac494"
+  },
+  "trace_date": "2013-07-01",
+  "source_archive_sha256": "d3d9ddebb689c0b5463f2e4cfd8956e84bdcdf138b4476320855393e2b229a06",
+  "source_files": {
+    "rnd/2013-7/129.csv": "995c76ad3dc61d5aefbc23a26c453714e8e47f4ef8bb12bcb40149ea522d265f",
+    "rnd/2013-7/160.csv": "ad83a7b92cba700733a8179fe8c7d252c62077ac1bf518f40baa98426cdd5df7",
+    "rnd/2013-7/161.csv": "077ca5d7e8937ffb575dd0b8af1756cf7ce72a41237bb6cdc0f70578ca403b86",
+    "rnd/2013-7/162.csv": "84130e9914386c18c2b39beff442c88941806889653d75482cabf51a3d074f62",
+    "rnd/2013-7/163.csv": "dad7b664494eacd29875617379e4b60c20428a1e4610280c67f2d4ec5a20210e",
+    "rnd/2013-7/164.csv": "8a71adc54184c294d75d30120a0600bb89bb578691e74555f0b979f96a1083c4",
+    "rnd/2013-7/167.csv": "291d56ca34c71bfe1136afb61fefba1206c68aea8557bf3f362bbf648d3b4d48",
+    "rnd/2013-7/169.csv": "3f6e83e38098f30992c7e4dbab43ec4adb97f331b530c8f296d768fb423cdffb",
+    "rnd/2013-7/170.csv": "6db94eb135716663b58432a7044c87b4324437281e3ade3556e14fc052fdcab8",
+    "rnd/2013-7/177.csv": "bfedbf58937e855acd72c360dc73f1e3b4126add920e54d34fa328e71bb51890",
+    "rnd/2013-7/178.csv": "9c9d1685dc7c8378a9373e5014bc6d4da2fb66da8e9bf16e29626ccfd07ae44b",
+    "rnd/2013-7/179.csv": "a53212943d0fba718b95295f1be89a32a8b757a8473c8ad2ecbf6f69bceeeefd",
+    "rnd/2013-7/181.csv": "45c6f6ce90b98bc393cbb7c44ff3f5df5fefe7e1306f563d9e4dc94af0dc6a06",
+    "rnd/2013-7/183.csv": "9fbd90ab7abbf977ad82c31945da30d73df3f2d4d17fbe04f185bf9850a033f6",
+    "rnd/2013-7/184.csv": "f872edf3f77daebeaa9786606babc4be460d65edeecbb60ed9eaf467a36cc526",
+    "rnd/2013-7/185.csv": "1428f7d8c84ea64271f4a841efec3cfb76b3f41fcd392a8ef3a9d727473910cf"
+  }
+}

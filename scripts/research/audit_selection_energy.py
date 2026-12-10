@@ -38,7 +38,8 @@ def audit(run, *, include_empty_periods=False):
 
     assert ledger is not None and len(transfers) == int(row['migrations'])
     assert len(initial) == int(row['vms_created'])
-    assert max(start for _, start in initial.values()) < min(t for t, *_ in transfers)
+    if transfers:
+        assert max(start for _, start in initial.values()) < min(t for t, *_ in transfers)
     owners = {vm: host for vm, (host, _) in initial.items()}
     resident_counts = Counter(owners.values())
     empty_events = 0

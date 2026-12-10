@@ -1,0 +1,17 @@
+vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi,progress_mi
+0,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_0.txt",2000.0,0.1,-1.0,INEXEC,77103.2768,77103.2768,0.0,22.937600000019664,0.0,86400.0,0.0,0.0,2000000000,118297908
+1,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_1.txt",2000.0,0.1,-1.0,INEXEC,72303.2768,72303.2768,0.0,22.937600000005112,0.0,86400.0,0.0,0.0,2000000000,120877572
+2,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_2.txt",2000.0,0.1,-1.0,INEXEC,72303.2768,72303.2768,0.0,13.107200000006193,0.0,86400.0,0.0,0.0,2000000000,123253858
+3,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_3.txt",2000.0,0.1,-1.0,INEXEC,82803.2768,82803.2768,0.0,22.937600000012388,0.0,86400.0,0.0,0.0,2000000000,125406524
+4,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_4.txt",2000.0,0.1,-1.0,INEXEC,82803.2768,82803.2768,0.0,16.384000000020023,0.0,86400.0,0.0,0.0,2000000000,118093964
+5,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_5.txt",2000.0,0.1,-1.0,INEXEC,72903.2768,72903.2768,0.0,9.830400000006193,0.0,86400.0,0.0,0.0,2000000000,120668282
+6,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_6.txt",2000.0,0.1,-1.0,INEXEC,79503.2768,79503.2768,0.0,16.38400000000547,0.0,86400.0,0.0,0.0,2000000000,123253076
+7,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_7.txt",2000.0,0.1,-1.0,INEXEC,82803.2768,82803.2768,0.0,9.830400000006193,0.0,86400.0,0.0,0.0,2000000000,125629796
+8,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_8.txt",2000.0,0.1,-1.0,INEXEC,79203.2768,79203.2768,0.0,19.660800000005473,0.0,86400.0,0.0,0.0,2000000000,118297438
+9,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_9.txt",2000.0,0.1,-1.0,INEXEC,72303.2768,72303.2768,0.0,29.491200000011666,0.0,86400.0,0.0,0.0,2000000000,120455434
+10,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_10.txt",2000.0,0.1,-1.0,INEXEC,73503.2768,73503.2768,0.0,19.660800000005473,0.0,86400.0,0.0,0.0,2000000000,123037368
+11,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_11.txt",2000.0,0.1,-1.0,INEXEC,70203.2768,70203.2768,0.0,16.384000000005834,0.0,86400.0,0.0,0.0,2000000000,125629676
+12,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_12.txt",2000.0,0.1,-1.0,INEXEC,72303.2768,72303.2768,0.0,26.21440000000439,0.0,86400.0,0.0,0.0,2000000000,118297484
+13,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_13.txt",2000.0,0.1,-1.0,INEXEC,72303.2768,72303.2768,0.0,19.66080000000511,0.0,86400.0,0.0,0.0,2000000000,120457256
+14,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_14.txt",2000.0,0.1,-1.0,INEXEC,75603.2768,75603.2768,0.0,13.107200000005832,0.0,86400.0,0.0,0.0,2000000000,122820324
+15,"results\predictor_investigation\evacuation_fresh_validation\staggered_plateaus\traces\vm_15.txt",2000.0,0.1,-1.0,INEXEC,70203.2768,70203.2768,0.0,16.38400000000547,0.0,86400.0,0.0,0.0,2000000000,125185442

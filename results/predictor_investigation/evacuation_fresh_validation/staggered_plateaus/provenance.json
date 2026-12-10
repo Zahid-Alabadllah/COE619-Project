@@ -1,0 +1,26 @@
+{
+  "kind": "frozen_synthetic_validation",
+  "day_semantics": "Day is an output registry key",
+  "case_labels": {
+    "heavy": "staggered_plateaus"
+  },
+  "derived_trace_sha256": {
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_0.txt": "1918ec859bed39d156869d902f3f4fda4e49b599df9fbe0c87c3baf356dcac74",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_1.txt": "e8a77ab1b2db8ec474be739343f578c08dad3d51fa1ab717f392d119afead887",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_2.txt": "2e0f49a784538765cd6e98fce89d6e979f0ae7f0d32cef69606d98c5606f066e",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_3.txt": "2397d571cd53cdaa0d89780cae6cf18271f6a1ac6b08576732ca3a38786fb5ff",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_4.txt": "ba68be44ab1c1e4b9e52cab9c0c1b62dee6535c58def077c3d70f21ece433ab0",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_5.txt": "126f2485f670ecec6ad937c4a08e6ea2ad3e20aad32f1590df1af1c96ded98d6",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_6.txt": "5a1d26b261e8adf713b36773c6b4c3dabb9179d410a9493d6149174e07497b3e",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_7.txt": "5ff8b47da18ce655edcea0a79b30c6b7b3f8a0eccd024a226f9ca2581e0b86b1",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_8.txt": "6d8489ca99b63ae6aa8deb7968e08499ab5cc1e7a722163c89cda66fc6b0c17d",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_9.txt": "5c9c92b1eca90e5e43e88e648e5b7be5ad99324c12469418adee0ab676901d2e",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_10.txt": "26f1c1ce5da1273e50eceb606e022f9eade7ba9a79ac4e9007ef35fac364f27d",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_11.txt": "1f8793b7f06bd5c9e2c5145fe7372c7625807c2c8ee008b3e3abbfa27a9be223",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_12.txt": "e5728c45fac5d48692a20c4509c8222059164b70f2cd962fdf5664b5991e373c",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_13.txt": "7351e2aa46044986474cfb29967462b9c43fd11d669cc048d79bc580ba5e39c5",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_14.txt": "600dbaad1126acc6d8ccf7621099c820f1f860de3dead5c03f516738ec9e3bce",
+    "results/predictor_investigation/evacuation_fresh_validation/staggered_plateaus/traces/vm_15.txt": "a30ff1a098fec04e983a27efef4b8c23b1227ebeeee86cf1068370d391702ec5"
+  },
+  "formula": "For sample i and VM v, phase=(i+12*floor(v/4)) mod 72. If phase>=42, CPU=42+2*(v mod 4). Otherwise CPU=56 when (i+v) mod 13=0, else 90+(v mod 4). Percent units."
+}
