@@ -1,0 +1,27 @@
+{
+  "scope": "Previously examined constructed stress tests. No fresh real-world validation.",
+  "cases": [
+    "sync_ramp",
+    "steps",
+    "bursts"
+  ],
+  "controls": "Existing stepstress current runs under identical CPU/resource limits and post-transfer review.",
+  "treatment": "Frozen whole-plan score, no settings changed after the two heavy runs.",
+  "metrics": [
+    "powered server time",
+    "energy",
+    "requested CPU work lost",
+    "migrations"
+  ],
+  "source_sha256": {
+    "UnderloadReservationPlanner.java": "38a501e981d3fe6046ba5e112bf1ecb0309370200626556f1f6599067788545e",
+    "ResearchRiskPolicy.java": "b65581fc418bf30a273a4f8402ea7594dfafd3d26774ee2051ace949fa9202e3",
+    "CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7"
+  },
+  "manifests": {
+    "sync_ramp": "20ee0f875c817b634be43f07110e0c5d1759f330c20012e31226ce16e4fc6e32",
+    "steps": "9481aad91a37eb5b83a21b7ba87595ca9d2db77e19023fe7efef8a40da5ed036",
+    "bursts": "c37b44fe53a490a54a23d26da977b6aad0ec8081a72f7da63c71200860c381f9"
+  }
+}

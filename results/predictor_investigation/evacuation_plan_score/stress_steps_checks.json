@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "raw_samples": 13824,
+    "zero_power_checks": 6,
+    "clean_placement_checks": 3,
+    "plan_comparisons": 784,
+    "changed_plans": 0,
+    "blend_forecasts": 5076,
+    "continuous_work_checks": 3
+  },
+  "max_trend_replay_difference": 0.0,
+  "metrics": [
+    {
+      "case": "heavy",
+      "policy": "THR",
+      "energy_kwh": 22.008155,
+      "sampled_nominal_shortfall": 0.03337628865979388,
+      "saturation": 0.0,
+      "migrations": 503,
+      "continuous_shortfall": 0.0004570576763,
+      "progress_mi": 1865368042.0
+    },
+    {
+      "case": "heavy",
+      "policy": "IQR",
+      "energy_kwh": 22.255167,
+      "sampled_nominal_shortfall": 0.027319587628865983,
+      "saturation": 0.0,
+      "migrations": 539,
+      "continuous_shortfall": 0.0004118937969,
+      "progress_mi": 1865451346.0
+    },
+    {
+      "case": "heavy",
+      "policy": "LR",
+      "energy_kwh": 17.464588,
+      "sampled_nominal_shortfall": 0.04780927835051546,
+      "saturation": 0.0,
+      "migrations": 384,
+      "continuous_shortfall": 0.000593767455,
+      "progress_mi": 1865114268.0
+    }
+  ],
+  "issued_group_coverage": {
+    "unique_issued_groups": 0,
+    "upper_bound_misses": 0,
+    "empirical_coverage": null,
+    "point_mae_mips": null,
+    "scope": "Descriptive coverage of issue-selected hypothetical VM groups under fixed membership, deduplicated. Not a nominal confidence guarantee, full-sequence sample or actual post-migration host outcome."
+  },
+  "forecast_scoring_scope": "Issued hypothetical VMgroups under fixed membership, not unbiased operational future-host accuracy. Data provenance is in run.json.",
+  "historical_targets_strictly_before_issue": true,
+  "all_jobs_retained": true
+}

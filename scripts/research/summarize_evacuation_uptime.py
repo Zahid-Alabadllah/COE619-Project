@@ -1,8 +1,9 @@
 """Compare actual powered time and reconstructed empty periods in paired runs."""
 import csv
+import hashlib
 import json
 import sys
-from audit_selection_energy import RESULTS, audit
+from audit_selection_energy import RESULTS, ROOT, audit
 
 OUTPUT = RESULTS / 'evacuation_uptime'
 
@@ -18,30 +19,45 @@ def measures(run):
 
 def main():
     plan_score = sys.argv[1:] == ['--plan-score']
-    output = RESULTS / 'evacuation_plan_score' if plan_score else OUTPUT
+    stress = sys.argv[1:] == ['--plan-score-stress']
+    output = RESULTS / 'evacuation_plan_score' if plan_score or stress else OUTPUT
     treatment_label = 'planscore' if plan_score else 'uptime'
     cases = []
-    for day, case in [('20110420', 'apr20'), ('20110409', 'apr09')]:
+    workloads = [('20110420', case) for case in ('sync_ramp', 'steps', 'bursts')] if stress else [
+        ('20110420', 'apr20'), ('20110409', 'apr09')]
+    if stress:
+        plan = json.loads((output / 'stress_plan.json').read_text())
+        for name, expected in plan['source_sha256'].items():
+            assert hashlib.sha256((ROOT / 'scripts/research' / name).read_bytes()).hexdigest() == expected
+        for case, expected in plan['manifests'].items():
+            manifest = RESULTS / 'step_stress_validation' / case / 'manifests/heavy.txt'
+            assert hashlib.sha256(manifest.read_bytes()).hexdigest() == expected
+    for day, case in workloads:
         folder = RESULTS / f'online_holdout_{day}'
-        control = measures(folder / f'evacuation_{case}_current')
-        treatment = measures(folder / f'evacuation_{case}_{treatment_label}')
-        checks = json.loads((output / f'{case}_checks.json').read_text())
+        control = measures(folder / (f'stepstress_{case}_current' if stress else f'evacuation_{case}_current'))
+        treatment = measures(folder / (f'planscore_stress_{case}' if stress else f'evacuation_{case}_{treatment_label}'))
+        checks = json.loads((output / (f'stress_{case}_checks.json' if stress else f'{case}_checks.json')).read_text())
         counts = checks['counts']
-        assert checks['max_trend_replay_difference'] == 0 and counts['blend_forecasts'] > 0
+        assert checks['max_trend_replay_difference'] == 0
+        if not stress:
+            assert counts['blend_forecasts'] > 0
         assert not counts.get('destination_checks') and not counts.get('overload_warnings')
         delta = {key: value - control[key] for key, value in treatment.items() if key != 'empty_periods'}
-        row = dict(case=case, current=control, exact_forecast_replays=counts['blend_forecasts'])
-        row[treatment_label] = treatment
-        row[treatment_label + '_minus_current'] = delta
-        if plan_score:
-            row['plan_comparisons'] = counts['plan_comparisons']
+        row = dict(case=case, current=control, exact_forecast_replays=counts.get('blend_forecasts', 0))
+        label = 'planscore' if stress else treatment_label
+        row[label] = treatment
+        row[label + '_minus_current'] = delta
+        if plan_score or stress:
+            row['plan_comparisons'] = counts.get('plan_comparisons', 0)
             row['changed_plans'] = counts.get('changed_plans', 0)
             print(case, 'changed plans', row['changed_plans'], 'of', row['plan_comparisons'])
         cases.append(row)
         print(case, delta)
-    result = dict(scope='Two examined workloads. Powered hours from the verified energy/work ledger. Empty intervals reconstruct residency from completed transfers, not power-state events.',
+    scope = 'Three previously examined constructed stress workloads.' if stress else 'Two examined workloads.'
+    result = dict(scope=scope+' Powered hours from the verified energy/work ledger. Empty intervals reconstruct residency from completed transfers, not power-state events.',
                   cases=cases)
-    (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
+    name = 'stress_summary.json' if stress else 'summary.json'
+    (output / name).write_text(json.dumps(result, indent=2) + '\n')
 
 
 if __name__ == '__main__':
