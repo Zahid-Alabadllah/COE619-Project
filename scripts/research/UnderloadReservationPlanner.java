@@ -168,7 +168,8 @@ public final class UnderloadReservationPlanner {
     }
     private static boolean futureFits(VmAllocationPolicyMigrationAbstract policy,Host host,Collection<Vm> members,Vm candidate, boolean evacuation) {
         if(!(policy instanceof ResearchRiskPolicy) || System.getProperty("coe619.riskMode","current").equals("current"))return true;
-        if(!evacuation && Boolean.getBoolean("coe619.forecastEvacuationOnly"))return true;
+        if(Boolean.getBoolean("coe619.forecastEvacuationOnly")
+            && (!evacuation || System.getProperty("coe619.destinationRanking").equals("forecast")))return true;
         Set<Vm> unique=Collections.newSetFromMap(new IdentityHashMap<>());unique.addAll(members);unique.add(candidate);
         double future=groupRiskForecast(host,unique);
         future/=host.getTotalMipsCapacity();

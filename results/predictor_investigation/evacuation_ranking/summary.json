@@ -1,0 +1,53 @@
+{
+  "scope": "Two previously examined heavy PlanetLab cases. Forecast ranking only in plans to empty a host. No forecast warnings or vetoes. Existing current-demand controls retained.",
+  "cases": [
+    {
+      "case": "apr20",
+      "outcomes": {
+        "current": {
+          "energy_kwh": 18.338596,
+          "powered_host_hours": 78.3108,
+          "cpu_work_loss_percent": 0.01740236484,
+          "migrations": 323
+        },
+        "rank": {
+          "energy_kwh": 18.366155,
+          "powered_host_hours": 78.4684,
+          "cpu_work_loss_percent": 0.0178399869,
+          "migrations": 312
+        }
+      },
+      "forecast_minus_current": {
+        "energy_kwh": 0.02755900000000011,
+        "powered_host_hours": 0.15760000000000218,
+        "cpu_work_loss_percent": 0.0004376220600000001,
+        "migrations": -11
+      },
+      "exact_forecast_replays": 2363
+    },
+    {
+      "case": "apr09",
+      "outcomes": {
+        "current": {
+          "energy_kwh": 21.347461,
+          "powered_host_hours": 92.0362,
+          "cpu_work_loss_percent": 0.01640629441,
+          "migrations": 293
+        },
+        "rank": {
+          "energy_kwh": 21.289381,
+          "powered_host_hours": 91.7038,
+          "cpu_work_loss_percent": 0.014610103039999999,
+          "migrations": 283
+        }
+      },
+      "forecast_minus_current": {
+        "energy_kwh": -0.058080000000000354,
+        "powered_host_hours": -0.3323999999999927,
+        "cpu_work_loss_percent": -0.001796191370000002,
+        "migrations": -10
+      },
+      "exact_forecast_replays": 5317
+    }
+  ]
+}

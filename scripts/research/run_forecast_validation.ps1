@@ -52,7 +52,8 @@ if ($FluidCpu -and (!$ExactWindow -or !$FullDay -or $MixedJobs)) {throw 'Time-co
 if ($RiskMode -and (!$GlobalPacking -or !$CollectVmDemand -or $EarlySourceForecast -or $VmGroupAdmission)) {throw 'Risk comparison requires global current-demand packing and VM observations only'}
 if ($PredictiveUnderloadAdmission -and (!$UnderloadDemandAdmission -or $Model -ne 'robust_guard')) { throw 'Predictive admission requires robust_guard and demand admission' }
 if ($FeedbackHeadroom -and (!$FluidCpu -or $RiskThreshold -ne 0.99 -or $RiskMode -notin @('current','blend_lad'))) { throw 'Feedback study requires FluidCpu, base threshold99%, and current or LAD mode' }
-if ($ForecastEvacuationOnly -and (!$FluidCpu -or $RiskMode -notin @('current','blend_lad') -or $VmSelection -ne 'mmt' -or $DestinationRanking -ne 'current')) { throw 'Evacuation study requires fluid CPU, current or LAD mode, MMT selection and current-demand ranking' }
+if ($ForecastEvacuationOnly -and (!$FluidCpu -or $RiskMode -notin @('current','blend_lad') -or $VmSelection -ne 'mmt' -or $DestinationRanking -notin @('current','forecast'))) { throw 'Evacuation study requires fluid CPU, current or LAD mode, MMT selection and current or forecast ranking' }
+if ($ForecastEvacuationOnly -and $DestinationRanking -eq 'forecast' -and $RiskMode -ne 'blend_lad') { throw 'Forecast ranking in the evacuation study requires the frozen LAD model' }
 $codeRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Push-Location $codeRoot
 $priorJavaOptions = $env:JAVA_TOOL_OPTIONS
@@ -151,6 +152,7 @@ try {
         case_labels=(Get-Content -LiteralPath $provenancePath -Raw | ConvertFrom-Json).case_labels
         predictive_underload_admission=$PredictiveUnderloadAdmission.IsPresent
         forecast_evacuation_only=$ForecastEvacuationOnly.IsPresent
+        forecast_evacuation_ranking_only=($ForecastEvacuationOnly.IsPresent -and $DestinationRanking -eq 'forecast')
         metric_audit=$AuditMetrics.IsPresent
         nominal_cpu_audit=$AuditCpuDemand.IsPresent
         placement_audit=$AuditPlacement.IsPresent

@@ -202,3 +202,10 @@ The research-only ForecastEvacuationOnly option restricts forecasting to checkin
 All 24 simulation runs passed the power, placement and continuous CPU-work checks. Independent replay matched 33,969 forecast calculations. All three current-demand controls exactly matched their previous CSVs, and THR and IQR matched across paired arms. Reused development workloads only. The forecast check protects CPU work here but does not save energy. Do not promote either variant as an energy improvement or assume a CPU loss limit was approved. Future work can test whether forecast information improves the choice among currently safe evacuation plans, in addition to rejecting risky ones.
 
 Plans, results and reproduction evidence: results/predictor_investigation/evacuation_forecast. Replay with python -B scripts/research/summarize_evacuation_forecast.py and its --physical option, plus python -B scripts/research/audit_evacuation_vetoes.py.
+
+
+### Forecast used only to choose among eligible destinations
+
+Compared the existing current-demand ranking with LAD forecasts used only to rank destinations that already pass CPU and other resource checks. The forecast cannot veto a destination or issue an overload warning. In the April 9 heavy workload, it saved 0.058080 kWh (0.27%), cut powered host time by 0.3324 hours, lowered CPU-work loss and made 10 fewer migrations. In April 20 it added 0.027559 kWh (0.15%) and slightly more CPU-work loss despite 11 fewer migrations. Neither result is independent validation. The benefit is workload-specific and too small to justify switching the default.
+
+All six new policy runs passed power, placement and continuous-work checks. The independent replay matched 7,680 forecast calculations and verified unchanged THR/IQR controls and no forecast vetoes or overload warnings. Evidence and preregistration: results/predictor_investigation/evacuation_ranking. Reproduce the summary with python -B scripts/research/summarize_evacuation_ranking.py. Main predictor unchanged. Follow-up: trace the different destination decisions to determine which moves actually extended empty-host time before proposing more ranking rules.

@@ -1,0 +1,13 @@
+{
+  "question": "Does ranking currently feasible destinations by predicted CPU demand save energy?",
+  "scope": "Two previously examined heavy PlanetLab cases. Forecast ranking only in plans to empty a host. No forecast warnings or vetoes. Existing current-demand controls retained.",
+  "settings": "Same MMT, 95% current-demand limit, fluid CPU and post-transfer review. Choose fullest feasible destination by current versus predicted CPU demand.",
+  "sources": {
+    "UnderloadReservationPlanner.java": "d0d6d7fb8d4c1aacde6c81a236d46b47ab343f4023f9e12c5103d7ed9dd9f920",
+    "ResearchRiskPolicy.java": "b65581fc418bf30a273a4f8402ea7594dfafd3d26774ee2051ace949fa9202e3",
+    "CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7",
+    "run_forecast_validation.ps1": "0e5d4301e57290e5d24ecb10cd0d2c4c451074226ba73a77d5ce1b4d67d723ff",
+    "check_capacity_model.py": "5cac5e37163a5da28e8cbf658668066fc1e4342d05deca533f8956def332e03e"
+  }
+}

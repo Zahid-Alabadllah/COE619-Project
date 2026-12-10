@@ -157,6 +157,7 @@ def main():
             counts['overload_warnings']+=p['warning']=='true'
         elif line.startswith('DESTINATION_RISK '):
             p=fields(line);assert (p['accepted']=='true')==(float(p['forecast'])<=float(p.get('threshold',metadata['risk_threshold'])))
+            assert not metadata.get('forecast_evacuation_ranking_only'), 'Ranking study cannot veto a destination'
             if metadata.get('forecast_evacuation_only'):
                 assert p['evacuation']=='true' and metadata['risk_mode']=='blend_lad'
             counts['destination_checks']+=1
