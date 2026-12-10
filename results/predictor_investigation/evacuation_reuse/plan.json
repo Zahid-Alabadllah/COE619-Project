@@ -1,0 +1,17 @@
+{
+  "question": "Does keeping departing VMs together reduce total powered server time?",
+  "change": "Prefer a destination already used in the same evacuation plan if it passes all existing checks. Keep current-demand best fit as the tie break. Both arms use current demand and no forecast.",
+  "cases": [
+    "April 20 heavy",
+    "April 9 heavy"
+  ],
+  "controls": "Previously verified evacuation current-demand runs. Same 95 percent current limit, MMT, fluid CPU and post-transfer review.",
+  "outcomes": [
+    "powered host-hours",
+    "energy",
+    "CPU work loss",
+    "migrations",
+    "single-destination plans"
+  ],
+  "scope": "Examined development data. Research-only controller change."
+}

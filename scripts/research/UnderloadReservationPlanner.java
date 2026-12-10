@@ -285,6 +285,8 @@ public final class UnderloadReservationPlanner {
             for (Vm vm : candidates) {
                 Host best = Host.NULL;
                 double bestCost = Double.POSITIVE_INFINITY;
+                boolean preferReuse = policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.preferEvacuationReuse");
+                boolean bestReusesDestination = false;
                 for (Host target : hosts) {
                     Room room = trial.get(target);
                     if (ignoredTargets.contains(target) || target == vm.getHost() || !target.isSuitableForVm(vm)) continue;
@@ -342,7 +344,13 @@ public final class UnderloadReservationPlanner {
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
                         cost=-load/capacity;
                     }
-                    if (cost < bestCost) { bestCost=cost; best=target; }
+                    boolean reusesDestination = preferReuse && proposal.containsValue(target);
+                    if ((reusesDestination && !bestReusesDestination)
+                        || (reusesDestination == bestReusesDestination && cost < bestCost)) {
+                        bestCost = cost;
+                        best = target;
+                        bestReusesDestination = reusesDestination;
+                    }
                 }
                 if (best == Host.NULL) { fits=false; break; }
                 proposal.put(vm, best); trial.get(best).reserve(vm);

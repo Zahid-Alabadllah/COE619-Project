@@ -1,0 +1,57 @@
+{
+  "scope": "Two examined development workloads; matched forecast-off controls.",
+  "rows": [
+    {
+      "case": "apr20",
+      "arms": {
+        "current": {
+          "energy_kwh": 18.338596,
+          "powered_host_hours": 78.3108,
+          "cpu_work_loss_percent": 0.01740236484,
+          "migrations": 323,
+          "single_destination_plans": 40
+        },
+        "reuse": {
+          "energy_kwh": 18.396941,
+          "powered_host_hours": 78.6442,
+          "cpu_work_loss_percent": 0.01714958649,
+          "migrations": 313,
+          "single_destination_plans": 46
+        }
+      },
+      "reuse_minus_control": {
+        "energy_kwh": 0.058345000000002756,
+        "powered_host_hours": 0.3333999999999975,
+        "cpu_work_loss_percent": -0.00025277834999999985,
+        "migrations": -10,
+        "single_destination_plans": 6
+      }
+    },
+    {
+      "case": "apr09",
+      "arms": {
+        "current": {
+          "energy_kwh": 21.347461,
+          "powered_host_hours": 92.0362,
+          "cpu_work_loss_percent": 0.01640629441,
+          "migrations": 293,
+          "single_destination_plans": 4
+        },
+        "reuse": {
+          "energy_kwh": 21.362362,
+          "powered_host_hours": 92.1205,
+          "cpu_work_loss_percent": 0.013370481259999999,
+          "migrations": 277,
+          "single_destination_plans": 9
+        }
+      },
+      "reuse_minus_control": {
+        "energy_kwh": 0.01490100000000183,
+        "powered_host_hours": 0.08430000000001314,
+        "cpu_work_loss_percent": -0.003035813150000002,
+        "migrations": -16,
+        "single_destination_plans": 5
+      }
+    }
+  ]
+}
