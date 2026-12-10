@@ -167,6 +167,12 @@ def main():
             assert metadata.get('forecast_evacuation_only') and 0<int(p['destinations'])<=int(p['vms'])
             counts['evacuation_plans']+=1
             counts['single_destination_plans']+=int(p['destinations'])==1
+        elif line.startswith('POWERED_PLAN_CHOICE '):
+            p=fields(line)
+            assert metadata['destination_ranking']=='forecast_plan' and int(p['candidates'])>=1
+            assert int(p['selected'])<=int(p['baseline'])
+            counts['plan_comparisons']+=1
+            counts['changed_plans']+=int(p['selected'])<int(p['baseline'])
         elif line.startswith('FLUID_WORK_AUDIT '):
             p=fields(line);work_ledgers[p['scenario'],p['policy']]=p
         elif line.startswith(('POWER_AUDIT ','POWER_HISTORY_AUDIT ')):

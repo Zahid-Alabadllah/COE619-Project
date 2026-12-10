@@ -193,7 +193,11 @@ public final class UnderloadReservationPlanner {
         }
         boolean audit=Boolean.getBoolean("coe619.auditPlanning");
         String before=audit?physicalState(policy):null;
-        try { return planInternal(policy,overloaded,existing); }
+        try {
+            if(policy instanceof ResearchRiskPolicy && System.getProperty("coe619.destinationRanking").equals("forecast_plan"))
+                return planByPoweredTime(policy,overloaded,existing);
+            return planInternal(policy,overloaded,existing,Host.NULL,true);
+        }
         finally {
             if(audit) {
                 if(!before.equals(physicalState(policy))) throw new IllegalStateException("Underload planning changed physical state");
@@ -245,8 +249,60 @@ public final class UnderloadReservationPlanner {
         }
         return s.toString();
     }
+    private static boolean planByPoweredTime(VmAllocationPolicyMigrationAbstract policy, Set<Host> overloaded,
+                                             Map<Vm, Host> existing) {
+        Map<Vm, Host> best = new LinkedHashMap<>(existing);
+        boolean found = planInternal(policy,overloaded,best,Host.NULL,false);
+        if (!found) return false;
+        int baseline = projectedServerSeconds(existing,best);
+        int bestScore = baseline;
+        int evaluated = 1;
+        for (Host first : policy.getDatacenter().getHostList()) {
+            if (!first.isActive() || first.getVmList().isEmpty() || overloaded.contains(first) || transferring(first)) continue;
+            Map<Vm, Host> candidate = new LinkedHashMap<>(existing);
+            planInternal(policy,overloaded,candidate,first,false);
+            if (candidate.equals(existing)) continue;
+            int score = projectedServerSeconds(existing,candidate);
+            evaluated++;
+            if (score < bestScore) {
+                bestScore = score;
+                best = candidate;
+            }
+        }
+        System.out.printf(java.util.Locale.ROOT,
+            "POWERED_PLAN_CHOICE time=%s candidates=%d baseline=%d selected=%d%n",
+            policy.getDatacenter().getSimulation().clock(),evaluated,baseline,bestScore);
+        existing.putAll(best);
+        return true;
+    }
+
+    // One five-minute interval, ignoring transfer time. Charge one server interval
+    // for each extra host-equivalent of overload newly created at a destination.
+    private static int projectedServerSeconds(Map<Vm, Host> existing, Map<Vm, Host> plan) {
+        Set<Host> sources = new HashSet<>();
+        Map<Host, List<Vm>> arrivals = new HashMap<>();
+        for (var move : plan.entrySet()) {
+            if (existing.containsKey(move.getKey())) continue;
+            sources.add(move.getKey().getHost());
+            arrivals.computeIfAbsent(move.getValue(),host->new ArrayList<>()).add(move.getKey());
+        }
+        int net = -sources.size();
+        for (var entry : arrivals.entrySet()) {
+            Host host = entry.getKey();
+            List<Vm> residents = new ArrayList<>(host.getVmList());
+            existing.forEach((vm,target)->{if(target==host)residents.add(vm);});
+            double capacity = host.getTotalMipsCapacity();
+            double before = groupRiskForecast(host,residents);
+            residents.addAll(entry.getValue());
+            double after = groupRiskForecast(host,residents);
+            net += (int)(Math.ceil(Math.max(0,after/capacity-1-1e-12))
+                - Math.ceil(Math.max(0,before/capacity-1-1e-12)));
+        }
+        return 300*net;
+    }
+
     private static boolean planInternal(VmAllocationPolicyMigrationAbstract policy, Set<Host> overloaded,
-                               Map<Vm, Host> existing) {
+                               Map<Vm, Host> existing, Host first, boolean logPlans) {
         List<Host> hosts = new ArrayList<>(policy.getDatacenter().getHostList());
         hosts.sort(Comparator.comparingLong(Host::getId));
         Map<Host, Room> rooms = new IdentityHashMap<>();
@@ -270,7 +326,8 @@ public final class UnderloadReservationPlanner {
             Host source = hosts.stream()
                 .filter(h -> !ignoredSources.contains(h) && !h.getVmList().isEmpty())
                 .filter(h -> eligibleSource(policy,h,rooms.get(h)))
-                .min(Comparator.comparingDouble(Host::getCpuPercentUtilization).thenComparingLong(Host::getId))
+                .min(Comparator.comparingInt((Host h)->h==first?0:1)
+                    .thenComparingDouble(Host::getCpuPercentUtilization).thenComparingLong(Host::getId))
                 .orElse(Host.NULL);
             if (source == Host.NULL) break;
             found = true; ignoredSources.add(source); ignoredTargets.add(source);
@@ -362,7 +419,7 @@ public final class UnderloadReservationPlanner {
                 proposal.put(vm, best); trial.get(best).reserve(vm);
             }
             if (fits && !proposal.isEmpty()) {
-                if(policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.forecastEvacuationOnly"))
+                if(logPlans && policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.forecastEvacuationOnly"))
                     System.out.printf(java.util.Locale.ROOT,"EVACUATION_PLAN source=%d vms=%d destinations=%d%n",
                         source.getId(),proposal.size(),proposal.values().stream().distinct().count());
                 rooms.clear(); rooms.putAll(trial); staged.putAll(proposal); ignoredSources.addAll(proposal.values());

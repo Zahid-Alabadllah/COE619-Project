@@ -1,0 +1,10 @@
+{
+  "question": "Does ranking complete migration plans by estimated powered server time cut energy?",
+  "rule": "Generate ordinary plan and another for each feasible first source. Estimate net five-minute server-seconds: subtract 300 per evacuated host and add 300 per additional host-equivalent of predicted CPU overload. Pick the lowest score; keep ordinary plan on ties.",
+  "scope": "Frozen LAD, one interval proxy ignoring transfer time, only examined workloads. Identical current safety checks and destination best fit. Forecast does not veto or trigger migrations.",
+  "cases": [
+    "April 20 heavy",
+    "April 9 heavy"
+  ],
+  "control": "Existing verified current-only evacuation control."
+}
