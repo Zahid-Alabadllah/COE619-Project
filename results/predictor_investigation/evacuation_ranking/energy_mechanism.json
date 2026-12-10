@@ -1,0 +1,2439 @@
+{
+  "scope": "Examined development runs; reconstructed from resident VM ownership after completed transfers.",
+  "limitation": "Empty after migration is not the same as powered off. Hosts initially empty are excluded from interval counts; active hours use the verified energy and delivered-work totals.",
+  "cases": [
+    {
+      "case": "apr20",
+      "runs": {
+        "current": {
+          "energy_kwh": 18.338596322222223,
+          "powered_host_hours": 78.31081822372337,
+          "base_energy_kwh": 13.70439318915159,
+          "work_energy_kwh": 4.634203133070632,
+          "emptied_source_events": 67,
+          "occupied_host_hours": 78.2489786111111,
+          "migrations": 323,
+          "empty_periods": [
+            {
+              "host": "3",
+              "start": 303.277,
+              "end": 2103.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "0",
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 2103.277,
+              "end": 2703.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "9",
+                "15",
+                "12",
+                "11",
+                "13",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 3003.277,
+              "end": 4803.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 6003.277,
+              "end": 6303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 6603.277,
+              "end": 6903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 7503.277,
+              "end": 7803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "12",
+                "11",
+                "15",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 8103.277,
+              "end": 9903.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 10203.277,
+              "end": 10503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 10803.277,
+              "end": 11403.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "11",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 11403.277,
+              "end": 12003.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "4",
+                "2",
+                "0",
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 12603.277,
+              "end": 12903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 13503.277,
+              "end": 14103.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 14403.277,
+              "end": 14703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 15003.277,
+              "end": 15903.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "10"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 15903.277,
+              "end": 16503.277,
+              "seconds": 599.9999999999982,
+              "departed_vms": [
+                "6",
+                "9",
+                "5",
+                "11",
+                "13",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 17103.277,
+              "end": 18303.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "0",
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 19203.277,
+              "end": 20103.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "5",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 20403.277,
+              "end": 21303.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "10"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 21903.277,
+              "end": 22203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 22803.277,
+              "end": 23403.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "12",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 23703.277,
+              "end": 24303.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 24603.277,
+              "end": 24903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 24903.277,
+              "end": 26403.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "6",
+                "8",
+                "14",
+                "10",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 26703.277,
+              "end": 27003.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 27303.277,
+              "end": 27603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 27903.277,
+              "end": 28503.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 28803.277,
+              "end": 30903.277,
+              "seconds": 2100.0,
+              "departed_vms": [
+                "6",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 31503.277,
+              "end": 31803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "14",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 32403.277,
+              "end": 34203.277,
+              "seconds": 1800.0000000000036,
+              "departed_vms": [
+                "3",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 34503.277,
+              "end": 35103.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 35103.277,
+              "end": 37503.277,
+              "seconds": 2400.0,
+              "departed_vms": [
+                "1",
+                "5",
+                "9",
+                "10",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 37503.277,
+              "end": 39003.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "2",
+                "0",
+                "15",
+                "13",
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 39303.277,
+              "end": 39903.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 39903.277,
+              "end": 40803.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "1",
+                "8",
+                "3",
+                "13",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 41103.277,
+              "end": 42303.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 42603.277,
+              "end": 42903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 43503.277,
+              "end": 43803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 44103.277,
+              "end": 48303.277,
+              "seconds": 4200.0,
+              "departed_vms": [
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 48603.277,
+              "end": 48903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 48903.277,
+              "end": 50103.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "3",
+                "7",
+                "9",
+                "12",
+                "11",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 50703.277,
+              "end": 52203.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "10",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 52503.277,
+              "end": 52803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 53103.277,
+              "end": 54003.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "0",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 54003.277,
+              "end": 56103.277,
+              "seconds": 2100.0,
+              "departed_vms": [
+                "0",
+                "4",
+                "3",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 56403.277,
+              "end": 57003.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 57603.277,
+              "end": 58803.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "6",
+                "1",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 58803.277,
+              "end": 59103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "14",
+                "8",
+                "10",
+                "9",
+                "15",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 59403.277,
+              "end": 59703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 60003.277,
+              "end": 60903.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 61203.277,
+              "end": 61803.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 62103.277,
+              "end": 62703.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 63003.277,
+              "end": 64803.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "15",
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 65103.277,
+              "end": 66003.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 66303.277,
+              "end": 66603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 67203.277,
+              "end": 67503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "14",
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 68103.277,
+              "end": 70203.277,
+              "seconds": 2100.0,
+              "departed_vms": [
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 70503.277,
+              "end": 70803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 71403.277,
+              "end": 71703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 71703.277,
+              "end": 72603.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "1",
+                "8",
+                "13",
+                "7",
+                "6",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 73503.277,
+              "end": 77103.277,
+              "seconds": 3600.0,
+              "departed_vms": [
+                "5",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 77103.277,
+              "end": 77403.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "6",
+                "3",
+                "7",
+                "12",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 77403.277,
+              "end": 78603.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "1",
+                "5",
+                "8",
+                "10"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 78903.277,
+              "end": 80103.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 80403.277,
+              "end": 82803.277,
+              "seconds": 2400.0,
+              "departed_vms": [
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 83103.277,
+              "end": 84603.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 84903.277,
+              "end": 85803.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 86103.277,
+              "end": 86400.0,
+              "seconds": 296.72299999999814,
+              "departed_vms": [
+                "12"
+              ],
+              "still_empty_at_end": true
+            }
+          ]
+        },
+        "rank": {
+          "energy_kwh": 18.36615467777778,
+          "powered_host_hours": 78.46841044875461,
+          "base_energy_kwh": 13.731971828532057,
+          "work_energy_kwh": 4.634182849245721,
+          "emptied_source_events": 56,
+          "occupied_host_hours": 78.41658333333334,
+          "migrations": 312,
+          "empty_periods": [
+            {
+              "host": "3",
+              "start": 303.277,
+              "end": 2103.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "0",
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 2103.277,
+              "end": 2703.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "9",
+                "15",
+                "12",
+                "11",
+                "13",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 3003.277,
+              "end": 4803.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 6003.277,
+              "end": 6303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 6603.277,
+              "end": 6903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 7503.277,
+              "end": 7803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "12",
+                "11",
+                "15",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 8103.277,
+              "end": 9903.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 10203.277,
+              "end": 10503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 10803.277,
+              "end": 12903.277,
+              "seconds": 2100.0,
+              "departed_vms": [
+                "11",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 13503.277,
+              "end": 14103.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "7",
+                "6",
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 15003.277,
+              "end": 15603.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "5",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 15603.277,
+              "end": 16203.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "0",
+                "1",
+                "4",
+                "11",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 17103.277,
+              "end": 18303.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "6",
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 18603.277,
+              "end": 18903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 19503.277,
+              "end": 19803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 19803.277,
+              "end": 20103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "9",
+                "3",
+                "12",
+                "15",
+                "10",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 20403.277,
+              "end": 21303.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "2",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 21903.277,
+              "end": 22203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 22803.277,
+              "end": 23403.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 24603.277,
+              "end": 24903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 25503.277,
+              "end": 26403.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "5",
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 26703.277,
+              "end": 28503.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "15",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 28803.277,
+              "end": 30303.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 30603.277,
+              "end": 30903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 31503.277,
+              "end": 31803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 32403.277,
+              "end": 32703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 32706.654,
+              "end": 34203.277,
+              "seconds": 1496.6230000000032,
+              "departed_vms": [
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 34503.277,
+              "end": 34803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 35103.277,
+              "end": 36303.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "4",
+                "8",
+                "15",
+                "11",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 36603.277,
+              "end": 42003.277,
+              "seconds": 5400.0,
+              "departed_vms": [
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 42003.277,
+              "end": 42903.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "2",
+                "6",
+                "0",
+                "8",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 43503.277,
+              "end": 43803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 44103.277,
+              "end": 48303.277,
+              "seconds": 4200.0,
+              "departed_vms": [
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 48603.277,
+              "end": 50103.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "5",
+                "10"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 50403.277,
+              "end": 52203.277,
+              "seconds": 1800.0,
+              "departed_vms": [
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 53103.277,
+              "end": 55503.277,
+              "seconds": 2400.0,
+              "departed_vms": [
+                "5",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 56703.277,
+              "end": 57303.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "4",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 57603.277,
+              "end": 59103.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 60003.277,
+              "end": 60903.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 61203.277,
+              "end": 62703.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "2",
+                "6",
+                "4",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 63303.277,
+              "end": 63603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "12",
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 63603.277,
+              "end": 63903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "7",
+                "13",
+                "15",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 64203.277,
+              "end": 64803.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 65103.277,
+              "end": 66003.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "3",
+                "12",
+                "14",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 66303.277,
+              "end": 66603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 67203.277,
+              "end": 67503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 67803.277,
+              "end": 69903.277,
+              "seconds": 2100.0,
+              "departed_vms": [
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 70503.277,
+              "end": 72003.277,
+              "seconds": 1500.0,
+              "departed_vms": [
+                "14",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 72003.277,
+              "end": 72603.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "2",
+                "4",
+                "13",
+                "7",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 72903.277,
+              "end": 79503.277,
+              "seconds": 6600.0,
+              "departed_vms": [
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 79503.277,
+              "end": 80103.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "9",
+                "3",
+                "5",
+                "6",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 80403.277,
+              "end": 82803.277,
+              "seconds": 2400.0,
+              "departed_vms": [
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 83103.277,
+              "end": 84303.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 84303.277,
+              "end": 84603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "7",
+                "10",
+                "12",
+                "13",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 84903.277,
+              "end": 85503.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 86103.277,
+              "end": 86400.0,
+              "seconds": 296.72299999999814,
+              "departed_vms": [
+                "3",
+                "0"
+              ],
+              "still_empty_at_end": true
+            }
+          ]
+        }
+      },
+      "empty_hours_change_by_host": {
+        "0": -2.7490897222222226,
+        "1": -1.416666666666666,
+        "2": 0.749089722222223,
+        "3": 3.249061944444445
+      }
+    },
+    {
+      "case": "apr09",
+      "runs": {
+        "current": {
+          "energy_kwh": 21.34746068611111,
+          "powered_host_hours": 92.03624221717817,
+          "base_energy_kwh": 16.10634238800618,
+          "work_energy_kwh": 5.241118298104932,
+          "emptied_source_events": 40,
+          "occupied_host_hours": 91.99806833333332,
+          "migrations": 293,
+          "empty_periods": [
+            {
+              "host": "0",
+              "start": 1503.277,
+              "end": 1803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "6",
+                "4",
+                "5",
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 2403.277,
+              "end": 2703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "12",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 6003.277,
+              "end": 6303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "6",
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 7503.277,
+              "end": 7803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 9003.277,
+              "end": 9303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "15",
+                "8",
+                "6",
+                "10"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 9603.277,
+              "end": 9903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 12903.277,
+              "end": 13203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "4",
+                "14",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 15303.277,
+              "end": 15603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "2",
+                "12",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 18603.277,
+              "end": 18903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "8",
+                "12",
+                "14",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 20403.277,
+              "end": 20703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "6",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 24003.277,
+              "end": 24303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "6",
+                "10",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 30303.277,
+              "end": 30903.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "0",
+                "7",
+                "9",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 31803.277,
+              "end": 32103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "6",
+                "15",
+                "7",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 33003.277,
+              "end": 33303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "7",
+                "5",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 37803.277,
+              "end": 38703.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "1",
+                "9",
+                "14",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 40203.277,
+              "end": 40503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "13",
+                "4",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 41703.277,
+              "end": 42303.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "0",
+                "11",
+                "9",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 43803.277,
+              "end": 45003.277,
+              "seconds": 1200.0,
+              "departed_vms": [
+                "7",
+                "10",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 45303.277,
+              "end": 45603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "1",
+                "15",
+                "13",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 45903.277,
+              "end": 46203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 47403.277,
+              "end": 48003.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "9",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 48903.277,
+              "end": 49203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "13",
+                "11",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 52203.277,
+              "end": 52503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "12",
+                "14",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 58503.277,
+              "end": 58803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "10",
+                "4",
+                "14",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 59103.277,
+              "end": 59403.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 62703.277,
+              "end": 63003.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "7",
+                "3"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 64503.277,
+              "end": 64803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "9",
+                "14",
+                "15",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 66303.277,
+              "end": 66603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 67203.277,
+              "end": 67503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 68703.277,
+              "end": 69003.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "10",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 70803.277,
+              "end": 71103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "15",
+                "3",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 73803.277,
+              "end": 74103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "6",
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 74403.277,
+              "end": 74703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 77703.277,
+              "end": 78003.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "5",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 78303.277,
+              "end": 78603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "10",
+                "2"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 79803.277,
+              "end": 80103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "8",
+                "14",
+                "13",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 81603.277,
+              "end": 81903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "12",
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 84603.277,
+              "end": 84903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "10",
+                "13",
+                "6",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 84903.277,
+              "end": 85203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "10",
+                "0",
+                "11",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 85203.277,
+              "end": 85503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "6",
+                "12",
+                "15",
+                "8"
+              ],
+              "still_empty_at_end": false
+            }
+          ]
+        },
+        "rank": {
+          "energy_kwh": 21.289380797222222,
+          "powered_host_hours": 91.70381910374283,
+          "base_energy_kwh": 16.048168343154995,
+          "work_energy_kwh": 5.24121245406723,
+          "emptied_source_events": 41,
+          "occupied_host_hours": 91.664735,
+          "migrations": 283,
+          "empty_periods": [
+            {
+              "host": "0",
+              "start": 1503.277,
+              "end": 1803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "6",
+                "4",
+                "5",
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 2403.277,
+              "end": 2703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "12",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 6003.277,
+              "end": 6303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "6",
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 7503.277,
+              "end": 7803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 9003.277,
+              "end": 9303.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "15",
+                "8",
+                "6",
+                "10"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 9603.277,
+              "end": 9903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 12903.277,
+              "end": 13203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "6",
+                "10",
+                "8",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 15303.277,
+              "end": 15603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "8",
+                "15",
+                "1",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 18603.277,
+              "end": 18903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "14",
+                "4",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 20403.277,
+              "end": 20703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "5",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 23703.277,
+              "end": 24303.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "4",
+                "5",
+                "8",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 25203.277,
+              "end": 25503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7",
+                "15",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 30303.277,
+              "end": 30903.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "10",
+                "14",
+                "9",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 34503.277,
+              "end": 34803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "2",
+                "6",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 34803.277,
+              "end": 35103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "3",
+                "15",
+                "11",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 40203.277,
+              "end": 40503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "2",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 41403.277,
+              "end": 42303.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "3",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 42603.277,
+              "end": 42903.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "13",
+                "11"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 43503.277,
+              "end": 43803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7",
+                "6"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 44103.277,
+              "end": 45003.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 45303.277,
+              "end": 45603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "1"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 46803.277,
+              "end": 47103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 48903.277,
+              "end": 49203.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "13",
+                "9",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 52503.277,
+              "end": 53403.277,
+              "seconds": 900.0,
+              "departed_vms": [
+                "6",
+                "12",
+                "10",
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 58503.277,
+              "end": 58803.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7",
+                "6",
+                "13",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 59103.277,
+              "end": 59403.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "5"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 60303.277,
+              "end": 60603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "4",
+                "8",
+                "14"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 62703.277,
+              "end": 63003.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "6",
+                "11",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 66303.277,
+              "end": 66603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "2",
+                "6",
+                "13",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 67203.277,
+              "end": 67503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "7"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 67803.277,
+              "end": 68103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "12",
+                "4"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 68403.277,
+              "end": 69003.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "1",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 70803.277,
+              "end": 71103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "10",
+                "14",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 71403.277,
+              "end": 71703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "0",
+                "13"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 74403.277,
+              "end": 74703.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "7",
+                "8"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 77703.277,
+              "end": 78003.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "10",
+                "15",
+                "7",
+                "0"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "3",
+              "start": 78303.277,
+              "end": 78603.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "5",
+                "12"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "1",
+              "start": 79803.277,
+              "end": 80103.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "3",
+                "7",
+                "13",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 81603.277,
+              "end": 82203.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "5",
+                "3",
+                "15",
+                "9"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "0",
+              "start": 84603.277,
+              "end": 85203.277,
+              "seconds": 600.0,
+              "departed_vms": [
+                "10",
+                "12",
+                "14",
+                "15"
+              ],
+              "still_empty_at_end": false
+            },
+            {
+              "host": "2",
+              "start": 85203.277,
+              "end": 85503.277,
+              "seconds": 300.0,
+              "departed_vms": [
+                "1",
+                "6",
+                "14",
+                "15",
+                "8"
+              ],
+              "still_empty_at_end": false
+            }
+          ]
+        }
+      },
+      "empty_hours_change_by_host": {
+        "0": -0.6666666666666663,
+        "1": -1.0833333333333328,
+        "2": 1.9166666666666665,
+        "3": 0.16666666666666674
+      }
+    }
+  ]
+}

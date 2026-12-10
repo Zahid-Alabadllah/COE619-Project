@@ -13,7 +13,7 @@ RESULTS = ROOT / 'results/predictor_investigation'
 ANSI = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]')
 
 
-def audit(run):
+def audit(run, *, include_empty_periods=False):
     with (run / 'experiments.csv').open() as stream:
         row = next(row for row in csv.DictReader(stream) if row['policy'] == 'LR')
     initial = {}
@@ -46,27 +46,46 @@ def audit(run):
     # Ownership stays on the source until transfer completion.
     occupied_seconds = 0.
     previous = 0.
+    empty_since = {}
+    empty_periods = []
     for finish, batch in groupby(sorted(transfers, key=lambda t: t[0]), key=lambda t: t[0]):
         occupied_seconds += sum(count > 0 for count in resident_counts.values()) * (finish - previous)
         before = resident_counts.copy()
-        for _, vm, source, destination in batch:
+        completed = list(batch)
+        for _, vm, source, destination in completed:
             assert owners[vm] == source, (run.name, vm, source, owners[vm])
             owners[vm] = destination
             resident_counts[source] -= 1
             resident_counts[destination] += 1
         empty_events += sum(before[h] > 0 and count == 0 for h, count in resident_counts.items())
+        if include_empty_periods:
+            for host, count in resident_counts.items():
+                if before[host] > 0 and count == 0:
+                    empty_since[host] = (finish, [vm for _, vm, source, _ in completed if source == host])
+                elif count > 0 and host in empty_since:
+                    start, vms = empty_since.pop(host)
+                    empty_periods.append(dict(host=host, start=start, end=finish, seconds=finish-start,
+                                              departed_vms=vms, still_empty_at_end=False))
         previous = finish
-    occupied_seconds += sum(count > 0 for count in resident_counts.values()) * (float(row['end_time_s']) - previous)
+    end = float(row['end_time_s'])
+    occupied_seconds += sum(count > 0 for count in resident_counts.values()) * (end - previous)
+    for host, (start, vms) in empty_since.items():
+        empty_periods.append(dict(host=host, start=start, end=end, seconds=end-start,
+                                  departed_vms=vms, still_empty_at_end=True))
 
     energy_j = float(row['energy_j'])
     work_energy_j = 75 / 8000 * float(ledger['deliveredMI'])
     powered_hours = (energy_j - work_energy_j) / (175 * 3600)
     assert math.isclose(energy_j, float(ledger['energyFromWorkJ']), abs_tol=.11)
     assert math.isclose(powered_hours, float(row['active_host_hours']), abs_tol=.000051)
-    return dict(energy_kwh=energy_j / 3.6e6, powered_host_hours=powered_hours,
+    result = dict(energy_kwh=energy_j / 3.6e6, powered_host_hours=powered_hours,
                 base_energy_kwh=(energy_j - work_energy_j) / 3.6e6,
                 work_energy_kwh=work_energy_j / 3.6e6, emptied_source_events=empty_events,
                 occupied_host_hours=occupied_seconds / 3600, migrations=len(transfers))
+    if include_empty_periods:
+        assert len(empty_periods) == empty_events
+        result['empty_periods'] = empty_periods
+    return result
 
 
 def main():
