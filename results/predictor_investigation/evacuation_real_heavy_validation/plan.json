@@ -1,0 +1,15 @@
+{
+  "scope": "First whole-plan simulation on April 11 and 12 PlanetLab traces. Both dates were previously inspected in offline forecast studies. No independent provider claim.",
+  "days": [
+    "20110411",
+    "20110412"
+  ],
+  "selection": "16 highest whole-day mean CPU traces per day, with filename as tie break. No scaling and no selection by policy outcomes.",
+  "success": "Lower total powered host time and energy with no increase in continuous CPU work loss. Report all workloads including ties.",
+  "source_sha256": {
+    "UnderloadReservationPlanner.java": "38a501e981d3fe6046ba5e112bf1ecb0309370200626556f1f6599067788545e",
+    "ResearchRiskPolicy.java": "b65581fc418bf30a273a4f8402ea7594dfafd3d26774ee2051ace949fa9202e3",
+    "CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7"
+  }
+}

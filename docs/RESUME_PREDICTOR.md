@@ -255,3 +255,15 @@ The paired check used 16 previously unused July 1, 2013 Bitbrains Rnd files sele
 On the constructed workload, energy fell from 19.691833 to 19.487519 kWh (1.04%); total powered time fell 70.1 server-minutes and time empty after migration rose 70 minutes. CPU work loss fell from 0.00765470% to 0.00741818%, while migrations rose from 90 to 103. The scorer chose a different plan 4 times. This is a clean energy and CPU-work gain on one new synthetic workload, plus a tie on light real data. It does not establish a gain on new active real workloads.
 
 All twelve policy runs passed power, placement and continuous-work checks, THR and IQR rows matched, and all 980 forecast calculations replayed exactly. Evidence and immutable trace inputs: results/predictor_investigation/evacuation_fresh_validation. Reproduce the summary with python -B scripts/research/summarize_fresh_plan_validation.py.
+
+
+### Heavy PlanetLab check of the frozen whole-plan rule
+
+
+Ran April 11 and 12, 2011 PlanetLab traces as new policy workloads. The dates were previously used for offline prediction analysis. Chose the top 16 traces by mean CPU per day before policy outcomes. Used identical workloads and admission rules. This compares the forecast-based complete planner with the current planner; isolating the forecast alone would require giving both the same candidate-plan search.
+
+20110411: powered time change -74.7 server-min, energy -1.08% (20.146952 to 19.928981 kWh), requested CPU work missed 0.02391442% to 0.02767769%, migrations 403 to 506. Meets combined criterion: False.
+
+20110412: powered time change -89.5 server-min, energy -1.39% (18.829947 to 18.569011 kWh), requested CPU work missed 0.01769096% to 0.01840044%, migrations 336 to 390. Meets combined criterion: False.
+
+All 12 simulation runs passed power, placement and continuous CPU-work checks. THR/IQR were identical across arms. Independent replay matched 13,457 forecast calculations. Evidence: results/predictor_investigation/evacuation_real_heavy_validation. Reproduce the summary with python -B scripts/research/summarize_fresh_plan_validation.py --real-heavy. Keep current default pending broader evidence.
