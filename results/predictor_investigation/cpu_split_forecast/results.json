@@ -1,0 +1,371 @@
+{
+  "cases": {
+    "planetlab_april20": {
+      "per_vm": {
+        "persistence": {
+          "samples": 3952,
+          "mae_pp": 14.619939271255062,
+          "rmse_pp": 21.201808894640532
+        },
+        "lad": {
+          "samples": 3952,
+          "mae_pp": 11.827011104640976,
+          "rmse_pp": 17.395743477392024
+        },
+        "one_split_tree": {
+          "samples": 3952,
+          "mae_pp": 11.368927125506072,
+          "rmse_pp": 16.703736187798793
+        }
+      },
+      "host_groups": {
+        "5": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 9.625759109311742,
+            "rmse_pp": 12.141092351258242,
+            "caught": 0,
+            "missed": 252,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 8.020974699323867,
+            "rmse_pp": 10.197160908838141,
+            "caught": 80,
+            "missed": 172,
+            "false_alarms": 121
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 7.796938259109311,
+            "rmse_pp": 9.915385631260097,
+            "caught": 110,
+            "missed": 142,
+            "false_alarms": 170
+          }
+        },
+        "6": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 10.597798582995951,
+            "rmse_pp": 13.320956215449668,
+            "caught": 0,
+            "missed": 418,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 8.912039041389056,
+            "rmse_pp": 11.247082147694885,
+            "caught": 214,
+            "missed": 204,
+            "false_alarms": 154
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 8.67548076923077,
+            "rmse_pp": 10.988111646026653,
+            "caught": 259,
+            "missed": 159,
+            "false_alarms": 219
+          }
+        }
+      }
+    },
+    "planetlab_april09": {
+      "per_vm": {
+        "persistence": {
+          "samples": 3952,
+          "mae_pp": 13.460779352226721,
+          "rmse_pp": 19.216596498122655
+        },
+        "lad": {
+          "samples": 3952,
+          "mae_pp": 11.324113082485024,
+          "rmse_pp": 16.343056357665418
+        },
+        "one_split_tree": {
+          "samples": 3952,
+          "mae_pp": 10.910298582995951,
+          "rmse_pp": 15.798722514721437
+        }
+      },
+      "host_groups": {
+        "5": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 9.070913461538462,
+            "rmse_pp": 11.588310998439708,
+            "caught": 0,
+            "missed": 469,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 7.841198500978597,
+            "rmse_pp": 10.207057115301838,
+            "caught": 122,
+            "missed": 347,
+            "false_alarms": 159
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 7.742820091093118,
+            "rmse_pp": 10.190174965806772,
+            "caught": 154,
+            "missed": 315,
+            "false_alarms": 269
+          }
+        },
+        "6": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 10.029731781376517,
+            "rmse_pp": 12.752633043592779,
+            "caught": 0,
+            "missed": 506,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 8.705724940800987,
+            "rmse_pp": 11.239491778771626,
+            "caught": 321,
+            "missed": 185,
+            "false_alarms": 211
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 8.666118421052632,
+            "rmse_pp": 11.332216514704156,
+            "caught": 441,
+            "missed": 65,
+            "false_alarms": 294
+          }
+        }
+      }
+    },
+    "sync_ramp": {
+      "per_vm": {
+        "persistence": {
+          "samples": 3952,
+          "mae_pp": 4.583333333333333,
+          "rmse_pp": 4.583333333333334
+        },
+        "lad": {
+          "samples": 3952,
+          "mae_pp": 4.583333333333333,
+          "rmse_pp": 4.583333333333334
+        },
+        "one_split_tree": {
+          "samples": 3952,
+          "mae_pp": 7.830634278002691,
+          "rmse_pp": 9.012279509719697
+        }
+      },
+      "host_groups": {
+        "5": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 5.729166666666667,
+            "rmse_pp": 5.729166666666666,
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 5.729166666666667,
+            "rmse_pp": 5.729166666666666,
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 9.788292847503362,
+            "rmse_pp": 11.26534938714962,
+            "caught": 16,
+            "missed": 144,
+            "false_alarms": 496
+          }
+        },
+        "6": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 6.875000000000001,
+            "rmse_pp": 6.875000000000001,
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 6.875000000000001,
+            "rmse_pp": 6.875000000000001,
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 11.745951417004033,
+            "rmse_pp": 13.518419264579542,
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0
+          }
+        }
+      }
+    },
+    "steps": {
+      "per_vm": {
+        "persistence": {
+          "samples": 3952,
+          "mae_pp": 9.129554655870443,
+          "rmse_pp": 22.408157132456797
+        },
+        "lad": {
+          "samples": 3952,
+          "mae_pp": 9.129554655870443,
+          "rmse_pp": 22.408157132456797
+        },
+        "one_split_tree": {
+          "samples": 3952,
+          "mae_pp": 9.129554655870443,
+          "rmse_pp": 22.408157132456797
+        }
+      },
+      "host_groups": {
+        "5": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 11.411943319838057,
+            "rmse_pp": 20.198439882431778,
+            "caught": 0,
+            "missed": 336,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 11.411943319838057,
+            "rmse_pp": 20.198439882431778,
+            "caught": 0,
+            "missed": 336,
+            "false_alarms": 0
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 11.411943319838057,
+            "rmse_pp": 20.198439882431778,
+            "caught": 0,
+            "missed": 336,
+            "false_alarms": 0
+          }
+        },
+        "6": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 13.694331983805668,
+            "rmse_pp": 23.767439793380856,
+            "caught": 0,
+            "missed": 320,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 13.694331983805668,
+            "rmse_pp": 23.767439793380856,
+            "caught": 0,
+            "missed": 320,
+            "false_alarms": 0
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 13.694331983805668,
+            "rmse_pp": 23.767439793380856,
+            "caught": 0,
+            "missed": 320,
+            "false_alarms": 0
+          }
+        }
+      }
+    },
+    "bursts": {
+      "per_vm": {
+        "persistence": {
+          "samples": 3952,
+          "mae_pp": 28.45141700404858,
+          "rmse_pp": 41.31688541314452
+        },
+        "lad": {
+          "samples": 3952,
+          "mae_pp": 27.168522267206473,
+          "rmse_pp": 40.37181694250169
+        },
+        "one_split_tree": {
+          "samples": 3952,
+          "mae_pp": 25.308704453441294,
+          "rmse_pp": 38.96822124765868
+        }
+      },
+      "host_groups": {
+        "5": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 18.507085020242915,
+            "rmse_pp": 23.71948284420976,
+            "caught": 0,
+            "missed": 320,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 18.64562246963563,
+            "rmse_pp": 23.86694121786799,
+            "caught": 6,
+            "missed": 314,
+            "false_alarms": 56
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 22.51138663967611,
+            "rmse_pp": 27.755415819033395,
+            "caught": 1,
+            "missed": 319,
+            "false_alarms": 15
+          }
+        },
+        "6": {
+          "persistence": {
+            "samples": 3952,
+            "mae_pp": 20.495951417004047,
+            "rmse_pp": 26.122812172303995,
+            "caught": 0,
+            "missed": 591,
+            "false_alarms": 0
+          },
+          "lad": {
+            "samples": 3952,
+            "mae_pp": 20.795799595141702,
+            "rmse_pp": 26.513820301949103,
+            "caught": 11,
+            "missed": 580,
+            "false_alarms": 107
+          },
+          "one_split_tree": {
+            "samples": 3952,
+            "mae_pp": 26.19686234817813,
+            "rmse_pp": 31.814436987155954,
+            "caught": 2,
+            "missed": 589,
+            "false_alarms": 17
+          }
+        }
+      }
+    }
+  },
+  "future_perturbation_checks": 240,
+  "passes_gate": false
+}

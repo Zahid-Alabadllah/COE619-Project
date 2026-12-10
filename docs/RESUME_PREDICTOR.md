@@ -176,3 +176,12 @@ On the separate April 9 evaluation workload, the extra warning caught 14 additio
 These are offline fixed-membership replays on previously examined workloads. Groups overlap, and identical signals in the synchronized test can be counted in more than one group. These counts describe replay decisions, not independent events or energy outcomes. Evidence is in results/predictor_investigation/lad_overload_onsets. Reproduce with python -X utf8 -B scripts/research/evaluate_lad_overload_onsets.py from the code repository.
 
 Next objective: keep the existing predictor fixed and test whether checking future CPU demand before moving VMs helps one server take over another's work safely. Compare identical workloads and rules with the forecast check on and off. Report energy and requested CPU work delivered. Revisit forecasting if that experiment isolates a recurring, actionable error. Future advisor meetings should explicitly include an introduction, context, goal and plan, plus results or other material as needed.
+
+
+### 10 December 2026: separate regression tree forecast
+
+Tested a one-split regression tree as an independent per-VM CPU predictor. It sorts recent examples into two groups using either current CPU or its latest change, then predicts the middle next reading from the matching group. The split and output use only completed past observations. Settings and comparison criteria were frozen before scoring. All 240 future-perturbation checks passed.
+
+Against the existing LAD blend, five-minute per-VM MAE improved from 11.827 to 11.369 percentage points on April 20 and from 11.324 to 10.910 on April 9. In the six-VM April 9 view it caught 441 versus 321 crossings but raised 294 versus 211 false alarms. Smooth-ramp MAE rose from 4.583 to 7.831 points. The candidate failed the comparison gate and remains a separate offline experiment. Results come from previously examined traces and overlapping groups. They are not an independent validation or an energy result. Reproduce with python -B scripts/research/evaluate_cpu_split_forecast.py. Inputs, settings and results are in results/predictor_investigation/cpu_split_forecast.
+
+Plain meeting goal: Can one server do the work of two so we can switch the other off? Compare decisions using current CPU readings with decisions that also check the five-minute forecast. Check whether energy goes down and whether the VMs still receive the work they ask for. This is our proposed next experiment following the advisor's request to define the next goal.
