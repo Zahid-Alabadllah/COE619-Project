@@ -1,0 +1,10 @@
+{
+  "question": "Does choosing destinations expected to handle the next CPU reading reduce total powered server time?",
+  "rule": "Among currently eligible destinations, prefer any predicted to stay within physical CPU capacity at the next reading, then rank by current demand. If all exceed it, prefer smallest predicted load. No vetoes, no proactive overload warnings.",
+  "cases": [
+    "April 20 heavy",
+    "April 9 heavy"
+  ],
+  "control": "Prior forecast-off evacuation runs. Current CPU and resource limits unchanged.",
+  "scope": "Examined development workloads. Next-reading feasibility is a proxy, not a predicted shutdown duration. Evaluate powered host time, energy, continuous CPU-work loss and migrations."
+}

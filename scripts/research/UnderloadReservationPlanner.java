@@ -169,7 +169,7 @@ public final class UnderloadReservationPlanner {
     private static boolean futureFits(VmAllocationPolicyMigrationAbstract policy,Host host,Collection<Vm> members,Vm candidate, boolean evacuation) {
         if(!(policy instanceof ResearchRiskPolicy) || System.getProperty("coe619.riskMode","current").equals("current"))return true;
         if(Boolean.getBoolean("coe619.forecastEvacuationOnly")
-            && (!evacuation || System.getProperty("coe619.destinationRanking").equals("forecast")))return true;
+            && (!evacuation || System.getProperty("coe619.destinationRanking","power").startsWith("forecast")))return true;
         Set<Vm> unique=Collections.newSetFromMap(new IdentityHashMap<>());unique.addAll(members);unique.add(candidate);
         double future=groupRiskForecast(host,unique);
         future/=host.getTotalMipsCapacity();
@@ -343,6 +343,12 @@ public final class UnderloadReservationPlanner {
                         double load=ranking.equals("forecast")?groupRiskForecast(target,group)
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
                         cost=-load/capacity;
+                        if (ranking.equals("forecast_uptime")) {
+                            double projected = groupRiskForecast(target,group)/capacity;
+                            // Prefer room for the next reading so the move is less likely to need undoing.
+                            // The current-load score is in [-1,0]; any projected overload ranks after safe options.
+                            if (projected > 1) cost = 1 + projected;
+                        }
                     }
                     boolean reusesDestination = preferReuse && proposal.containsValue(target);
                     if ((reusesDestination && !bestReusesDestination)
