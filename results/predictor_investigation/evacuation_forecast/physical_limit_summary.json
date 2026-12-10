@@ -1,0 +1,103 @@
+{
+  "scope": "Paired runs on examined development workloads. No tuning or independent validation.",
+  "cases": [
+    {
+      "case": "apr20",
+      "modes": {
+        "current": {
+          "energy_kwh": 18.338596,
+          "cpu_work_loss_percent": 0.01740236484,
+          "active_host_hours": 78.3108,
+          "migrations": 323,
+          "evacuation_plans": 67,
+          "single_destination_plans": 40,
+          "forecast_checks": 0,
+          "forecast_rejections": 0,
+          "exact_forecast_replays": 0
+        },
+        "blend_lad": {
+          "energy_kwh": 18.715796,
+          "cpu_work_loss_percent": 0.01173621331,
+          "active_host_hours": 80.4647,
+          "migrations": 222,
+          "evacuation_plans": 53,
+          "single_destination_plans": 39,
+          "forecast_checks": 691,
+          "forecast_rejections": 213,
+          "exact_forecast_replays": 3230
+        },
+        "physical": {
+          "energy_kwh": 18.671842,
+          "cpu_work_loss_percent": 0.012695674110000001,
+          "active_host_hours": 80.2138,
+          "migrations": 232,
+          "evacuation_plans": 52,
+          "single_destination_plans": 35,
+          "forecast_checks": 658,
+          "forecast_rejections": 144,
+          "exact_forecast_replays": 3097
+        }
+      },
+      "forecast_minus_current": {
+        "energy_kwh": 0.3332460000000026,
+        "cpu_work_loss_percent": -0.004706690729999999,
+        "active_host_hours": 1.9030000000000058,
+        "migrations": -91,
+        "evacuation_plans": -15,
+        "single_destination_plans": -5,
+        "forecast_checks": 658,
+        "forecast_rejections": 144,
+        "exact_forecast_replays": 3097
+      }
+    },
+    {
+      "case": "apr09",
+      "modes": {
+        "current": {
+          "energy_kwh": 21.347461,
+          "cpu_work_loss_percent": 0.01640629441,
+          "active_host_hours": 92.0362,
+          "migrations": 293,
+          "evacuation_plans": 40,
+          "single_destination_plans": 4,
+          "forecast_checks": 0,
+          "forecast_rejections": 0,
+          "exact_forecast_replays": 0
+        },
+        "blend_lad": {
+          "energy_kwh": 21.825259,
+          "cpu_work_loss_percent": 0.006279023712,
+          "active_host_hours": 94.7635,
+          "migrations": 130,
+          "evacuation_plans": 15,
+          "single_destination_plans": 0,
+          "forecast_checks": 2305,
+          "forecast_rejections": 804,
+          "exact_forecast_replays": 11673
+        },
+        "physical": {
+          "energy_kwh": 21.651367,
+          "cpu_work_loss_percent": 0.009449993822,
+          "active_host_hours": 93.7708,
+          "migrations": 178,
+          "evacuation_plans": 23,
+          "single_destination_plans": 3,
+          "forecast_checks": 1830,
+          "forecast_rejections": 352,
+          "exact_forecast_replays": 9201
+        }
+      },
+      "forecast_minus_current": {
+        "energy_kwh": 0.30390600000000134,
+        "cpu_work_loss_percent": -0.0069563005880000015,
+        "active_host_hours": 1.7346000000000004,
+        "migrations": -115,
+        "evacuation_plans": -17,
+        "single_destination_plans": -1,
+        "forecast_checks": 1830,
+        "forecast_rejections": 352,
+        "exact_forecast_replays": 9201
+      }
+    }
+  ]
+}

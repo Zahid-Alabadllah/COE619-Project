@@ -1,0 +1,34 @@
+{
+  "scope": "Hypothetical destination groups from the forecast run. Sum exogenous VM demand in the next bin under fixed membership. This does not establish where those VMs would actually have ended up or what losses a veto prevented.",
+  "cases": {
+    "apr20": {
+      "rejected_attempts": {
+        "above_physical_capacity": 104,
+        "at_or_below_95_percent": 72,
+        "above_95_percent_only": 35,
+        "target_after_run": 2
+      },
+      "unique_rejected_bin_groups": {
+        "above_physical_capacity": 41,
+        "at_or_below_95_percent": 30,
+        "above_95_percent_only": 20
+      }
+    },
+    "apr09": {
+      "rejected_attempts": {
+        "above_physical_capacity": 313,
+        "at_or_below_95_percent": 339,
+        "above_95_percent_only": 152
+      },
+      "unique_rejected_bin_groups": {
+        "above_physical_capacity": 88,
+        "at_or_below_95_percent": 87,
+        "above_95_percent_only": 41
+      }
+    },
+    "ramp": {
+      "rejected_attempts": {},
+      "unique_rejected_bin_groups": {}
+    }
+  }
+}

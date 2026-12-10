@@ -21,6 +21,7 @@ param(
     [ValidateSet("static","step")][string]$ForecastRule="static",
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
+    [switch]$ForecastEvacuationOnly,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",
     [switch]$FullDay,
     [switch]$AuditPower,
@@ -51,6 +52,7 @@ if ($FluidCpu -and (!$ExactWindow -or !$FullDay -or $MixedJobs)) {throw 'Time-co
 if ($RiskMode -and (!$GlobalPacking -or !$CollectVmDemand -or $EarlySourceForecast -or $VmGroupAdmission)) {throw 'Risk comparison requires global current-demand packing and VM observations only'}
 if ($PredictiveUnderloadAdmission -and (!$UnderloadDemandAdmission -or $Model -ne 'robust_guard')) { throw 'Predictive admission requires robust_guard and demand admission' }
 if ($FeedbackHeadroom -and (!$FluidCpu -or $RiskThreshold -ne 0.99 -or $RiskMode -notin @('current','blend_lad'))) { throw 'Feedback study requires FluidCpu, base threshold99%, and current or LAD mode' }
+if ($ForecastEvacuationOnly -and (!$FluidCpu -or $RiskMode -notin @('current','blend_lad') -or $VmSelection -ne 'mmt' -or $DestinationRanking -ne 'current')) { throw 'Evacuation study requires fluid CPU, current or LAD mode, MMT selection and current-demand ranking' }
 $codeRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Push-Location $codeRoot
 $priorJavaOptions = $env:JAVA_TOOL_OPTIONS
@@ -83,6 +85,7 @@ try {
     if ($RiskMode) { $properties += " -Dcoe619.riskMode=$RiskMode" }
     $properties += " -Dcoe619.destinationRanking=$DestinationRanking -Dcoe619.vmSelection=$VmSelection -Dcoe619.riskThreshold=$($RiskThreshold.ToString([System.Globalization.CultureInfo]::InvariantCulture))"
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
+    if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($FullDay) { $properties += ' -Dcoe619.fullDay=true' }
     if ($AuditMetrics) { $properties += " -Dcoe619.metricAuditDirectory=$output/metric_audit" }
     if ($AuditCpuDemand) { $properties += " -Dcoe619.nominalCpuAuditDirectory=$output/nominal_cpu_audit" }
@@ -147,6 +150,7 @@ try {
         workload_provenance_sha256=(Get-FileHash -LiteralPath $provenancePath -Algorithm SHA256).Hash
         case_labels=(Get-Content -LiteralPath $provenancePath -Raw | ConvertFrom-Json).case_labels
         predictive_underload_admission=$PredictiveUnderloadAdmission.IsPresent
+        forecast_evacuation_only=$ForecastEvacuationOnly.IsPresent
         metric_audit=$AuditMetrics.IsPresent
         nominal_cpu_audit=$AuditCpuDemand.IsPresent
         placement_audit=$AuditPlacement.IsPresent

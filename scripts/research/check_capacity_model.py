@@ -152,11 +152,20 @@ def main():
                 group_scores[key]=(point,actual,bound)
         elif line.startswith('CAPACITY_RISK '):
             p=fields(line)
+            assert not metadata.get('forecast_evacuation_only'), 'Forecast used for overload detection'
             assert (p['warning']=='true')==(float(p['forecast'])>float(p.get('threshold',metadata['risk_threshold'])))
             counts['overload_warnings']+=p['warning']=='true'
         elif line.startswith('DESTINATION_RISK '):
             p=fields(line);assert (p['accepted']=='true')==(float(p['forecast'])<=float(p.get('threshold',metadata['risk_threshold'])))
+            if metadata.get('forecast_evacuation_only'):
+                assert p['evacuation']=='true' and metadata['risk_mode']=='blend_lad'
+            counts['destination_checks']+=1
             counts['destination_rejections']+=p['accepted']=='false'
+        elif line.startswith('EVACUATION_PLAN '):
+            p=fields(line)
+            assert metadata.get('forecast_evacuation_only') and 0<int(p['destinations'])<=int(p['vms'])
+            counts['evacuation_plans']+=1
+            counts['single_destination_plans']+=int(p['destinations'])==1
         elif line.startswith('FLUID_WORK_AUDIT '):
             p=fields(line);work_ledgers[p['scenario'],p['policy']]=p
         elif line.startswith(('POWER_AUDIT ','POWER_HISTORY_AUDIT ')):

@@ -185,3 +185,20 @@ Tested a one-split regression tree as an independent per-VM CPU predictor. It so
 Against the existing LAD blend, five-minute per-VM MAE improved from 11.827 to 11.369 percentage points on April 20 and from 11.324 to 10.910 on April 9. In the six-VM April 9 view it caught 441 versus 321 crossings but raised 294 versus 211 false alarms. Smooth-ramp MAE rose from 4.583 to 7.831 points. The candidate failed the comparison gate and remains a separate offline experiment. Results come from previously examined traces and overlapping groups. They are not an independent validation or an energy result. Reproduce with python -B scripts/research/evaluate_cpu_split_forecast.py. Inputs, settings and results are in results/predictor_investigation/cpu_split_forecast.
 
 Plain meeting goal: Can one server do the work of two so we can switch the other off? Compare decisions using current CPU readings with decisions that also check the five-minute forecast. Check whether energy goes down and whether the VMs still receive the work they ask for. This is our proposed next experiment following the advisor's request to define the next goal.
+
+
+### Advisor follow-up: use the forecast only when trying to empty a server
+
+Goal in everyday words: Can one server take over another's work so we can switch the other off? Compare the same workload and safety limits, with and without checking the next five minutes. Keep the per-VM LAD predictor fixed and leave the side predictor experiment archived.
+
+The research-only ForecastEvacuationOnly option restricts forecasting to checking destinations while trying to empty a host. Reactive overload detection, the MMT VM-selection rule, current-demand destination ranking and the 95% current-demand limit are shared. A plan can use multiple destinations, so the logs count single-destination plans separately. These are planned evacuations, not confirmed shutdown events.
+
+- April 20: the step forecast check increased energy from 18.338596 to 18.715796 kWh and active server time by 2.1539 host-hours. It reduced migrations from 323 to 222 and CPU-work loss from 0.017402365% to 0.011736213%.
+- April 9: energy rose from 21.347461 to 21.825259 kWh and active time by 2.7273 host-hours. Migrations fell from 293 to 130 and CPU-work loss from 0.016406294% to 0.006279024%.
+- The synchronized ramp tied: all 1,200 checks allowed the proposed destinations and all measured outcomes matched the control.
+- The retrospective audit found 30 and 87 unique rejected bin-and-group combinations on the two heavy cases that would have used no more than 95% CPU in the next bin. This is hypothetical demand under fixed membership. It cannot establish where VMs would actually have gone or which CPU losses a veto prevented.
+- Follow-up: require projected demand to exceed 100% physical capacity before vetoing. Energy was 18.671842 and 21.651367 kWh, still above forecast-off by 0.333246 and 0.303906 kWh, although lower than the step forecast. CPU-work loss and migrations were between the step forecast and forecast-off outcomes in both cases.
+
+All 24 simulation runs passed the power, placement and continuous CPU-work checks. Independent replay matched 33,869 forecast calculations. All three current-demand controls exactly matched their previous CSVs, and THR and IQR matched across paired arms. Reused development workloads only. The forecast check protects CPU work here but does not save energy. Do not promote either variant as an energy improvement or assume a CPU loss limit was approved. Future work can test whether forecast information improves the choice among currently safe evacuation plans, in addition to rejecting risky ones.
+
+Plans, results and reproduction evidence: results/predictor_investigation/evacuation_forecast. Replay with python -B scripts/research/summarize_evacuation_forecast.py and its --physical option, plus python -B scripts/research/audit_evacuation_vetoes.py.

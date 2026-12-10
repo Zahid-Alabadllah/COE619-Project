@@ -166,21 +166,22 @@ public final class UnderloadReservationPlanner {
         System.out.printf(java.util.Locale.ROOT,"GROUP_FORECAST_RISK time=%s host=%d vms=%s point=%s margin=%s bound=%s pairs=%d newest=%s%n",now,host.getId(),ids,point,margin,bound,count,newest);
         return bound;
     }
-    private static boolean futureFits(VmAllocationPolicyMigrationAbstract policy,Host host,Collection<Vm> members,Vm candidate) {
+    private static boolean futureFits(VmAllocationPolicyMigrationAbstract policy,Host host,Collection<Vm> members,Vm candidate, boolean evacuation) {
         if(!(policy instanceof ResearchRiskPolicy) || System.getProperty("coe619.riskMode","current").equals("current"))return true;
+        if(!evacuation && Boolean.getBoolean("coe619.forecastEvacuationOnly"))return true;
         Set<Vm> unique=Collections.newSetFromMap(new IdentityHashMap<>());unique.addAll(members);unique.add(candidate);
         double future=groupRiskForecast(host,unique);
         future/=host.getTotalMipsCapacity();
         double limit=((ResearchRiskPolicy)policy).forecastRiskThreshold(host,unique);
         boolean safe=future<=limit;
-        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s threshold=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe,limit);
+        System.out.printf(java.util.Locale.ROOT,"DESTINATION_RISK time=%s host=%d vm=%d forecast=%s accepted=%s threshold=%s evacuation=%s%n",host.getSimulation().clock(),host.getId(),candidate.getId(),future,safe,limit,evacuation);
         return safe;
     }
     public static double prospectiveRawCpu(VmAllocationPolicyMigrationAbstract policy,Host host,Vm candidate,Vm temporary) {
         double fraction=ConsolidationExperiment.prospectiveRawCpu(policy,host,candidate,temporary);
         if(!Double.isFinite(fraction))return fraction;
         List<Vm> members=new ArrayList<>(host.getVmList());members.addAll(host.getVmsMigratingIn());members.removeIf(vm->vm==temporary);
-        return futureFits(policy,host,members,candidate)?fraction:Double.POSITIVE_INFINITY;
+        return futureFits(policy,host,members,candidate,false)?fraction:Double.POSITIVE_INFINITY;
     }
     /** Returns whether an eligible underloaded source was found. Map updates are atomic on success. */
     public static boolean plan(VmAllocationPolicyMigrationAbstract policy, Set<Host> overloaded,
@@ -323,7 +324,7 @@ public final class UnderloadReservationPlanner {
                         }
                     }
                     if (admittedCpu / capacity > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) continue;
-                    if(!futureFits(policy,target,room.members,vm))continue;
+                    if(!futureFits(policy,target,room.members,vm,true))continue;
                     double powerFraction=(room.allocatedCpu+(Boolean.getBoolean("coe619.fluidCpu")?demand(vm):cpu))/capacity;
                     if(powerFraction>1+1e-9)throw new IllegalStateException("Prospective power exceeds physical CPU: "+powerFraction
                         +" time="+target.getSimulation().clock()+" host="+target.getId()+" allocated="+room.allocatedCpu+" demand="+room.demandCpu+" candidate="+demand(vm)
@@ -346,6 +347,9 @@ public final class UnderloadReservationPlanner {
                 proposal.put(vm, best); trial.get(best).reserve(vm);
             }
             if (fits && !proposal.isEmpty()) {
+                if(policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.forecastEvacuationOnly"))
+                    System.out.printf(java.util.Locale.ROOT,"EVACUATION_PLAN source=%d vms=%d destinations=%d%n",
+                        source.getId(),proposal.size(),proposal.values().stream().distinct().count());
                 rooms.clear(); rooms.putAll(trial); staged.putAll(proposal); ignoredSources.addAll(proposal.values());
             }
         }

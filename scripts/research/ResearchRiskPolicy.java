@@ -77,7 +77,7 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         if(!host.isActive() || host.getVmList().isEmpty())return false;
         double current=ConsolidationExperiment.rawExecutingCpuFraction(host);
         if(current>getOverUtilizationThreshold(host))return true;
-        if(System.getProperty("coe619.riskMode").equals("current"))return false;
+        if(System.getProperty("coe619.riskMode").equals("current") || Boolean.getBoolean("coe619.forecastEvacuationOnly"))return false;
         if(!host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty())return false;
         double predicted=UnderloadReservationPlanner.groupRiskForecast(host,host.getVmList());
         predicted/=host.getTotalMipsCapacity();predictions++;

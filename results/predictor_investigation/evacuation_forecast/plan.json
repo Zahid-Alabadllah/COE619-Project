@@ -1,0 +1,29 @@
+{
+  "scope": "Paired runs on examined development workloads. No tuning or independent validation.",
+  "question": "Does adding a five-minute forecast check to empty-host planning save energy or protect CPU work?",
+  "arms": [
+    "Current-demand admission",
+    "Same admission plus existing LAD step forecast, only within attempts to empty a host"
+  ],
+  "cases": [
+    "April 20 heavy",
+    "April 9 heavy",
+    "constructed synchronized ramp"
+  ],
+  "settings": "Shared 95% current limit, MMT, best fit by current demand, post-transfer review, exact 24 hours. Forecast uses existing step threshold and physical capacity limit. Planner may distribute VMs across destinations; count single-destination proposals separately.",
+  "metrics": [
+    "energy kWh",
+    "requested CPU work not delivered",
+    "active host hours",
+    "migrations",
+    "evacuation plans and forecast vetoes"
+  ],
+  "sources": {
+    "scripts/research/ResearchRiskPolicy.java": "b65581fc418bf30a273a4f8402ea7594dfafd3d26774ee2051ace949fa9202e3",
+    "scripts/research/UnderloadReservationPlanner.java": "03eda283f5ab4af603e98662cc3d4c3cf9edfa24a93d51304159bc4478d13c89",
+    "scripts/research/CpuForecastBlend.java": "b68f78bbe03ed5b7048c2c6624629598e6b2f8c6913ee9b38f66c84213ccf6a7",
+    "scripts/research/CpuLadModel.java": "46ddd12da8810146c328491c14c8be6c994c19b9400faf0ba0a33fbb80b13d22",
+    "scripts/research/run_forecast_validation.ps1": "a8a6c5219afd8f296ae132ea4410b7b355bea3b9f02ba8538c4f1307fa2a2830",
+    "scripts/research/check_capacity_model.py": "489c2036b461a7328d2feaf8929640c4fe09b31ada1f57cb709e0cf273d04441"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Follow-up on the same two examined PlanetLab development workloads. No fresh validation.",
+  "motivation": "Rejected groups sometimes had next-bin raw demand below the 95 percent current limit. Measure whether requiring a predicted physical overload avoids unnecessary vetoes.",
+  "arms": [
+    "current95 matched control",
+    "evacuation-only existing step forecast",
+    "evacuation-only fixed 100 percent forecast limit"
+  ],
+  "change": "Only set ForecastRule from step to static. Both forecast arms use LAD, forecast limit 1.0, current limit 0.95, same placement and review.",
+  "cases": [
+    "apr20",
+    "apr09"
+  ],
+  "success": "Report both cases. Consider this change a gain only if it lowers energy without increasing CPU-work loss, with the forecast-off comparison still explicit."
+}
