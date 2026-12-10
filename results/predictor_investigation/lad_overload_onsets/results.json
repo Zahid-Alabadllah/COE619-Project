@@ -1,0 +1,685 @@
+{
+  "cases": {
+    "planetlab_april20": [
+      {
+        "group_size": 5,
+        "scores": {
+          "lad": {
+            "caught": 80,
+            "missed": 172,
+            "false_alarms": 121,
+            "correct_quiet": 3148
+          },
+          "lad_with_rise_check": {
+            "caught": 83,
+            "missed": 169,
+            "false_alarms": 171,
+            "correct_quiet": 3098
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 2,
+            "issue_bin": 79,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6680.0,
+              7400.0,
+              7740.0
+            ],
+            "next_demand_mips": 7580.0,
+            "forecast_mips": 7929.070538034731
+          },
+          {
+            "group_start": 2,
+            "issue_bin": 129,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6900.000000000001,
+              7520.000000000001,
+              7779.999999999999
+            ],
+            "next_demand_mips": 7660.0,
+            "forecast_mips": 7437.5164554301355
+          },
+          {
+            "group_start": 2,
+            "issue_bin": 270,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              7140.0,
+              7460.0,
+              7780.0
+            ],
+            "next_demand_mips": 6319.999999999999,
+            "forecast_mips": 7771.632432498977
+          },
+          {
+            "group_start": 2,
+            "issue_bin": 273,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6319.999999999999,
+              7040.0,
+              7779.999999999999
+            ],
+            "next_demand_mips": 6900.0,
+            "forecast_mips": 7828.767232012879
+          },
+          {
+            "group_start": 3,
+            "issue_bin": 60,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6800.0,
+              7540.0,
+              7859.999999999999
+            ],
+            "next_demand_mips": 8160.0,
+            "forecast_mips": 7325.219441705256
+          }
+        ]
+      },
+      {
+        "group_size": 6,
+        "scores": {
+          "lad": {
+            "caught": 214,
+            "missed": 204,
+            "false_alarms": 154,
+            "correct_quiet": 1671
+          },
+          "lad_with_rise_check": {
+            "caught": 220,
+            "missed": 198,
+            "false_alarms": 200,
+            "correct_quiet": 1625
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 4,
+            "issue_bin": 115,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              5879.999999999999,
+              7000.0,
+              7559.999999999999
+            ],
+            "next_demand_mips": 7660.0,
+            "forecast_mips": 7740.035629453498
+          },
+          {
+            "group_start": 4,
+            "issue_bin": 253,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6920.0,
+              7260.0,
+              7899.999999999999
+            ],
+            "next_demand_mips": 8540.0,
+            "forecast_mips": 7208.954074734968
+          },
+          {
+            "group_start": 5,
+            "issue_bin": 167,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              7240.0,
+              7580.0,
+              7819.999999999999
+            ],
+            "next_demand_mips": 6859.999999999999,
+            "forecast_mips": 7915.704572529091
+          },
+          {
+            "group_start": 5,
+            "issue_bin": 181,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              7000.0,
+              7400.0,
+              7920.0
+            ],
+            "next_demand_mips": 7979.999999999999,
+            "forecast_mips": 7758.941389552931
+          },
+          {
+            "group_start": 5,
+            "issue_bin": 185,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              5140.000000000001,
+              6039.999999999999,
+              7140.0
+            ],
+            "next_demand_mips": 7180.0,
+            "forecast_mips": 7548.259811186304
+          }
+        ]
+      }
+    ],
+    "planetlab_april09": [
+      {
+        "group_size": 5,
+        "scores": {
+          "lad": {
+            "caught": 122,
+            "missed": 347,
+            "false_alarms": 159,
+            "correct_quiet": 2481
+          },
+          "lad_with_rise_check": {
+            "caught": 135,
+            "missed": 334,
+            "false_alarms": 243,
+            "correct_quiet": 2397
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 0,
+            "issue_bin": 160,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6460.000000000001,
+              7380.000000000001,
+              7979.999999999999
+            ],
+            "next_demand_mips": 8299.999999999998,
+            "forecast_mips": 7904.075650196878
+          },
+          {
+            "group_start": 1,
+            "issue_bin": 64,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6420.0,
+              7160.0,
+              7820.0
+            ],
+            "next_demand_mips": 6260.000000000002,
+            "forecast_mips": 7449.035650514721
+          },
+          {
+            "group_start": 1,
+            "issue_bin": 154,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              7280.0,
+              7539.999999999999,
+              7820.0
+            ],
+            "next_demand_mips": 7779.999999999999,
+            "forecast_mips": 7180.165252512069
+          },
+          {
+            "group_start": 1,
+            "issue_bin": 161,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6900.000000000001,
+              7420.0,
+              7740.0
+            ],
+            "next_demand_mips": 8120.000000000001,
+            "forecast_mips": 7368.9938258290995
+          },
+          {
+            "group_start": 1,
+            "issue_bin": 218,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6100.0,
+              7300.000000000001,
+              8000.0
+            ],
+            "next_demand_mips": 7959.999999999999,
+            "forecast_mips": 7970.658355694564
+          }
+        ]
+      },
+      {
+        "group_size": 6,
+        "scores": {
+          "lad": {
+            "caught": 321,
+            "missed": 185,
+            "false_alarms": 211,
+            "correct_quiet": 181
+          },
+          "lad_with_rise_check": {
+            "caught": 322,
+            "missed": 184,
+            "false_alarms": 215,
+            "correct_quiet": 177
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 3,
+            "issue_bin": 151,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6860.0,
+              7899.999999999999,
+              7979.999999999999
+            ],
+            "next_demand_mips": 7600.000000000001,
+            "forecast_mips": 7377.794187315894
+          },
+          {
+            "group_start": 7,
+            "issue_bin": 223,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6360.0,
+              7180.000000000001,
+              7600.000000000001
+            ],
+            "next_demand_mips": 6080.000000000001,
+            "forecast_mips": 7701.07842648911
+          },
+          {
+            "group_start": 8,
+            "issue_bin": 242,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              7560.0,
+              7680.0,
+              8000.0
+            ],
+            "next_demand_mips": 7020.000000000001,
+            "forecast_mips": 7349.959745598011
+          },
+          {
+            "group_start": 8,
+            "issue_bin": 247,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              6239.999999999999,
+              6680.0,
+              7979.999999999999
+            ],
+            "next_demand_mips": 6100.000000000001,
+            "forecast_mips": 7408.799361600815
+          },
+          {
+            "group_start": 10,
+            "issue_bin": 203,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6660.0,
+              7160.000000000001,
+              7920.000000000001
+            ],
+            "next_demand_mips": 8660.0,
+            "forecast_mips": 7821.754299359301
+          }
+        ]
+      }
+    ],
+    "sync_ramp": [
+      {
+        "group_size": 5,
+        "scores": {
+          "lad": {
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0,
+            "correct_quiet": 2672
+          },
+          "lad_with_rise_check": {
+            "caught": 160,
+            "missed": 0,
+            "false_alarms": 0,
+            "correct_quiet": 2672
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 0,
+            "issue_bin": 56,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6750.0,
+              7208.33333333333,
+              7666.666666666671
+            ],
+            "next_demand_mips": 8125.0,
+            "forecast_mips": 7666.666666666671
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 80,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6750.0,
+              7208.33333333333,
+              7666.666666666671
+            ],
+            "next_demand_mips": 8125.0,
+            "forecast_mips": 7666.666666666671
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 104,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6750.0,
+              7208.33333333333,
+              7666.666666666671
+            ],
+            "next_demand_mips": 8125.0,
+            "forecast_mips": 7666.666666666671
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 128,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6750.0,
+              7208.33333333333,
+              7666.666666666671
+            ],
+            "next_demand_mips": 8125.0,
+            "forecast_mips": 7666.666666666671
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 152,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6750.0,
+              7208.33333333333,
+              7666.666666666671
+            ],
+            "next_demand_mips": 8125.0,
+            "forecast_mips": 7666.666666666671
+          }
+        ]
+      },
+      {
+        "group_size": 6,
+        "scores": {
+          "lad": {
+            "caught": 0,
+            "missed": 160,
+            "false_alarms": 0,
+            "correct_quiet": 1664
+          },
+          "lad_with_rise_check": {
+            "caught": 160,
+            "missed": 0,
+            "false_alarms": 0,
+            "correct_quiet": 1664
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 0,
+            "issue_bin": 53,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6450.0,
+              6999.999999999996,
+              7550.000000000004
+            ],
+            "next_demand_mips": 8100.0,
+            "forecast_mips": 7550.000000000004
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 77,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6450.0,
+              6999.999999999996,
+              7550.000000000004
+            ],
+            "next_demand_mips": 8100.0,
+            "forecast_mips": 7550.000000000004
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 101,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6450.0,
+              6999.999999999996,
+              7550.000000000004
+            ],
+            "next_demand_mips": 8100.0,
+            "forecast_mips": 7550.000000000004
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 125,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6450.0,
+              6999.999999999996,
+              7550.000000000004
+            ],
+            "next_demand_mips": 8100.0,
+            "forecast_mips": 7550.000000000004
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 149,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              6450.0,
+              6999.999999999996,
+              7550.000000000004
+            ],
+            "next_demand_mips": 8100.0,
+            "forecast_mips": 7550.000000000004
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "group_size": 5,
+        "scores": {
+          "lad": {
+            "caught": 0,
+            "missed": 336,
+            "false_alarms": 0,
+            "correct_quiet": 2608
+          },
+          "lad_with_rise_check": {
+            "caught": 0,
+            "missed": 336,
+            "false_alarms": 0,
+            "correct_quiet": 2608
+          }
+        },
+        "added_examples": []
+      },
+      {
+        "group_size": 6,
+        "scores": {
+          "lad": {
+            "caught": 0,
+            "missed": 320,
+            "false_alarms": 0,
+            "correct_quiet": 640
+          },
+          "lad_with_rise_check": {
+            "caught": 0,
+            "missed": 320,
+            "false_alarms": 0,
+            "correct_quiet": 640
+          }
+        },
+        "added_examples": []
+      }
+    ],
+    "bursts": [
+      {
+        "group_size": 5,
+        "scores": {
+          "lad": {
+            "caught": 6,
+            "missed": 314,
+            "false_alarms": 56,
+            "correct_quiet": 3226
+          },
+          "lad_with_rise_check": {
+            "caught": 19,
+            "missed": 301,
+            "false_alarms": 154,
+            "correct_quiet": 3128
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 0,
+            "issue_bin": 41,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              4699.999999999999,
+              5900.0,
+              7100.000000000001
+            ],
+            "next_demand_mips": 3500.0,
+            "forecast_mips": 4699.999999999999
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 106,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              4700.0,
+              5900.0,
+              7100.0
+            ],
+            "next_demand_mips": 8300.0,
+            "forecast_mips": 7100.0
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 121,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              4700.0,
+              5900.0,
+              7100.0
+            ],
+            "next_demand_mips": 5900.0,
+            "forecast_mips": 5900.0
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 164,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              4700.0,
+              5900.0,
+              7100.000000000001
+            ],
+            "next_demand_mips": 5899.999999999999,
+            "forecast_mips": 4699.999999999999
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 192,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              4700.0,
+              5899.999999999999,
+              7100.0
+            ],
+            "next_demand_mips": 7100.0,
+            "forecast_mips": 7100.0
+          }
+        ]
+      },
+      {
+        "group_size": 6,
+        "scores": {
+          "lad": {
+            "caught": 11,
+            "missed": 580,
+            "false_alarms": 107,
+            "correct_quiet": 2540
+          },
+          "lad_with_rise_check": {
+            "caught": 27,
+            "missed": 564,
+            "false_alarms": 165,
+            "correct_quiet": 2482
+          }
+        },
+        "added_examples": [
+          {
+            "group_start": 0,
+            "issue_bin": 50,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              4200.0,
+              6600.0,
+              7800.000000000001
+            ],
+            "next_demand_mips": 6600.000000000001,
+            "forecast_mips": 6600.0
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 63,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              5400.0,
+              6600.0,
+              7799.999999999999
+            ],
+            "next_demand_mips": 5400.0,
+            "forecast_mips": 5399.999999999999
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 143,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              5400.0,
+              6600.0,
+              7800.000000000001
+            ],
+            "next_demand_mips": 5400.0,
+            "forecast_mips": 6600.0
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 228,
+            "actual_overload": false,
+            "recent_demand_mips": [
+              5400.0,
+              6600.0,
+              7800.0
+            ],
+            "next_demand_mips": 5400.0,
+            "forecast_mips": 7800.0
+          },
+          {
+            "group_start": 0,
+            "issue_bin": 265,
+            "actual_overload": true,
+            "recent_demand_mips": [
+              5400.0,
+              6600.0,
+              7800.000000000001
+            ],
+            "next_demand_mips": 9000.0,
+            "forecast_mips": 5400.0
+          }
+        ]
+      }
+    ]
+  },
+  "evaluation_extra_catches": 363,
+  "evaluation_extra_false_alarms": 244,
+  "passes_gate": false
+}

@@ -165,3 +165,14 @@ Replayed the completed migrations in both matched selection arms and reconciled 
 The reconstructed resident occupancy changed by -1.250 host-hours and +0.167 host-hours respectively. Completed moves that emptied their source fell from 66 to 56 and 17 to 15. Counting empty-source moves alone therefore does not explain the energy result. The duration for which hosts can stay empty is a better diagnostic. Ownership is reconstructed at millisecond transfer-completion resolution. An empty-source completion is not a recorded power-off event.
 
 This is a retrospective explanation of two examined development cases. The next policy experiment should test a forecast over a short sustained window for whether a proposed move can keep a host empty, compared against an otherwise identical current-demand rule. Evidence: step_selection_validation/energy_mechanism.json. Reproduce with python scripts/research/audit_selection_energy.py.
+
+
+### 10 December 2026: targeted overload forecast check
+
+Following the advisor meeting, tested one change to the existing per-VM LAD–AR(1) blend. The extra warning projects the smaller of two recent rises in total host demand forward by one reading. It warns only if that projection exceeds physical capacity. The baseline forecast stays unchanged. The plan fixed the rule, workloads and promotion criterion before scoring outcomes.
+
+On the separate April 9 evaluation workload, the extra warning caught 14 additional group-level overload crossings and added 88 false alarms across the five- and six-VM views. It recovered all 320 missed crossings in the constructed synchronized ramp views without extra false alarms. The abrupt-step workloads showed no improvement. The irregular bursts added 29 catches and 156 false alarms. The candidate fails the predefined gate and stays out of the simulator.
+
+These are offline fixed-membership replays on previously examined workloads. Groups overlap, and identical signals in the synchronized test can be counted in more than one group. These counts describe replay decisions, not independent events or energy outcomes. Evidence is in results/predictor_investigation/lad_overload_onsets. Reproduce with python -X utf8 -B scripts/research/evaluate_lad_overload_onsets.py from the code repository.
+
+Next objective: keep the existing predictor fixed and test whether checking future CPU demand before moving VMs helps one server take over another's work safely. Compare identical workloads and rules with the forecast check on and off. Report energy and requested CPU work delivered. Revisit forecasting if that experiment isolates a recurring, actionable error. Future advisor meetings should explicitly include an introduction, context, goal and plan, plus results or other material as needed.
