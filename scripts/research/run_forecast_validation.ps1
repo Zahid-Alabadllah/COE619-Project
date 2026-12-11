@@ -23,6 +23,8 @@ param(
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$PhysicalTrigger,
+    [switch]$FewestMoves,
     [switch]$ForecastTieOnly,
     [switch]$Payback,
     [switch]$TransferBudget,
@@ -58,7 +60,7 @@ if ($FluidCpu -and (!$ExactWindow -or !$FullDay -or $MixedJobs)) {throw 'Time-co
 if ($RiskMode -and (!$GlobalPacking -or !$CollectVmDemand -or $EarlySourceForecast -or $VmGroupAdmission)) {throw 'Risk comparison requires global current-demand packing and VM observations only'}
 if ($PredictiveUnderloadAdmission -and (!$UnderloadDemandAdmission -or $Model -ne 'robust_guard')) { throw 'Predictive admission requires robust_guard and demand admission' }
 if ($FeedbackHeadroom -and (!$FluidCpu -or $RiskThreshold -ne 0.99 -or $RiskMode -notin @('current','blend_lad'))) { throw 'Feedback study requires FluidCpu, base threshold99%, and current or LAD mode' }
-if ($ForecastEvacuationOnly -and (!$FluidCpu -or $RiskMode -notin @('current','blend_lad') -or $VmSelection -ne 'mmt' -or $DestinationRanking -notin @('current','forecast','forecast_uptime','forecast_plan'))) { throw 'Evacuation study requires fluid CPU, current or LAD mode, MMT selection and supported ranking' }
+if ($ForecastEvacuationOnly -and (!$FluidCpu -or $RiskMode -notin @('current','blend_lad') -or ($VmSelection -ne 'mmt' -and !($ForecastTieOnly -and $VmSelection -eq 'current')) -or $DestinationRanking -notin @('current','forecast','forecast_uptime','forecast_plan'))) { throw 'Evacuation study requires fluid CPU, current or LAD mode, MMT selection (or current CPU for forecast ties) and supported ranking' }
 if ($ForecastEvacuationOnly -and $DestinationRanking -in @('forecast','forecast_uptime') -and $RiskMode -ne 'blend_lad') { throw 'Forecast ranking in the evacuation study requires the frozen LAD model' }
 if ($DestinationRanking -in @('forecast_uptime','forecast_plan') -and !$ForecastEvacuationOnly) { throw 'Uptime and plan ranking require the isolated evacuation study' }
 if ($PreferEvacuationReuse -and (!$ForecastEvacuationOnly -or $RiskMode -ne 'current')) { throw 'The destination reuse comparison requires the forecast-off evacuation control' }
@@ -96,6 +98,14 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($PhysicalTrigger) {
+        if (!$ForecastEvacuationOnly) { throw 'Physical trigger requires the isolated evacuation study' }
+        $properties += ' -Dcoe619.physicalTrigger=true'
+    }
+    if ($FewestMoves) {
+        if (!$ForecastTieOnly) { throw 'Fewest moves requires forecast tie-breaking' }
+        $properties += ' -Dcoe619.fewestMoves=true'
+    }
     if ($ForecastTieOnly) {
         if ($DestinationRanking -ne 'forecast_plan' -or $RiskMode -ne 'blend_lad' -or $LowTransferCost -or $TransferBudget -or $Payback) {
             throw 'Forecast tie-breaking requires LAD whole-plan ranking without other cost rules'

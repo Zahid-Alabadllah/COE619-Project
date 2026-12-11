@@ -303,6 +303,8 @@ public final class UnderloadReservationPlanner {
         int bestScore = baseline;
         boolean tieOnly = Boolean.getBoolean("coe619.forecastTieOnly");
         long bestCount = tieOnly ? emptiedSources(existing, best) : 0;
+        boolean fewest = Boolean.getBoolean("coe619.fewestMoves");
+        int fewerMoves = 0;
         int forecastTies = 0;
         int unrestrictedScore = baseline;
         boolean lowCost = Boolean.getBoolean("coe619.lowTransferCost");
@@ -320,8 +322,11 @@ public final class UnderloadReservationPlanner {
             unrestrictedScore = Math.min(unrestrictedScore, score);
             long count = tieOnly ? emptiedSources(existing, candidate) : 0;
             boolean betterScore = score < bestScore || (score == bestScore && cost < bestCost);
-            if (count > bestCount || (count == bestCount && betterScore)) {
-                if (tieOnly && count == bestCount) forecastTies++;
+            boolean compareMoves = fewest && candidate.size() != best.size();
+            boolean betterTie = compareMoves ? candidate.size() < best.size() : betterScore;
+            if (count > bestCount || (count == bestCount && betterTie)) {
+                if (count == bestCount && compareMoves) fewerMoves++;
+                if (tieOnly && count == bestCount && !compareMoves) forecastTies++;
                 bestCount = count;
                 if (score == bestScore) tieChanges++;
                 bestCost = cost;
@@ -334,6 +339,7 @@ public final class UnderloadReservationPlanner {
             policy.getDatacenter().getSimulation().clock(),evaluated,baseline,bestScore);
         if (tieOnly) System.out.printf("FORECAST_TIE sources=%d updates=%d original=%d selected=%d%n",
             bestCount, forecastTies, unrestrictedScore, bestScore);
+        if (fewest) System.out.printf("FEWER_MOVES updates=%d%n", fewerMoves);
         if (lowCost) System.out.printf("TRANSFER_TIE updates=%d%n", tieChanges);
         if (payback && !paysBack(existing, best, bestScore, policy.getDatacenter().getSimulation().clock()))
             return found;

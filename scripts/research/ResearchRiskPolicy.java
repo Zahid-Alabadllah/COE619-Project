@@ -76,6 +76,9 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     @Override public boolean isOverloaded(Host host) {
         if(!host.isActive() || host.getVmList().isEmpty())return false;
         double current=ConsolidationExperiment.rawExecutingCpuFraction(host);
+        // Keep the admission margin for new arrivals. Existing VMs can
+        // stay while the host can still serve their full CPU demand.
+        if (Boolean.getBoolean("coe619.physicalTrigger")) return current > 1.0;
         if(current>getOverUtilizationThreshold(host))return true;
         if(System.getProperty("coe619.riskMode").equals("current") || Boolean.getBoolean("coe619.forecastEvacuationOnly"))return false;
         if(!host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty())return false;

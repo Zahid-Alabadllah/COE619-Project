@@ -59,3 +59,22 @@ Both rules limited optional moves to four VMs per source server. The alternative
 | April 12 | 0.074% | 4.73 | 0.01582% to 0.01689% | 293 to 294 |
 
 All 12 new runs passed power, placement and CPU accounting checks. These are the same four development workloads. Add -ForecastTieOnly to the original -MaxEvacuationVms 4 run with a fresh label. Rebuild results/predictor_investigation/evacuation_cost_study/forecast_tie.json with python -B scripts/research/summarize_forecast_tie.py.
+
+## 2026-12-11 | When should a busy server move a VM?
+
+The new rule met all three goals on the four days tested. Compared with the four-VM rule, it used 1.38% less energy (81.67 to 80.54 kWh), made 330 fewer moves (992 to 662) and reduced the share of requested CPU work missed from 0.01381% to 0.01215%.
+
+Keep room for incoming VMs by retaining the 95% admission limit. For VMs already running, start overload relief only when total CPU demand exceeds 100% of capacity. A server at 97% can still do all the work. The four-VM limit for optional shutdowns stays in place. The forecast breaks ties between plans that empty the same number of servers.
+
+| Recording | Energy saved | Server-minutes saved | Moves, old to new | CPU work missed, old to new |
+| --- | ---: | ---: | ---: | ---: |
+| March 25 | 2.102% | 144.73 | 294 to 226 | 0.017007% to 0.015847% |
+| April 3 | 0.065% | 5.05 | 18 to 16 | 0.002173% to 0.002164% |
+| April 11 | 2.036% | 140.05 | 387 to 259 | 0.022679% to 0.019697% |
+| April 12 | 1.480% | 95.44 | 293 to 161 | 0.015815% to 0.012923% |
+
+The earlier forecast tie-breaker emptied four-VM servers more often on every day. It made 1,094 moves and used 81.39 kWh. Changing only the overload trigger cut those moves to 662 and saved another 0.85 kWh. The change is a scheduling improvement. These trials do not isolate the value of forecasting itself. CPU performance here means total work delivered. These are reused development days, so validate on fresh workloads before changing the default.
+
+Two other tests fell short. Preferring fewer moves within one plan passed only on April 12 with negligible savings. Moving the busiest VM first missed more CPU work on every day. All 36 additional simulation runs passed the power, placement and work checks.
+
+Rebuild the comparisons with python -B scripts/research/summarize_forecast_tie.py --variant band (or fewest or relief). The timing test added -PhysicalTrigger to -ForecastTieOnly -MaxEvacuationVms 4. Evidence is in results/predictor_investigation/evacuation_cost_study/band.json, fewest.json and relief.json.
