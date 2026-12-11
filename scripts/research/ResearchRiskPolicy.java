@@ -9,6 +9,11 @@ import java.util.Comparator;
 /** Isolated capacity-risk experiment, never the default project policy. */
 public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private long predictions,triggers;
+    private boolean shutdownPlanned;
+
+    void recordShutdownPlan() {
+        shutdownPlanned = true;
+    }
     public ResearchRiskPolicy() {super(selection(),riskThreshold(),10,300);}
     private static double riskThreshold(){
         double value=Double.parseDouble(System.getProperty("coe619.riskThreshold","0.99"));
@@ -78,7 +83,8 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         double current=ConsolidationExperiment.rawExecutingCpuFraction(host);
         // Keep the admission margin for new arrivals. Existing VMs can
         // stay while the host can still serve their full CPU demand.
-        if (Boolean.getBoolean("coe619.physicalTrigger")) return current > 1.0;
+        if (Boolean.getBoolean("coe619.physicalTrigger")
+            && (shutdownPlanned || !Boolean.getBoolean("coe619.waitForPlan"))) return current > 1.0;
         if(current>getOverUtilizationThreshold(host))return true;
         if(System.getProperty("coe619.riskMode").equals("current") || Boolean.getBoolean("coe619.forecastEvacuationOnly"))return false;
         if(!host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty())return false;

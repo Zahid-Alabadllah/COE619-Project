@@ -78,3 +78,22 @@ The earlier forecast tie-breaker emptied four-VM servers more often on every day
 Two other tests fell short. Preferring fewer moves within one plan passed only on April 12 with negligible savings. Moving the busiest VM first missed more CPU work on every day. All 36 additional simulation runs passed the power, placement and work checks.
 
 Rebuild the comparisons with python -B scripts/research/summarize_forecast_tie.py --variant band (or fewest or relief). The timing test added -PhysicalTrigger to -ForecastTieOnly -MaxEvacuationVms 4. Evidence is in results/predictor_investigation/evacuation_cost_study/band.json, fewest.json and relief.json.
+
+## 2026-12-11 | When should we leave the VMs alone?
+
+The revised rule saved energy, reduced moves and delivered more CPU work on four days. It matched the four-VM baseline on the other two. Across six days, energy fell from 126.499 to 125.708 kWh, moves fell from 1,012 to 652 and missed CPU work fell by 14.9%. April 3 saved only about seven server-seconds.
+
+| PlanetLab day | Energy saved | VM moves, baseline to revised | Requested CPU work missed |
+| --- | ---: | ---: | ---: |
+| March 3 | 0% | 8 to 8 | 0.001633% to 0.001633% |
+| March 6 | 0% | 12 to 12 | 0.001509% to 0.001509% |
+| March 25 | 2.545% | 294 to 213 | 0.017007% to 0.015450% |
+| April 3 | 0.0013% | 18 to 8 | 0.002173% to 0.001743% |
+| April 11 | 0.658% | 387 to 235 | 0.022679% to 0.017717% |
+| April 12 | 0.782% | 293 to 176 | 0.015815% to 0.013661% |
+
+Keep the four-VM limit and 95% admission limit. Skip an optional plan that moves four VMs from one server if the five-minute forecast shows no net reduction in running servers. Keep the 95% overload trigger until the first selected plan predicts a net shutdown. Then switch to a 100% overload trigger for the rest of that run. The switch occurs at planning time. Required overload moves remain available.
+
+The first version switched immediately and slightly increased missed work on both March 3 and 6. Waiting for a worthwhile plan removed those losses. All 36 new simulations passed power, placement and CPU work checks. We used these six days to develop the rule, so independent validation is still needed. The comparison measures the combined scheduling changes.
+
+Evidence is in results/predictor_investigation/evacuation_cost_study. Run python -B scripts/research/summarize_forecast_tie.py --variant delayed for delayed.json or use reserve for the first version. The revised run adds -ForecastTieOnly -PhysicalTrigger -CheckReserve -WaitForPlan to the four-VM baseline.

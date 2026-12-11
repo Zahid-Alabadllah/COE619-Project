@@ -1,0 +1,17 @@
+vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi,progress_mi
+0,"results\predictor_investigation\online_holdout_20110303\traces\ttu2-1_nodes_planet-lab_org_nus_proxaudio",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,163453782
+1,"results\predictor_investigation\online_holdout_20110303\traces\planetlab2_ecs_vuw_ac_nz_ucr_slice2",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,156553816
+2,"results\predictor_investigation\online_holdout_20110303\traces\ricepl-5_cs_rice_edu_yale_p4p",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,151358022
+3,"results\predictor_investigation\online_holdout_20110303\traces\plink_cs_uwaterloo_ca_yale_p4p",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,147698022
+4,"results\predictor_investigation\online_holdout_20110303\traces\planet12_csc_ncsu_edu_yale_p4p",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,144152574
+5,"results\predictor_investigation\online_holdout_20110303\traces\planetlab-2_pdl_nudt_edu_cn_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,133112696
+6,"results\predictor_investigation\online_holdout_20110303\traces\planetlab1_cs_umass_edu_ethzple_bufsize",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,132878206
+7,"results\predictor_investigation\online_holdout_20110303\traces\planetlab1_clemson_edu_princeton_snap",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,131228968
+8,"results\predictor_investigation\online_holdout_20110303\traces\dschinni_planetlab_extranet_uni-passau_de_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,130089014
+9,"results\predictor_investigation\online_holdout_20110303\traces\ttu1-1_nodes_planet-lab_org_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,129638874
+10,"results\predictor_investigation\online_holdout_20110303\traces\aladdin_planetlab_extranet_uni-passau_de_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,128595326
+11,"results\predictor_investigation\online_holdout_20110303\traces\planetlab1_cs_uml_edu_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,2703.2768,2703.2768,0.0,3.276800000000094,0.0,86400.0,0.0,0.0,2000000000,127250688
+12,"results\predictor_investigation\online_holdout_20110303\traces\planetlab2_unl_edu_arizona_gacksnm",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,127215194
+13,"results\predictor_investigation\online_holdout_20110303\traces\planetlab2_jhu_edu_poly_cao",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,125301172
+14,"results\predictor_investigation\online_holdout_20110303\traces\pli1-pa-4_hpl_hp_com_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,119607508
+15,"results\predictor_investigation\online_holdout_20110303\traces\planet1_zib_de_ rnp_dcc_ufjf",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,117705220

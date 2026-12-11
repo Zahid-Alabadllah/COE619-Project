@@ -23,6 +23,8 @@ param(
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$WaitForPlan,
+    [switch]$CheckReserve,
     [switch]$PhysicalTrigger,
     [switch]$FewestMoves,
     [switch]$ForecastTieOnly,
@@ -98,6 +100,16 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($WaitForPlan) {
+        if (!$CheckReserve) { throw 'Delayed trigger requires reserve check' }
+        $properties += ' -Dcoe619.waitForPlan=true'
+    }
+    if ($CheckReserve) {
+        if (!$PhysicalTrigger -or !$ForecastTieOnly -or $MaxEvacuationVms -ne 4) {
+            throw 'Reserve check requires the four-VM timing study'
+        }
+        $properties += ' -Dcoe619.checkReserve=true'
+    }
     if ($PhysicalTrigger) {
         if (!$ForecastEvacuationOnly) { throw 'Physical trigger requires the isolated evacuation study' }
         $properties += ' -Dcoe619.physicalTrigger=true'

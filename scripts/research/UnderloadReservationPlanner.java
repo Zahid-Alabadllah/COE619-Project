@@ -343,6 +343,19 @@ public final class UnderloadReservationPlanner {
         if (lowCost) System.out.printf("TRANSFER_TIE updates=%d%n", tieChanges);
         if (payback && !paysBack(existing, best, bestScore, policy.getDatacenter().getSimulation().clock()))
             return found;
+        // A full four-VM evacuation is expensive to undo. Current admission
+        // already holds 5% spare. Require a net shutdown in the next forecast.
+        if (Boolean.getBoolean("coe619.checkReserve") && !existing.equals(best)) {
+            Map<Host, Integer> departures = new IdentityHashMap<>();
+            for (Vm vm : best.keySet()) {
+                if (!existing.containsKey(vm)) departures.merge(vm.getHost(), 1, Integer::sum);
+            }
+            boolean skip = departures.containsValue(4) && bestScore >= 0;
+            System.out.printf("RESERVE_CHECK largest=%d score=%d skip=%s%n",
+                Collections.max(departures.values()), bestScore, skip);
+            if (skip) return found;
+            if (bestScore < 0 && policy instanceof ResearchRiskPolicy risk) risk.recordShutdownPlan();
+        }
         existing.putAll(best);
         return true;
     }

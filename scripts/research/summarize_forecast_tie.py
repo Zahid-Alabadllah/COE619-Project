@@ -7,11 +7,13 @@ from audit_plan_transfers import RESULTS, analyse
 
 out = RESULTS / "evacuation_cost_study"
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--variant", choices=["forecast_tie", "fewest", "relief", "band"], default="forecast_tie")
+parser.add_argument("--variant", choices=["forecast_tie", "fewest", "relief", "band", "reserve", "delayed"], default="forecast_tie")
 parser.add_argument("--fresh", action="store_true", help="Validate the frozen band rule on March 3 and 6")
 args = parser.parse_args()
 variant = args.variant
 days = ("20110325", "20110403", "20110411", "20110412")
+if variant in ("reserve", "delayed"):
+    days = ("20110303", "20110306", *days)
 if args.fresh:
     if variant != "band":
         parser.error("--fresh requires --variant band")
@@ -22,9 +24,11 @@ for day in days:
     folder = RESULTS / f"online_holdout_{day}"
     control = "coststudy_cap4" if day <= "20110403" else "heavy_validation_cap4"
     test = folder / f"coststudy_{variant}"
-    if args.fresh:
-        control = "fresh_cap4"
-        test = folder / "fresh_band"
+    if args.fresh or variant in ("reserve", "delayed"):
+        if day <= "20110306":
+            control = "fresh_cap4"
+        if args.fresh:
+            test = folder / "fresh_band"
         provenance = folder / "provenance.json"
         for name, digest in json.loads(provenance.read_text())["per_file_sha256"].items():
             assert hashlib.sha256((folder / "traces" / name).read_bytes()).hexdigest() == digest
@@ -36,7 +40,7 @@ for day in days:
     assert counts["continuous_work_checks"] == 3 and replay["max_trend_replay_difference"] == 0
     assert counts["tie_checks"] == counts["plan_comparisons"]
     a, b = [json.loads((path / "run.json").read_text(encoding="utf-8-sig")) for path in (folder/control, test)]
-    if args.fresh:
+    if args.fresh or variant in ("reserve", "delayed"):
         for metadata in (a, b):
             assert metadata["workload_provenance_sha256"].lower() == hashlib.sha256(provenance.read_bytes()).hexdigest()
             assert "maxEvacuationVms=4" in metadata["java_options"]
@@ -48,8 +52,26 @@ for day in days:
             updates = [int(line.split("=")[1]) for line in stream if line.startswith("FEWER_MOVES ")]
         assert len(updates) == counts["plan_comparisons"]
         counts["fewer_move_updates"] = sum(updates)
-    if variant == "band":
+    if variant in ("band", "reserve", "delayed"):
         options = " -Dcoe619.physicalTrigger=true" + options
+    if variant in ("reserve", "delayed"):
+        options = " -Dcoe619.checkReserve=true" + options
+        skips = 0
+        proposals = 0
+        with gzip.open(test / "simulation.log.gz", "rt") as stream:
+            for line in stream:
+                if line.startswith("RESERVE_CHECK "):
+                    fields = dict(item.split("=") for item in line.split()[1:])
+                    size = int(fields["largest"])
+                    assert 1 <= size <= 4
+                    skip = size == 4 and int(fields["score"]) >= 0
+                    assert skip == (fields["skip"] == "true")
+                    proposals += 1
+                    skips += skip
+        counts.update(proposals=proposals, skips=skips)
+        print("Rejected proposals", skips, "of", proposals)
+    if variant == "delayed":
+        options = " -Dcoe619.waitForPlan=true" + options
     assert options in b["java_options"]
     expected = a["java_options"].replace(control, test.name)
     if variant == "relief":
