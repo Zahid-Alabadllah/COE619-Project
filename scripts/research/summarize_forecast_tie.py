@@ -1,18 +1,33 @@
 """Compare the four-VM planner with forecast tie-breaking on the same inputs."""
 import argparse
 import gzip
+import hashlib
 import json
 from audit_plan_transfers import RESULTS, analyse
 
 out = RESULTS / "evacuation_cost_study"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--variant", choices=["forecast_tie", "fewest", "relief", "band"], default="forecast_tie")
-variant = parser.parse_args().variant
+parser.add_argument("--fresh", action="store_true", help="Validate the frozen band rule on March 3 and 6")
+args = parser.parse_args()
+variant = args.variant
+days = ("20110325", "20110403", "20110411", "20110412")
+if args.fresh:
+    if variant != "band":
+        parser.error("--fresh requires --variant band")
+    days = ("20110303", "20110306")
+    out = RESULTS / "band_validation"
 summary = {}
-for day in ("20110325", "20110403", "20110411", "20110412"):
+for day in days:
     folder = RESULTS / f"online_holdout_{day}"
     control = "coststudy_cap4" if day <= "20110403" else "heavy_validation_cap4"
     test = folder / f"coststudy_{variant}"
+    if args.fresh:
+        control = "fresh_cap4"
+        test = folder / "fresh_band"
+        provenance = folder / "provenance.json"
+        for name, digest in json.loads(provenance.read_text())["per_file_sha256"].items():
+            assert hashlib.sha256((folder / "traces" / name).read_bytes()).hexdigest() == digest
     check = out / f"{day}_{variant}_checks.json"
     if not check.exists():
         raise SystemExit(f"Waiting for {day}")
@@ -21,6 +36,11 @@ for day in ("20110325", "20110403", "20110411", "20110412"):
     assert counts["continuous_work_checks"] == 3 and replay["max_trend_replay_difference"] == 0
     assert counts["tie_checks"] == counts["plan_comparisons"]
     a, b = [json.loads((path / "run.json").read_text(encoding="utf-8-sig")) for path in (folder/control, test)]
+    if args.fresh:
+        for metadata in (a, b):
+            assert metadata["workload_provenance_sha256"].lower() == hashlib.sha256(provenance.read_bytes()).hexdigest()
+            assert "maxEvacuationVms=4" in metadata["java_options"]
+            assert metadata["risk_threshold"] == .95 and metadata["risk_mode"] == "blend_lad"
     options = " -Dcoe619.forecastTieOnly=true"
     if variant == "fewest":
         options = " -Dcoe619.fewestMoves=true" + options
@@ -47,6 +67,9 @@ for day in ("20110325", "20110403", "20110411", "20110412"):
         print("Fewer-move selections", sum(updates))
     if variant != "forecast_tie":
         summary[day]["meets_goal"] = win and trial["migrations"] <= base["migrations"]
-    print(day, round(saved, 4), round(minutes, 2), win, counts["accepted_higher_risk_score"],
+    if args.fresh:
+        summary[day]["meets_goal"] = (saved > 1e-7 and trial["missed_mi"] < base["missed_mi"] - .01
+                                      and trial["migrations"] < base["migrations"])
+    print(day, round(saved, 4), round(minutes, 2), summary[day]["meets_goal"], counts["accepted_higher_risk_score"],
           [(round(r["cpu_work_loss_percent"], 7), r["migrations"]) for r in (base,trial)])
 (out / f"{variant}.json").write_text(json.dumps(summary, indent=2) + "\n")
