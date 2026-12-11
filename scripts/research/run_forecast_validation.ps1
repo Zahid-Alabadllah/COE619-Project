@@ -96,8 +96,8 @@ try {
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
     if ($Payback) {
-        if ($DestinationRanking -ne 'forecast_plan' -or $MaxEvacuationVms -or $LowTransferCost -or $TransferBudget) {
-            throw 'Use payback alone with whole-plan ranking'
+        if ($DestinationRanking -ne 'forecast_plan' -or $LowTransferCost -or $TransferBudget) {
+            throw 'Payback requires whole-plan ranking without other transfer cost options'
         }
         $properties += ' -Dcoe619.payback=true'
     }

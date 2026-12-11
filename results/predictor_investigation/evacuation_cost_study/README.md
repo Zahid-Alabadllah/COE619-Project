@@ -29,3 +29,18 @@ The experimental planner replaces the four-VM limit with a check on the selected
 The planner estimates savings at 175 W per net server switched off and allows 250 W per VM during copying as a conservative screening assumption. The simulation reports server energy only. Transfer electricity was not measured separately. Both planners use the same five-minute CPU predictor. CPU performance here means the share of requested processing left undone.
 
 Run python -B scripts/research/summarize_payback.py to verify the history and rebuild results/predictor_investigation/evacuation_cost_study/payback.json. Use -Payback in place of -MaxEvacuationVms 4 to repeat the simulations with fresh labels. All 12 new policy runs passed the simulator checks.
+
+## 2026-12-11 | Does adding a shutdown savings check help?
+
+Keep the four-VM rule alone for energy savings. The combined rule delivered more CPU work on all four days but increased energy use on three. April 3 saved only about seven server-seconds.
+
+| Recording | Energy change | CPU work missed, four-VM to combined | VM moves |
+| --- | ---: | ---: | ---: |
+| March 25 | +1.23% | 0.01701% to 0.01391% | 294 to 280 |
+| April 3 | -0.001% | 0.00217% to 0.00174% | 18 to 8 |
+| April 11 | +1.67% | 0.02268% to 0.01863% | 387 to 351 |
+| April 12 | +1.16% | 0.01582% to 0.01465% | 293 to 247 |
+
+The combined planner applied the same four-VM limit, then checked whether the selected plan would save enough energy to justify copying the VMs. All 276 rejected proposals had zero predicted benefit. Every proposal with positive predicted savings cleared the estimated copying cost. Repeated proposals may refer to the same move. The copying allowance alone therefore made no difference to these decisions.
+
+All 12 new simulations passed power, placement and CPU work checks. The same four previously studied days and predictor were used. Run python -B scripts/research/summarize_payback.py --combined to rebuild results/predictor_investigation/evacuation_cost_study/combined.json. The runner options are -Payback -MaxEvacuationVms 4.
