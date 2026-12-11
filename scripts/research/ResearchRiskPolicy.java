@@ -84,7 +84,12 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         // Keep the admission margin for new arrivals. Existing VMs can
         // stay while the host can still serve their full CPU demand.
         if (Boolean.getBoolean("coe619.physicalTrigger")
-            && (shutdownPlanned || !Boolean.getBoolean("coe619.waitForPlan"))) return current > 1.0;
+            && (shutdownPlanned || !Boolean.getBoolean("coe619.waitForPlan"))) {
+            // Preserve half the admission margin for sudden increases during transfer.
+            double trigger = Boolean.getBoolean("coe619.triggerMargin")
+                ? (1.0 + getOverUtilizationThreshold(host)) / 2 : 1.0;
+            return current > trigger;
+        }
         if(current>getOverUtilizationThreshold(host))return true;
         if(System.getProperty("coe619.riskMode").equals("current") || Boolean.getBoolean("coe619.forecastEvacuationOnly"))return false;
         if(!host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty())return false;

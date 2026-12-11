@@ -23,6 +23,10 @@ param(
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$BatchBuffer,
+    [switch]$AdaptiveBatch,
+    [switch]$SpreadForecast,
+    [switch]$TriggerMargin,
     [switch]$WaitForPlan,
     [switch]$CheckReserve,
     [switch]$PhysicalTrigger,
@@ -100,13 +104,29 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($BatchBuffer) {
+        if (!$AdaptiveBatch) { throw 'Batch buffer requires AdaptiveBatch' }
+        $properties += ' -Dcoe619.batchBuffer=true'
+    }
+    if ($AdaptiveBatch) {
+        if (!$WaitForPlan -or $TriggerMargin -or $SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'Adaptive batch requires the delayed four-VM setup' }
+        $properties += ' -Dcoe619.adaptiveBatch=true'
+    }
+    if ($SpreadForecast) {
+        if (!$WaitForPlan) { throw 'Forecast spreading requires WaitForPlan' }
+        $properties += ' -Dcoe619.spreadForecast=true'
+    }
+    if ($TriggerMargin) {
+        if (!$WaitForPlan) { throw 'Trigger margin requires the delayed shutdown study' }
+        $properties += ' -Dcoe619.triggerMargin=true'
+    }
     if ($WaitForPlan) {
         if (!$CheckReserve) { throw 'Delayed trigger requires reserve check' }
         $properties += ' -Dcoe619.waitForPlan=true'
     }
     if ($CheckReserve) {
-        if (!$PhysicalTrigger -or !$ForecastTieOnly -or $MaxEvacuationVms -ne 4) {
-            throw 'Reserve check requires the four-VM timing study'
+        if (!$PhysicalTrigger -or !$ForecastTieOnly -or ($MaxEvacuationVms -ne 4 -and !($SpreadForecast -and $MaxEvacuationVms -eq 3))) {
+            throw 'Reserve check requires the four-VM timing study or three-VM spread test'
         }
         $properties += ' -Dcoe619.checkReserve=true'
     }

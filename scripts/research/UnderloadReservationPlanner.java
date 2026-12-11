@@ -404,6 +404,11 @@ public final class UnderloadReservationPlanner {
                                Map<Vm, Host> existing, Host first, boolean logPlans) {
         List<Host> hosts = new ArrayList<>(policy.getDatacenter().getHostList());
         hosts.sort(Comparator.comparingLong(Host::getId));
+        // Use a smaller batch when total current demand fits on two typical hosts.
+        boolean smallBatch = Boolean.getBoolean("coe619.adaptiveBatch") && !hosts.isEmpty()
+            && hosts.stream().flatMap(h -> h.getVmList().stream()).distinct()
+                .mapToDouble(UnderloadReservationPlanner::demand).sum()
+                <= 2 * (Boolean.getBoolean("coe619.batchBuffer") ? 0.95 : 1.0) * hosts.stream().mapToDouble(Host::getTotalMipsCapacity).average().orElse(0);
         Map<Host, Room> rooms = new IdentityHashMap<>();
         for (Host host : hosts) rooms.put(host, new Room(host));
         Set<Host> ignoredSources = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -434,7 +439,7 @@ public final class UnderloadReservationPlanner {
             if (candidates.size() != source.getVmList().size()) continue;
             // Restrict optional evacuations only. Overload relief is already staged.
             if (policy instanceof ResearchRiskPolicy
-                && candidates.size() > Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE)) continue;
+                && candidates.size() > (smallBatch ? 3 : Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE))) continue;
             if (policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.transferBudget")) {
                 // Equal link speeds and simultaneous copies. Budget half a host's
                 // demand for one 2 GiB transfer at the scheduler's 10% penalty.
@@ -514,6 +519,9 @@ public final class UnderloadReservationPlanner {
                         double load=ranking.equals("forecast")?groupRiskForecast(target,group)
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
                         cost=-load/capacity;
+                        if (smallBatch || Boolean.getBoolean("coe619.spreadForecast")) {
+                            cost = groupRiskForecast(target, group) / capacity;
+                        }
                         if (ranking.equals("forecast_uptime")) {
                             double projected = groupRiskForecast(target,group)/capacity;
                             // Prefer room for the next reading so the move is less likely to need undoing.
