@@ -10,7 +10,10 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--variant", choices=["forecast_tie", "fewest", "relief", "band", "reserve", "delayed"], default="forecast_tie")
 parser.add_argument("--fresh", action="store_true", help="Validate the frozen band rule on March 3 and 6")
 parser.add_argument("--unseen", action="store_true", help="Score disjoint Rnd VM groups")
+parser.add_argument("--azure", action="store_true", help="Score independent Azure groups")
 args = parser.parse_args()
+if args.azure:
+    args.unseen = True
 variant = args.variant
 days = ("20110325", "20110403", "20110411", "20110412")
 if variant in ("reserve", "delayed"):
@@ -23,7 +26,7 @@ if args.fresh:
 if args.unseen:
     if variant != "delayed" or args.fresh:
         parser.error("--unseen requires --variant delayed")
-    out = RESULTS / "unseen_shutdown"
+    out = RESULTS / ("azure_shutdown" if args.azure else "unseen_shutdown")
     days = json.loads((out / "days.json").read_text())
 summary = {}
 for day in days:
