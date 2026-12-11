@@ -25,6 +25,13 @@ param(
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
     [switch]$BatchBuffer,
     [switch]$AdaptiveBatch,
+    [switch]$EarnedRelief,
+    [switch]$SettledRelief,
+    [switch]$WarmRelief,
+    [switch]$RisingRelief,
+    [switch]$SelectiveRelief,
+    [switch]$ExactRelief,
+    [switch]$FitRelief,
     [switch]$FirstShutdown,
     [switch]$GuardLargeBatch,
     [switch]$SpreadForecast,
@@ -113,6 +120,34 @@ try {
     if ($AdaptiveBatch) {
         if (!$WaitForPlan -or $TriggerMargin -or $SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'Adaptive batch requires the delayed four-VM setup' }
         $properties += ' -Dcoe619.adaptiveBatch=true'
+    }
+    if ($EarnedRelief) {
+        if (!$FitRelief -or !$TriggerMargin -or $WarmRelief -or $SettledRelief) { throw 'Earned relief requires FitRelief and TriggerMargin alone' }
+        $properties += ' -Dcoe619.earnedRelief=true'
+    }
+    if ($SettledRelief) {
+        if (!$FitRelief -or !$TriggerMargin -or $WarmRelief) { throw 'Settled relief requires FitRelief and TriggerMargin without WarmRelief' }
+        $properties += ' -Dcoe619.settledRelief=true'
+    }
+    if ($WarmRelief) {
+        if (!$FitRelief -or !$TriggerMargin) { throw 'Warm relief requires FitRelief and TriggerMargin' }
+        $properties += ' -Dcoe619.warmRelief=true'
+    }
+    if ($RisingRelief) {
+        if (!$FitRelief) { throw 'Rising relief requires FitRelief' }
+        $properties += ' -Dcoe619.risingRelief=true'
+    }
+    if ($SelectiveRelief) {
+        if (!$FitRelief) { throw 'Selective relief requires FitRelief' }
+        $properties += ' -Dcoe619.selectiveRelief=true'
+    }
+    if ($ExactRelief) {
+        if (!$FitRelief) { throw 'Exact relief requires FitRelief' }
+        $properties += ' -Dcoe619.exactRelief=true'
+    }
+    if ($FitRelief) {
+        if (!$FirstShutdown -or $VmSelection -ne 'mmt') { throw 'Fit relief requires first shutdown and MMT fallback' }
+        $properties += ' -Dcoe619.fitRelief=true'
     }
     if ($FirstShutdown) {
         if (!$SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'First shutdown requires four-VM forecast spreading' }

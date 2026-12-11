@@ -1,5 +1,16 @@
+[CmdletBinding()]
+param([string[]]$Only = @())
 $ErrorActionPreference = 'Stop'
 $variants = [ordered]@{
+    fit = @{FirstShutdown=$true;FitRelief=$true}
+    just = @{FirstShutdown=$true;FitRelief=$true;ExactRelief=$true}
+    select = @{FirstShutdown=$true;FitRelief=$true;SelectiveRelief=$true}
+    rise = @{FirstShutdown=$true;FitRelief=$true;RisingRelief=$true}
+    space = @{FirstShutdown=$true;FitRelief=$true;TriggerMargin=$true}
+    nudge = @{FirstShutdown=$true;FitRelief=$true;SelectiveRelief=$true;TriggerMargin=$true}
+    warm = @{FirstShutdown=$true;FitRelief=$true;SelectiveRelief=$true;TriggerMargin=$true;WarmRelief=$true}
+    settle = @{FirstShutdown=$true;FitRelief=$true;SelectiveRelief=$true;TriggerMargin=$true;SettledRelief=$true}
+    earned = @{FirstShutdown=$true;FitRelief=$true;SelectiveRelief=$true;TriggerMargin=$true;EarnedRelief=$true}
     spread = @{}
     guard = @{GuardLargeBatch=$true}
     first = @{FirstShutdown=$true}
@@ -7,6 +18,7 @@ $variants = [ordered]@{
     relief = @{FirstShutdown=$true}
 }
 foreach($variant in $variants.Keys) {
+    if ($Only.Count -and $variant -notin $Only) { continue }
     $extra = $variants[$variant]
     $selection = if ($variant -eq 'relief') { 'current' } else { 'mmt' }
     foreach($day in (Get-Content results/predictor_investigation/azure_day2/days.json -Raw | ConvertFrom-Json)){

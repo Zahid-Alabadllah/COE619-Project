@@ -10,9 +10,24 @@ import java.util.Comparator;
 public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private long predictions,triggers;
     private boolean shutdownPlanned;
+    private boolean earned;
+    private final java.util.Map<Host, Double> offSince = new java.util.IdentityHashMap<>();
+    void observePowerForRelief() {
+        if (shutdownPlanned || !Boolean.getBoolean("coe619.earnedRelief")) return;
+        for (Host h : getDatacenter().getHostList()) {
+            h.addOnShutdownListener(e -> offSince.put(h, h.getSimulation().clock()));
+            h.addOnStartupListener(e -> {
+                Double start = offSince.remove(h);
+                if (start != null && h.getSimulation().clock() - start >= 3000) earned = true;
+            });
+        }
+    }
+    private double lastShutdownPlan = Double.NEGATIVE_INFINITY;
 
     boolean hasShutdownPlan() { return shutdownPlanned; }
-    void recordShutdownPlan() {
+    void recordShutdownPlan(double now) {
+        observePowerForRelief();
+        lastShutdownPlan = now;
         shutdownPlanned = true;
     }
     public ResearchRiskPolicy() {super(selection(),riskThreshold(),10,300);}
@@ -59,8 +74,51 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         System.out.printf(java.util.Locale.ROOT,"FORECAST_STEP_LIMIT time=%s host=%d vms=%s current=%s past=%s missing=%s headroom=%s threshold=%s%n",now,host.getId(),ids,current,past,missing,headroom,limit);
         return limit;
     }
+    private static boolean reliefReady(Host host) {
+        if (Boolean.getBoolean("coe619.earnedRelief")
+            && host.getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy risk) {
+            double now = host.getSimulation().clock();
+            if (!risk.earned && risk.offSince.values().stream().anyMatch(t -> now - t >= 3000)) risk.earned = true;
+            return risk.earned;
+        }
+        // Leave a full ten-interval settling period after planning an evacuation.
+        if (Boolean.getBoolean("coe619.settledRelief")
+            && host.getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy risk)
+            return host.getSimulation().clock() - risk.lastShutdownPlan >= 10 * 300;
+        return !Boolean.getBoolean("coe619.warmRelief") || host.getSimulation().clock() >= 10 * 300;
+    }
     private static VmSelectionPolicy selection() {
         String mode=System.getProperty("coe619.vmSelection","mmt");
+        if (Boolean.getBoolean("coe619.fitRelief")) {
+            var fallback = new VmSelectionPolicyMinimumMigrationTime();
+            return host -> {
+                if (!(host.getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy risk)
+                    || !risk.hasShutdownPlan() || !reliefReady(host)) return fallback.getVmToMigrate(host);
+                double now = host.getSimulation().clock();
+                if (Boolean.getBoolean("coe619.selectiveRelief")) {
+                    var original = fallback.getVmToMigrate(host);
+                    double deficit = (ConsolidationExperiment.rawExecutingCpuFraction(host) - 1.0)
+                        * host.getTotalMipsCapacity();
+                    if (original.isEmpty() || ConsolidationExperiment.rawVmDemand(original.get(), now) >= deficit)
+                        return original;
+                }
+                double excess = (ConsolidationExperiment.rawExecutingCpuFraction(host) - (Boolean.getBoolean("coe619.exactRelief") ? 1.0 : riskThreshold()))
+                    * host.getTotalMipsCapacity();
+                if (Boolean.getBoolean("coe619.risingRelief")) {
+                    var sufficient = host.getMigratableVms().stream().filter(vm -> !vm.isInMigration())
+                        .filter(vm -> ConsolidationExperiment.rawVmDemand(vm, now) >= excess)
+                        .max(Comparator.comparingDouble((Vm vm) -> UnderloadReservationPlanner.riskForecast(vm,host)
+                            - ConsolidationExperiment.rawVmDemand(vm,now)).thenComparingLong(vm -> -vm.getId()));
+                    if (sufficient.isPresent()) return sufficient;
+                }
+                // Prefer the smallest demand that restores headroom. Otherwise free the most CPU.
+                return host.getMigratableVms().stream().filter(vm -> !vm.isInMigration())
+                    .min(Comparator.comparingDouble((Vm vm) -> {
+                        double d = ConsolidationExperiment.rawVmDemand(vm, now);
+                        return d >= excess ? d : host.getTotalMipsCapacity() * 2 - d;
+                    }).thenComparingLong(Vm::getId));
+            };
+        }
         if(mode.equals("mmt"))return new VmSelectionPolicyMinimumMigrationTime();
         if(!mode.equals("current") && !mode.equals("forecast") && !mode.equals("decline"))throw new IllegalArgumentException("Unknown VM selection");
         return host -> host.getMigratableVms().stream().filter(vm -> !vm.isInMigration())
@@ -87,7 +145,7 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         if (Boolean.getBoolean("coe619.physicalTrigger")
             && (shutdownPlanned || !Boolean.getBoolean("coe619.waitForPlan"))) {
             // Preserve half the admission margin for sudden increases during transfer.
-            double trigger = Boolean.getBoolean("coe619.triggerMargin")
+            double trigger = Boolean.getBoolean("coe619.triggerMargin") && reliefReady(host)
                 ? (1.0 + getOverUtilizationThreshold(host)) / 2 : 1.0;
             return current > trigger;
         }

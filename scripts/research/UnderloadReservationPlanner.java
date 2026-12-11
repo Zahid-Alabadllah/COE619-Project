@@ -354,7 +354,7 @@ public final class UnderloadReservationPlanner {
             System.out.printf("RESERVE_CHECK largest=%d score=%d skip=%s%n",
                 Collections.max(departures.values()), bestScore, skip);
             if (skip) return found;
-            if (bestScore < 0 && policy instanceof ResearchRiskPolicy risk) risk.recordShutdownPlan();
+            if (bestScore < 0 && policy instanceof ResearchRiskPolicy risk) risk.recordShutdownPlan(policy.getDatacenter().getSimulation().clock());
         }
         existing.putAll(best);
         return true;

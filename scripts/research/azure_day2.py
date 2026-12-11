@@ -1,11 +1,17 @@
-"""Disjoint second-day follow-up for the frozen Azure migration rules."""
+"""Disjoint Azure follow-up. Pass --day3 for the next frozen comparison."""
 import gzip, hashlib, json, sys
 from prepare_azure_shutdown import ROOT, CACHE, RESULTS, SOURCE
 from audit_plan_transfers import analyse
 
-OUT = RESULTS / "azure_day2"
+DAY3 = "--day3" in sys.argv
+INDEX = "201902" if DAY3 else "201901"
+PREVIOUS = "201901" if DAY3 else "201900"
+START = 172800 if DAY3 else 86400
+PREFIX = b"QRSTUVWX" if DAY3 else b"IJKLMNOP"
+TAG = "day3" if DAY3 else "day2"
+OUT = RESULTS / f"azure_{TAG}"
 BANDS = (50, 65, 80)
-PARTS = range(7, 15)
+PARTS = range(13, 22) if DAY3 else range(7, 15)
 
 def extract(i):
     rows = {}
@@ -13,17 +19,17 @@ def extract(i):
         for line in f:
             t, vm, _, _, cpu = line.split(b",")
             t = int(t)
-            if not 86400 <= t < 172800 or vm[0] not in b"IJKLMNOP":
+            if not START <= t < START + 86400 or vm[0] not in PREFIX:
                 continue
             assert t % 300 == 0
-            rows.setdefault(vm, []).append((t//300-288, float(cpu)))
-    with gzip.open(CACHE / f"day2-{i}.gz", "wt", compresslevel=1) as f:
+            rows.setdefault(vm, []).append(((t-START)//300, float(cpu)))
+    with gzip.open(CACHE / f"{TAG}-{i}.gz", "wt", compresslevel=1) as f:
         json.dump({hashlib.sha256(k).hexdigest():v for k,v in rows.items()}, f)
 
 def prepare():
     used = set()
     for path in RESULTS.glob("online_holdout_*/provenance.json"):
-        if path.parent.name in {f'online_holdout_201901{c}' for c in BANDS}:
+        if path.parent.name in {f'online_holdout_{INDEX}{c}' for c in BANDS}:
             continue
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         for name, digest in data.get("per_file_sha256", {}).items():
@@ -32,7 +38,7 @@ def prepare():
     for i in PARTS:
         with open(CACHE / f"azure-{i}.gz", "rb") as f:
             hashes[i] = hashlib.file_digest(f, "sha256").hexdigest()
-        with gzip.open(CACHE / f"day2-{i}.gz", "rt") as f:
+        with gzip.open(CACHE / f"{TAG}-{i}.gz", "rt") as f:
             for k,v in json.load(f).items():
                 rows.setdefault(k, []).extend(v)
     groups = {c: [] for c in BANDS}
@@ -47,7 +53,7 @@ def prepare():
     OUT.mkdir(exist_ok=True)
     labels = []
     for c,g in groups.items():
-        label = f"201901{c}"
+        label = f"{INDEX}{c}"
         labels.append(label)
         folder = RESULTS / f"online_holdout_{label}"
         paths, digests = [], {}
@@ -69,9 +75,9 @@ def prepare():
         (folder/"manifests").mkdir(exist_ok=True)
         for case in ("heavy","real_a","real_b","real_c","diurnal"):
             (folder/"manifests"/(case+".txt")).write_text("\n".join(paths)+"\n")
-        meta = dict(source=SOURCE,kind="azure2019",day_semantics="Registry key only. Trace seconds [86400,172800).",
+        meta = dict(source=SOURCE,kind="azure2019",day_semantics=f"Registry key only. Trace seconds [{START},{START+86400}).",
             case_labels={"heavy":f"Azure {c-5} to under {c+5}% mean CPU"},archive_sha256=hashes,
-            per_file_sha256=digests,eligible=len(g),selection="I-P prefix, complete day, highest variance first, unique IDs and traces. Heavy slot only.")
+            per_file_sha256=digests,eligible=len(g),selection=f"{chr(PREFIX[0])}-{chr(PREFIX[-1])} prefix, complete day, highest variance first, unique IDs and traces. Heavy slot only.")
         (folder/"provenance.json").write_text(json.dumps(meta,indent=2)+"\n")
     (OUT/"days.json").write_text(json.dumps(labels)+"\n")
 
@@ -79,12 +85,12 @@ def compare():
     results = {}
     for day in json.loads((OUT/"days.json").read_text()):
         pair = {}
-        for arm in ("cap4","adaptive"):
+        for arm in ("cap4", sys.argv[2] if DAY3 else "adaptive"):
             run = RESULTS/f"online_holdout_{day}"/f"unseen_{arm}"
-            old = RESULTS/f"online_holdout_{day.replace('201901','201900')}"/run.name
+            old = RESULTS/f"online_holdout_{day.replace(INDEX,PREVIOUS)}"/run.name
             def options(p):
                 return json.loads((p/"run.json").read_text(encoding="utf-8-sig"))["java_options"]
-            assert options(run)==options(old).replace("201900","201901")
+            assert options(run)==options(old).replace(PREVIOUS,INDEX)
             check = json.loads((OUT/f"{day}_{arm}_checks.json").read_text())
             assert check["counts"]["continuous_work_checks"]==3 and check["max_trend_replay_difference"]==0
             pair[arm],_ = analyse(run)

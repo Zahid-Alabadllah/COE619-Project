@@ -7,7 +7,7 @@ out=RESULTS/'azure_day2'
 report={}
 for day in json.loads((out/'days.json').read_text()):
     report[day]={}
-    for arm in ['cap4','adaptive','spread','guard','first','early','relief']:
+    for arm in ['cap4','adaptive','spread','guard','first','early','relief','fit','just','select','rise','space','nudge','warm','settle','earned']:
         run=RESULTS/f'online_holdout_{day}'/f'unseen_{arm}'
         r,moves=analyse(run)
         checks=json.loads((out/f'{day}_{arm}_checks.json').read_text())
