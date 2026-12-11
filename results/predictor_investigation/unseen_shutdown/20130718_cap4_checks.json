@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "raw_samples": 13824,
+    "zero_power_checks": 6,
+    "clean_placement_checks": 3,
+    "plan_comparisons": 1106,
+    "changed_plans": 2,
+    "blend_forecasts": 598,
+    "continuous_work_checks": 3
+  },
+  "max_trend_replay_difference": 0.0,
+  "metrics": [
+    {
+      "case": "heavy",
+      "policy": "THR",
+      "energy_kwh": 12.571916,
+      "sampled_nominal_shortfall": 5.78376906175612e-05,
+      "saturation": 6.690812363e-07,
+      "migrations": 65,
+      "continuous_shortfall": 2.89096156e-05,
+      "progress_mi": 856352782.0
+    },
+    {
+      "case": "heavy",
+      "policy": "IQR",
+      "energy_kwh": 11.200008,
+      "sampled_nominal_shortfall": 1.8744986302137492e-19,
+      "saturation": 3.858029157e-07,
+      "migrations": 28,
+      "continuous_shortfall": 1.710536361e-05,
+      "progress_mi": 856363212.0
+    },
+    {
+      "case": "heavy",
+      "policy": "LR",
+      "energy_kwh": 13.899053,
+      "sampled_nominal_shortfall": 0.003944805199835626,
+      "saturation": 3.858029157e-07,
+      "migrations": 64,
+      "continuous_shortfall": 7.594821926e-05,
+      "progress_mi": 856308502.0
+    }
+  ],
+  "issued_group_coverage": {
+    "unique_issued_groups": 0,
+    "upper_bound_misses": 0,
+    "empirical_coverage": null,
+    "point_mae_mips": null,
+    "scope": "Descriptive coverage of issue-selected hypothetical VM groups under fixed membership, deduplicated. Not a nominal confidence guarantee, full-sequence sample or actual post-migration host outcome."
+  },
+  "forecast_scoring_scope": "Issued hypothetical VMgroups under fixed membership, not unbiased operational future-host accuracy. Data provenance is in run.json.",
+  "historical_targets_strictly_before_issue": true,
+  "all_jobs_retained": true
+}

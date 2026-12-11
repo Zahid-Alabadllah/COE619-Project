@@ -9,6 +9,7 @@ out = RESULTS / "evacuation_cost_study"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--variant", choices=["forecast_tie", "fewest", "relief", "band", "reserve", "delayed"], default="forecast_tie")
 parser.add_argument("--fresh", action="store_true", help="Validate the frozen band rule on March 3 and 6")
+parser.add_argument("--unseen", action="store_true", help="Score disjoint Rnd VM groups")
 args = parser.parse_args()
 variant = args.variant
 days = ("20110325", "20110403", "20110411", "20110412")
@@ -19,6 +20,11 @@ if args.fresh:
         parser.error("--fresh requires --variant band")
     days = ("20110303", "20110306")
     out = RESULTS / "band_validation"
+if args.unseen:
+    if variant != "delayed" or args.fresh:
+        parser.error("--unseen requires --variant delayed")
+    out = RESULTS / "unseen_shutdown"
+    days = json.loads((out / "days.json").read_text())
 summary = {}
 for day in days:
     folder = RESULTS / f"online_holdout_{day}"
@@ -32,6 +38,11 @@ for day in days:
         provenance = folder / "provenance.json"
         for name, digest in json.loads(provenance.read_text())["per_file_sha256"].items():
             assert hashlib.sha256((folder / "traces" / name).read_bytes()).hexdigest() == digest
+    if args.unseen:
+        control = "unseen_cap4"
+        test = folder / "unseen_delayed"
+        baseline = json.loads((out / f"{day}_cap4_checks.json").read_text())
+        assert baseline["counts"]["continuous_work_checks"] == 3 and baseline["max_trend_replay_difference"] == 0
     check = out / f"{day}_{variant}_checks.json"
     if not check.exists():
         raise SystemExit(f"Waiting for {day}")
