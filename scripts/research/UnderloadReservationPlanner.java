@@ -355,6 +355,18 @@ public final class UnderloadReservationPlanner {
             // Restrict optional evacuations only. Overload relief is already staged.
             if (policy instanceof ResearchRiskPolicy
                 && candidates.size() > Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE)) continue;
+            if (policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.transferBudget")) {
+                // Equal link speeds and simultaneous copies. Budget half a host's
+                // demand for one 2 GiB transfer at the scheduler's 10% penalty.
+                double linkMbps = source.getBw().getCapacity() * 0.5;
+                double lostMi = 0;
+                for (Vm vm : candidates) {
+                    double seconds = 8.0 * vm.getRam().getCapacity() / linkMbps;
+                    lostMi += 0.10 * demand(vm) * seconds;
+                }
+                double budgetMi = 0.10 * 0.5 * source.getTotalMipsCapacity() * 8.0 * 2048 / linkMbps;
+                if (lostMi > budgetMi) continue;
+            }
             candidates.sort(Comparator.comparingDouble((Vm vm) -> vm.getTotalCpuMipsUtilization(source.getSimulation().clock()))
                 .reversed().thenComparingLong(Vm::getId));
             Map<Host, Room> trial = new IdentityHashMap<>();

@@ -23,6 +23,7 @@ param(
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$TransferBudget,
     [switch]$LowTransferCost,
     [switch]$PreferEvacuationReuse,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",
@@ -93,6 +94,12 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($TransferBudget) {
+        if ($DestinationRanking -ne 'forecast_plan' -or $MaxEvacuationVms -or $LowTransferCost) {
+            throw 'Use the transfer budget alone with whole-plan ranking'
+        }
+        $properties += ' -Dcoe619.transferBudget=true'
+    }
     if ($MaxEvacuationVms) {
         if (!$ForecastEvacuationOnly) { throw 'VM limit requires evacuation study' }
         $properties += " -Dcoe619.maxEvacuationVms=$MaxEvacuationVms"
