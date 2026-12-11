@@ -301,6 +301,10 @@ public final class UnderloadReservationPlanner {
         if (!found) return false;
         int baseline = projectedServerSeconds(existing,best);
         int bestScore = baseline;
+        boolean tieOnly = Boolean.getBoolean("coe619.forecastTieOnly");
+        long bestCount = tieOnly ? emptiedSources(existing, best) : 0;
+        int forecastTies = 0;
+        int unrestrictedScore = baseline;
         boolean lowCost = Boolean.getBoolean("coe619.lowTransferCost");
         double bestCost = lowCost ? transferCost(existing, best) : 0;
         int tieChanges = 0;
@@ -313,7 +317,12 @@ public final class UnderloadReservationPlanner {
             int score = projectedServerSeconds(existing,candidate);
             evaluated++;
             double cost = lowCost ? transferCost(existing, candidate) : 0;
-            if (score < bestScore || (score == bestScore && cost < bestCost)) {
+            unrestrictedScore = Math.min(unrestrictedScore, score);
+            long count = tieOnly ? emptiedSources(existing, candidate) : 0;
+            boolean betterScore = score < bestScore || (score == bestScore && cost < bestCost);
+            if (count > bestCount || (count == bestCount && betterScore)) {
+                if (tieOnly && count == bestCount) forecastTies++;
+                bestCount = count;
                 if (score == bestScore) tieChanges++;
                 bestCost = cost;
                 bestScore = score;
@@ -323,11 +332,18 @@ public final class UnderloadReservationPlanner {
         System.out.printf(java.util.Locale.ROOT,
             "POWERED_PLAN_CHOICE time=%s candidates=%d baseline=%d selected=%d%n",
             policy.getDatacenter().getSimulation().clock(),evaluated,baseline,bestScore);
+        if (tieOnly) System.out.printf("FORECAST_TIE sources=%d updates=%d original=%d selected=%d%n",
+            bestCount, forecastTies, unrestrictedScore, bestScore);
         if (lowCost) System.out.printf("TRANSFER_TIE updates=%d%n", tieChanges);
         if (payback && !paysBack(existing, best, bestScore, policy.getDatacenter().getSimulation().clock()))
             return found;
         existing.putAll(best);
         return true;
+    }
+
+    // Optional moves are staged only for complete source evacuations.
+    private static long emptiedSources(Map<Vm, Host> existing, Map<Vm, Host> plan) {
+        return plan.keySet().stream().filter(vm -> !existing.containsKey(vm)).map(Vm::getHost).distinct().count();
     }
 
     // With identical link speeds, RAM predicts copy duration. Busy VMs lose

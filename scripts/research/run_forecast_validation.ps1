@@ -23,6 +23,7 @@ param(
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$ForecastTieOnly,
     [switch]$Payback,
     [switch]$TransferBudget,
     [switch]$LowTransferCost,
@@ -95,6 +96,12 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($ForecastTieOnly) {
+        if ($DestinationRanking -ne 'forecast_plan' -or $RiskMode -ne 'blend_lad' -or $LowTransferCost -or $TransferBudget -or $Payback) {
+            throw 'Forecast tie-breaking requires LAD whole-plan ranking without other cost rules'
+        }
+        $properties += ' -Dcoe619.forecastTieOnly=true'
+    }
     if ($Payback) {
         if ($DestinationRanking -ne 'forecast_plan' -or $LowTransferCost -or $TransferBudget) {
             throw 'Payback requires whole-plan ranking without other transfer cost options'

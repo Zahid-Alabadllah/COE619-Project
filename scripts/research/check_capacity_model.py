@@ -170,9 +170,22 @@ def main():
         elif line.startswith('POWERED_PLAN_CHOICE '):
             p=fields(line)
             assert metadata['destination_ranking']=='forecast_plan' and int(p['candidates'])>=1
-            assert int(p['selected'])<=int(p['baseline'])
+            if 'coe619.forecastTieOnly=true' in metadata['java_options']:
+                plan_choice = p
+            else:
+                assert int(p['selected'])<=int(p['baseline'])
             counts['plan_comparisons']+=1
             counts['changed_plans']+=int(p['selected'])<int(p['baseline'])
+        elif line.startswith('FORECAST_TIE '):
+            p = fields(line)
+            assert 'coe619.forecastTieOnly=true' in metadata['java_options']
+            assert int(p['original']) <= int(plan_choice['baseline'])
+            assert int(p['selected']) == int(plan_choice['selected']) >= int(p['original'])
+            assert int(p['selected']) >= -300 * int(p['sources'])
+            assert 0 <= int(p['updates']) < int(plan_choice['candidates'])
+            counts['tie_checks'] += 1
+            counts['accepted_higher_risk_score'] += int(p['selected']) > int(p['original'])
+            counts['tie_updates'] += int(p['updates'])
         elif line.startswith('FLUID_WORK_AUDIT '):
             p=fields(line);work_ledgers[p['scenario'],p['policy']]=p
         elif line.startswith(('POWER_AUDIT ','POWER_HISTORY_AUDIT ')):
@@ -180,6 +193,8 @@ def main():
         elif line.startswith('PLACEMENT_AUDIT '):
             for key in ('repeatedEntries','crossHostWithoutMigration','wrongHost','overCapacity','missingUnfinished','residentNotCreated'):assert f'{key}=0' in line
             counts['clean_placement_checks']+=1
+    if 'coe619.forecastTieOnly=true' in metadata['java_options']:
+        assert counts['tie_checks'] == counts['plan_comparisons'] > 0
     assert counts['zero_power_checks']==2*len(rows) and counts['clean_placement_checks']==len(rows)
     if metadata['risk_mode'] in ('trend_guard','trend_q90','persistence_guard','persistence_q90'):assert counts['group_guards']>0
     assert all(float(row['end_time_s'])==86400 and row['vms']==row['vms_created'] and row['cloudlets_finished']=='0' for row in rows)

@@ -325,3 +325,18 @@ Keep the four-VM rule alone for energy savings. The combined rule delivered more
 The combined planner applied the same four-VM limit, then checked whether the selected plan would save enough energy to justify copying the VMs. All 276 rejected proposals had zero predicted benefit. Every proposal with positive predicted savings cleared the estimated copying cost. Repeated proposals may refer to the same move. The copying allowance alone therefore made no difference to these decisions.
 
 All 12 new simulations passed power, placement and CPU work checks. The same four previously studied days and predictor were used. Run python -B scripts/research/summarize_payback.py --combined to rebuild results/predictor_investigation/evacuation_cost_study/combined.json. The runner options are -Payback -MaxEvacuationVms 4.
+
+## 2026-12-11 | Using the forecast only to break ties
+
+Keep the existing four-VM rule. The alternative saved energy on all four days but moved more VMs and left more requested CPU work undone every day.
+
+Both rules limited optional moves to four VMs per source server. The alternative first preferred plans that emptied the most servers, then used the five-minute forecast to choose among equally sized shutdowns.
+
+| Recording | Energy saved | Server-minutes saved | CPU work missed, existing to alternative | Moves |
+| --- | ---: | ---: | ---: | ---: |
+| March 25 | 1.009% | 69.45 | 0.01701% to 0.01836% | 294 to 363 |
+| April 3 | 0.064% | 4.95 | 0.00217% to 0.00261% | 18 to 28 |
+| April 11 | 0.212% | 14.51 | 0.02268% to 0.02466% | 387 to 409 |
+| April 12 | 0.074% | 4.73 | 0.01582% to 0.01689% | 293 to 294 |
+
+All 12 new runs passed power, placement and CPU accounting checks. These are the same four development workloads. Add -ForecastTieOnly to the original -MaxEvacuationVms 4 run with a fresh label. Rebuild results/predictor_investigation/evacuation_cost_study/forecast_tie.json with python -B scripts/research/summarize_forecast_tie.py.
