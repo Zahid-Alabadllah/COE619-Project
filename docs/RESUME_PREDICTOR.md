@@ -443,3 +443,15 @@ When total current demand fits on two average servers, the experimental rule onl
 | 3 | 2.31% | 168 → 24 | 0.007089% → 0.003053% |
 
 Compared with the previous experiment, Group 1 loss fell from 0.005047%. Savings shrank from 3.33% and 0.67% in Groups 1 and 2. Group 3 stayed the same. Test on fresh groups before adoption.
+
+## 2026-12-11 | Fresh Azure test
+
+Keep the four-VM rule. On 48 new VMs from the next day, the unchanged adaptive rule cut moves from 322 to 206 but used 0.22% more energy. The share of requested CPU work missed rose from 0.005288% to 0.005562%. Only Group 3 improved all three measures.
+
+| Mean CPU range | Energy in kWh | Moves | CPU work missed |
+|---|---:|---:|---:|
+| 45–55% | 16.163 → 16.526 | 83 → 49 | 0.004739% → 0.004667% |
+| 60–70% | 18.982 → 18.893 | 145 → 115 | 0.008014% → 0.009821% |
+| 75–85% | 22.400 → 22.252 | 94 → 42 | 0.003520% → 0.002826% |
+
+Each row goes from four-VM to adaptive. Group 1 kept servers on for 125 extra server-minutes, outweighing the other two groups' savings. In Group 2, less copying saved about 13,898 million instructions but other missed work rose by 44,990 million. Check when demand exceeded server capacity before revising the rule. Evidence is in results/predictor_investigation/azure_day2.

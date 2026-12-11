@@ -1,0 +1,104 @@
+"""Disjoint second-day follow-up for the frozen Azure migration rules."""
+import gzip, hashlib, json, sys
+from prepare_azure_shutdown import ROOT, CACHE, RESULTS, SOURCE
+from audit_plan_transfers import analyse
+
+OUT = RESULTS / "azure_day2"
+BANDS = (50, 65, 80)
+PARTS = range(7, 15)
+
+def extract(i):
+    rows = {}
+    with gzip.open(CACHE / f"azure-{i}.gz", "rb") as f:
+        for line in f:
+            t, vm, _, _, cpu = line.split(b",")
+            t = int(t)
+            if not 86400 <= t < 172800 or vm[0] not in b"IJKLMNOP":
+                continue
+            assert t % 300 == 0
+            rows.setdefault(vm, []).append((t//300-288, float(cpu)))
+    with gzip.open(CACHE / f"day2-{i}.gz", "wt", compresslevel=1) as f:
+        json.dump({hashlib.sha256(k).hexdigest():v for k,v in rows.items()}, f)
+
+def prepare():
+    used = set()
+    for path in RESULTS.glob("online_holdout_*/provenance.json"):
+        if path.parent.name in {f'online_holdout_201901{c}' for c in BANDS}:
+            continue
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        for name, digest in data.get("per_file_sha256", {}).items():
+            used.update((name, digest))
+    rows, hashes = {}, {}
+    for i in PARTS:
+        with open(CACHE / f"azure-{i}.gz", "rb") as f:
+            hashes[i] = hashlib.file_digest(f, "sha256").hexdigest()
+        with gzip.open(CACHE / f"day2-{i}.gz", "rt") as f:
+            for k,v in json.load(f).items():
+                rows.setdefault(k, []).extend(v)
+    groups = {c: [] for c in BANDS}
+    for k,v in rows.items():
+        if len(v)!=288 or any(t!=j or not 0<=x<=100 for j,(t,x) in enumerate(v)):
+            continue
+        mean = sum(x for t,x in v)/288
+        for c in BANDS:
+            if c-5<=mean<c+5:
+                groups[c].append((-sum((x-mean)**2 for t,x in v), k))
+    print({c:len(g) for c,g in groups.items()},flush=True)
+    OUT.mkdir(exist_ok=True)
+    labels = []
+    for c,g in groups.items():
+        label = f"201901{c}"
+        labels.append(label)
+        folder = RESULTS / f"online_holdout_{label}"
+        paths, digests = [], {}
+        for _,k in sorted(g):
+            name = k+".txt"
+            raw = "".join(f"{x}\n" for t,x in rows[k]).encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            if name in used or digest in used:
+                continue
+            used.update((name,digest))
+            path = folder/"traces"/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(raw)
+            paths.append(path.relative_to(ROOT).as_posix())
+            digests[name] = digest
+            if len(paths)==16:
+                break
+        assert len(paths)==16
+        (folder/"manifests").mkdir(exist_ok=True)
+        for case in ("heavy","real_a","real_b","real_c","diurnal"):
+            (folder/"manifests"/(case+".txt")).write_text("\n".join(paths)+"\n")
+        meta = dict(source=SOURCE,kind="azure2019",day_semantics="Registry key only. Trace seconds [86400,172800).",
+            case_labels={"heavy":f"Azure {c-5} to under {c+5}% mean CPU"},archive_sha256=hashes,
+            per_file_sha256=digests,eligible=len(g),selection="I-P prefix, complete day, highest variance first, unique IDs and traces. Heavy slot only.")
+        (folder/"provenance.json").write_text(json.dumps(meta,indent=2)+"\n")
+    (OUT/"days.json").write_text(json.dumps(labels)+"\n")
+
+def compare():
+    results = {}
+    for day in json.loads((OUT/"days.json").read_text()):
+        pair = {}
+        for arm in ("cap4","adaptive"):
+            run = RESULTS/f"online_holdout_{day}"/f"unseen_{arm}"
+            old = RESULTS/f"online_holdout_{day.replace('201901','201900')}"/run.name
+            def options(p):
+                return json.loads((p/"run.json").read_text(encoding="utf-8-sig"))["java_options"]
+            assert options(run)==options(old).replace("201900","201901")
+            check = json.loads((OUT/f"{day}_{arm}_checks.json").read_text())
+            assert check["counts"]["continuous_work_checks"]==3 and check["max_trend_replay_difference"]==0
+            pair[arm],_ = analyse(run)
+        a,b = pair.values()
+        assert abs(a["offered_mi"]-b["offered_mi"])<.01
+        pair["energy_saved_pct"] = 100*(1-b["energy_kwh"]/a["energy_kwh"])
+        results[day]=pair
+        print(day, pair["energy_saved_pct"],[(r["energy_kwh"],r["migrations"],r["cpu_work_loss_percent"],r["powered_host_hours"]) for r in (a,b)])
+    (OUT/"comparison.json").write_text(json.dumps(results,indent=2)+"\n")
+
+if __name__=="__main__":
+    if sys.argv[1]=="compare":
+        compare()
+    elif sys.argv[1]=="prepare":
+        prepare()
+    else:
+        extract(int(sys.argv[1]))
