@@ -1,24 +1,52 @@
-# Which transfers increased CPU loss?
+# Can we save energy and still get the work done?
 
-These are development tests on the same two 24-hour PlanetLab workloads used to identify the problem. Each day has 16 VMs. The four-VM limit was chosen after inspecting both days. Independent validation is still needed.
+**Yes, on both days we tested.** Compared with the current rule, the new rule saved a little energy, moved fewer virtual machines (VMs), and completed slightly more of the requested work.
 
-## What happened
+## What changed?
 
-The original whole-plan rule increased five-VM batches from 7 to 32 on April 11 and from 8 to 21 on April 12. In every one of those batches, all five residents left the same source together. The extra copying cost in that group was about 53,707 and 26,876 million instructions respectively. Changes in other groups partly offset those increases. Very quick repeat moves fell on April 11 and rose on April 12.
+To switch off a server, we first have to move all its VMs elsewhere. Moving five VMs together caused the biggest increase in CPU work lost during transfers.
 
-For each VM, the audit matches the source and the time spent transferring to the logged CPU work intervals. The scheduler first shares available CPU, then deducts 10% of that allocation during copying. The direct copy penalty is therefore one ninth of the delivered work during the transfer. Other CPU shortage is counted separately. The difference between two schedules includes later changes in placement. The audit can identify which transfers cost CPU directly, but cannot assign every later shortage to a single earlier decision.
+The new rule skips a server if switching it off would require moving more than four VMs. It can still move VMs to help an overloaded server.
 
-## What changed
+## How much did it help?
 
-- **current** uses the existing planner and current CPU use.
-- **planscore** searches complete plans and uses the five-minute forecast.
-- **lowcost** breaks ties in projected server time by preferring less busy VMs with less memory to copy. It met all three goals only on April 12.
-- **cap4** skips a source with more than four VMs when trying to empty a server. It retains the original whole-plan score, allows mandatory overload relief and does not limit the total moves across different servers.
-- **cap4_now** searches the same plans with the same limit and uses current CPU demand in place of the five-minute forecast.
+We ran the same 16 VMs for 24 hours under each rule. The dates refer to the original PlanetLab CPU recordings.
 
-The per-day JSON files report CPU work missed as a percentage of requested work, total powered server-hours, energy, migration counts and loss by VM and batch size. Each compressed event list identifies the VM, source, destination, start and finish times in simulated seconds. A repeat starts less than 300 seconds after the same VM finished moving.
+| Recording | Energy saved | Less time running across all servers | VM moves, current → new |
+| --- | ---: | ---: | ---: |
+| April 11, 2011 | 0.44% | 30 minutes | 403 → 387 |
+| April 12, 2011 | 0.16% | 10 minutes | 336 → 293 |
 
-## Reproduction
+Both rules completed more than 99.97% of the requested CPU work. The new rule improved that figure slightly on both days.
+
+## Did the forecast help?
+
+We kept the four-VM limit and tested the same planner twice. One version used current CPU readings. The other predicted CPU needs five minutes ahead.
+
+**The forecast helped complete more work on both days.** It saved energy on April 12 but used slightly more on April 11. Only part of the result can be credited to forecasting.
+
+**Next test:** We chose the limit after studying these two days. We need to try it on different days to see whether the savings hold up.
+
+<details>
+<summary>Exact results for each rule</summary>
+
+CPU work missed is the share of requested processing the VMs did not receive. Lower is better in both columns.
+
+| Recording | Rule | Energy (kWh) | CPU work missed |
+| --- | --- | ---: | ---: |
+| April 11 | Current rule | 20.1470 | 0.02391% |
+| April 11 | Four-VM limit without forecast | 20.0298 | 0.02372% |
+| April 11 | Four-VM limit with forecast | 20.0584 | 0.02268% |
+| April 12 | Current rule | 18.8299 | 0.01769% |
+| April 12 | Four-VM limit without forecast | 18.8886 | 0.01663% |
+| April 12 | Four-VM limit with forecast | 18.8005 | 0.01582% |
+
+All 18 additional simulations passed the power, placement and CPU work checks. See the [April 11 records](20110411.json) and [April 12 records](20110412.json).
+
+</details>
+
+<details>
+<summary>How to repeat the tests</summary>
 
 Run the following PowerShell command from the repository root for each day (20110411, 20110412) and variant using a fresh label. The example is for cap4. For cap4_now use current risk mode. For lowcost replace -MaxEvacuationVms 4 with -LowTransferCost. The original controls are archived at commit 1377dc2.
 
@@ -31,13 +59,4 @@ python -B scripts/research/check_capacity_model.py "$folder/repeat_cap4" --contr
 
 Rebuild the event lists and comparisons from the archived runs with `python -B scripts/research/audit_plan_transfers.py`. The original lowcost verification files use the name YYYYMMDD_checks.json.
 
-## 2026-12-11 | Limiting large VM transfers
-
-Moving five VMs together to empty one server was the largest source of extra copying losses on both studied days. Skipping optional evacuations of more than four VMs while keeping overload relief available eliminated these five-VM batches. Against the current rule, the forecast planner with that limit achieved the following results.
-
-| PlanetLab day | Powered server-minutes saved | Energy saved | Requested CPU work missed, current to limited | Migrations |
-| --- | ---: | ---: | ---: | ---: |
-| April 11, 2011 | 30.38 | 0.440% | 0.023914% to 0.022679% | 403 to 387 |
-| April 12, 2011 | 10.11 | 0.156% | 0.017691% to 0.015815% | 336 to 293 |
-
-With the same plan search and four-VM limit, using current CPU instead of forecasts saved 0.581% on April 11 and used 0.312% more energy on April 12 versus the original rule. Forecasting improved CPU delivery on both days and improved energy only on April 12 versus that matched control. All 18 added simulations passed placement, power and work checks. THR and IQR results matched the archived controls. This is development evidence. Freeze the limit and validate on other days before adoption. Evidence is in results/predictor_investigation/evacuation_transfer_cost.
+</details>
