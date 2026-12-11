@@ -80,6 +80,8 @@ public final class UnderloadReservationPlanner {
         return !host.getVmsMigratingIn().isEmpty() || !host.getVmsMigratingOut().isEmpty();
     }
     public static double riskForecast(Vm vm, Host host) {
+        if ("forecast_plan".equals(System.getProperty("coe619.destinationRanking"))
+            && "current".equals(System.getProperty("coe619.riskMode"))) return demand(vm);
         if(learnerSimulation!=host.getSimulation()) {learners.clear();learnerSimulation=host.getSimulation();}
         if(System.getProperty("coe619.riskMode","").startsWith("blend")) {
             double now=host.getSimulation().clock();
@@ -256,6 +258,9 @@ public final class UnderloadReservationPlanner {
         if (!found) return false;
         int baseline = projectedServerSeconds(existing,best);
         int bestScore = baseline;
+        boolean lowCost = Boolean.getBoolean("coe619.lowTransferCost");
+        double bestCost = lowCost ? transferCost(existing, best) : 0;
+        int tieChanges = 0;
         int evaluated = 1;
         for (Host first : policy.getDatacenter().getHostList()) {
             if (!first.isActive() || first.getVmList().isEmpty() || overloaded.contains(first) || transferring(first)) continue;
@@ -264,7 +269,10 @@ public final class UnderloadReservationPlanner {
             if (candidate.equals(existing)) continue;
             int score = projectedServerSeconds(existing,candidate);
             evaluated++;
-            if (score < bestScore) {
+            double cost = lowCost ? transferCost(existing, candidate) : 0;
+            if (score < bestScore || (score == bestScore && cost < bestCost)) {
+                if (score == bestScore) tieChanges++;
+                bestCost = cost;
                 bestScore = score;
                 best = candidate;
             }
@@ -272,8 +280,19 @@ public final class UnderloadReservationPlanner {
         System.out.printf(java.util.Locale.ROOT,
             "POWERED_PLAN_CHOICE time=%s candidates=%d baseline=%d selected=%d%n",
             policy.getDatacenter().getSimulation().clock(),evaluated,baseline,bestScore);
+        if (lowCost) System.out.printf("TRANSFER_TIE updates=%d%n", tieChanges);
         existing.putAll(best);
         return true;
+    }
+
+    // With identical link speeds, RAM predicts copy duration. Busy VMs lose
+    // more CPU work per second during copying. Exclude already required moves.
+    private static double transferCost(Map<Vm, Host> existing, Map<Vm, Host> plan) {
+        double cost = 0;
+        for (Vm vm : plan.keySet()) {
+            if (!existing.containsKey(vm)) cost += demand(vm) * vm.getRam().getCapacity();
+        }
+        return cost;
     }
 
     // One five-minute interval, ignoring transfer time. Charge one server interval
@@ -333,6 +352,9 @@ public final class UnderloadReservationPlanner {
             found = true; ignoredSources.add(source); ignoredTargets.add(source);
             List<Vm> candidates = new ArrayList<>(source.getMigratableVms());
             if (candidates.size() != source.getVmList().size()) continue;
+            // Restrict optional evacuations only. Overload relief is already staged.
+            if (policy instanceof ResearchRiskPolicy
+                && candidates.size() > Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE)) continue;
             candidates.sort(Comparator.comparingDouble((Vm vm) -> vm.getTotalCpuMipsUtilization(source.getSimulation().clock()))
                 .reversed().thenComparingLong(Vm::getId));
             Map<Host, Room> trial = new IdentityHashMap<>();

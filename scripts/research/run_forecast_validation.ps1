@@ -22,6 +22,8 @@ param(
     [string]$WorkloadManifests='',
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
+    [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$LowTransferCost,
     [switch]$PreferEvacuationReuse,
     [ValidateSet("","diurnal","real_a","real_b","real_c","heavy")][string]$Scenario = "",
     [switch]$FullDay,
@@ -54,7 +56,7 @@ if ($RiskMode -and (!$GlobalPacking -or !$CollectVmDemand -or $EarlySourceForeca
 if ($PredictiveUnderloadAdmission -and (!$UnderloadDemandAdmission -or $Model -ne 'robust_guard')) { throw 'Predictive admission requires robust_guard and demand admission' }
 if ($FeedbackHeadroom -and (!$FluidCpu -or $RiskThreshold -ne 0.99 -or $RiskMode -notin @('current','blend_lad'))) { throw 'Feedback study requires FluidCpu, base threshold99%, and current or LAD mode' }
 if ($ForecastEvacuationOnly -and (!$FluidCpu -or $RiskMode -notin @('current','blend_lad') -or $VmSelection -ne 'mmt' -or $DestinationRanking -notin @('current','forecast','forecast_uptime','forecast_plan'))) { throw 'Evacuation study requires fluid CPU, current or LAD mode, MMT selection and supported ranking' }
-if ($ForecastEvacuationOnly -and $DestinationRanking -like 'forecast*' -and $RiskMode -ne 'blend_lad') { throw 'Forecast ranking in the evacuation study requires the frozen LAD model' }
+if ($ForecastEvacuationOnly -and $DestinationRanking -in @('forecast','forecast_uptime') -and $RiskMode -ne 'blend_lad') { throw 'Forecast ranking in the evacuation study requires the frozen LAD model' }
 if ($DestinationRanking -in @('forecast_uptime','forecast_plan') -and !$ForecastEvacuationOnly) { throw 'Uptime and plan ranking require the isolated evacuation study' }
 if ($PreferEvacuationReuse -and (!$ForecastEvacuationOnly -or $RiskMode -ne 'current')) { throw 'The destination reuse comparison requires the forecast-off evacuation control' }
 $codeRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -91,6 +93,14 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($MaxEvacuationVms) {
+        if (!$ForecastEvacuationOnly) { throw 'VM limit requires evacuation study' }
+        $properties += " -Dcoe619.maxEvacuationVms=$MaxEvacuationVms"
+    }
+    if ($LowTransferCost) {
+        if ($DestinationRanking -ne 'forecast_plan') { throw 'Transfer cost requires whole-plan ranking' }
+        $properties += ' -Dcoe619.lowTransferCost=true'
+    }
     if ($FullDay) { $properties += ' -Dcoe619.fullDay=true' }
     if ($AuditMetrics) { $properties += " -Dcoe619.metricAuditDirectory=$output/metric_audit" }
     if ($AuditCpuDemand) { $properties += " -Dcoe619.nominalCpuAuditDirectory=$output/nominal_cpu_audit" }
@@ -157,7 +167,7 @@ try {
         predictive_underload_admission=$PredictiveUnderloadAdmission.IsPresent
         forecast_evacuation_only=$ForecastEvacuationOnly.IsPresent
         prefer_evacuation_reuse=$PreferEvacuationReuse.IsPresent
-        forecast_evacuation_ranking_only=($ForecastEvacuationOnly.IsPresent -and $DestinationRanking -like 'forecast*')
+        forecast_evacuation_ranking_only=($ForecastEvacuationOnly.IsPresent -and $RiskMode -ne 'current' -and $DestinationRanking -like 'forecast*')
         metric_audit=$AuditMetrics.IsPresent
         nominal_cpu_audit=$AuditCpuDemand.IsPresent
         placement_audit=$AuditPlacement.IsPresent

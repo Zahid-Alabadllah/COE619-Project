@@ -267,3 +267,14 @@ Ran April 11 and 12, 2011 PlanetLab traces as new policy workloads. The dates we
 20110412: powered time change -89.5 server-min, energy -1.39% (18.829947 to 18.569011 kWh), requested CPU work missed 0.01769096% to 0.01840044%, migrations 336 to 390. Meets combined criterion: False.
 
 All 12 simulation runs passed power, placement and continuous CPU-work checks. THR/IQR were identical across arms. Independent replay matched 13,457 forecast calculations. Evidence: results/predictor_investigation/evacuation_real_heavy_validation. Reproduce the summary with python -B scripts/research/summarize_fresh_plan_validation.py --real-heavy. Keep current default pending broader evidence.
+
+## 2026-12-11 | Limiting large VM transfers
+
+Moving five VMs together to empty one server was the largest source of extra copying losses on both studied days. Skipping optional evacuations of more than four VMs while keeping overload relief available eliminated these five-VM batches. Against the current rule, the forecast planner with that limit achieved the following results.
+
+| PlanetLab day | Powered server-minutes saved | Energy saved | Requested CPU work missed, current to limited | Migrations |
+| --- | ---: | ---: | ---: | ---: |
+| April 11, 2011 | 30.38 | 0.440% | 0.023914% to 0.022679% | 403 to 387 |
+| April 12, 2011 | 10.11 | 0.156% | 0.017691% to 0.015815% | 336 to 293 |
+
+With the same plan search and four-VM limit, using current CPU instead of forecasts saved 0.581% on April 11 and used 0.312% more energy on April 12 versus the original rule. Forecasting improved CPU delivery on both days and improved energy only on April 12 versus that matched control. All 18 added simulations passed placement, power and work checks. THR and IQR results matched the archived controls. This is development evidence. Freeze the limit and validate on other days before adoption. Evidence is in results/predictor_investigation/evacuation_transfer_cost.
