@@ -23,6 +23,7 @@ param(
     [switch]$PredictiveUnderloadAdmission,
     [switch]$ForecastEvacuationOnly,
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
+    [switch]$Payback,
     [switch]$TransferBudget,
     [switch]$LowTransferCost,
     [switch]$PreferEvacuationReuse,
@@ -94,6 +95,12 @@ try {
     if ($PredictiveUnderloadAdmission) { $properties += ' -Dcoe619.predictiveUnderloadAdmission=true' }
     if ($ForecastEvacuationOnly) { $properties += ' -Dcoe619.forecastEvacuationOnly=true' }
     if ($PreferEvacuationReuse) { $properties += ' -Dcoe619.preferEvacuationReuse=true' }
+    if ($Payback) {
+        if ($DestinationRanking -ne 'forecast_plan' -or $MaxEvacuationVms -or $LowTransferCost -or $TransferBudget) {
+            throw 'Use payback alone with whole-plan ranking'
+        }
+        $properties += ' -Dcoe619.payback=true'
+    }
     if ($TransferBudget) {
         if ($DestinationRanking -ne 'forecast_plan' -or $MaxEvacuationVms -or $LowTransferCost) {
             throw 'Use the transfer budget alone with whole-plan ranking'

@@ -251,8 +251,51 @@ public final class UnderloadReservationPlanner {
         }
         return s.toString();
     }
+    private static Object paybackSimulation;
+    private static final Deque<Double> offTimes = new ArrayDeque<>();
+
+    private static void observePower(VmAllocationPolicyMigrationAbstract policy) {
+        var simulation = policy.getDatacenter().getSimulation();
+        if (simulation == paybackSimulation) return;
+        paybackSimulation = simulation;
+        offTimes.clear();
+        for (Host host : policy.getDatacenter().getHostList()) {
+            double[] start = {Double.NaN};
+            host.addOnShutdownListener(event -> start[0] = simulation.clock());
+            host.addOnStartupListener(event -> {
+                if (Double.isFinite(start[0])) {
+                    double duration = simulation.clock() - start[0];
+                    offTimes.addLast(duration);
+                    if (offTimes.size() > 10) offTimes.removeFirst();
+                    System.out.printf("OFF_INTERVAL host=%d start=%s seconds=%s%n", host.getId(), start[0], duration);
+                    start[0] = Double.NaN;
+                }
+            });
+        }
+    }
+
+    private static boolean paysBack(Map<Vm, Host> existing, Map<Vm, Host> plan, int score, double now) {
+        if (existing.equals(plan)) return true;
+        var history = offTimes.stream().sorted().toList();
+        double typical = history.isEmpty() ? 300 : history.get((history.size()-1)/2);
+        double seconds = Math.min(typical, Math.min(300, Math.max(0, 86400-now)));
+        double copySeconds = 0;
+        for (Vm vm : plan.keySet()) {
+            if (!existing.containsKey(vm))
+                copySeconds += 8.0 * vm.getRam().getCapacity() / (0.5 * vm.getHost().getBw().getCapacity());
+        }
+        // Conservative screening allowance per copy, not measured transfer energy.
+        double benefit = Math.max(0, -score / 300) * seconds * 175;
+        double allowance = copySeconds * 250;
+        System.out.printf("PAYBACK time=%s history=%d seconds=%s benefit=%s allowance=%s accept=%s%n",
+            now, history.size(), seconds, benefit, allowance, benefit > allowance);
+        return benefit > allowance;
+    }
+
     private static boolean planByPoweredTime(VmAllocationPolicyMigrationAbstract policy, Set<Host> overloaded,
                                              Map<Vm, Host> existing) {
+        boolean payback = Boolean.getBoolean("coe619.payback");
+        if (payback) observePower(policy);
         Map<Vm, Host> best = new LinkedHashMap<>(existing);
         boolean found = planInternal(policy,overloaded,best,Host.NULL,false);
         if (!found) return false;
@@ -281,6 +324,8 @@ public final class UnderloadReservationPlanner {
             "POWERED_PLAN_CHOICE time=%s candidates=%d baseline=%d selected=%d%n",
             policy.getDatacenter().getSimulation().clock(),evaluated,baseline,bestScore);
         if (lowCost) System.out.printf("TRANSFER_TIE updates=%d%n", tieChanges);
+        if (payback && !paysBack(existing, best, bestScore, policy.getDatacenter().getSimulation().clock()))
+            return found;
         existing.putAll(best);
         return true;
     }

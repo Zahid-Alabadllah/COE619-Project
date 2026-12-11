@@ -293,3 +293,20 @@ On March 25 the new rule protected CPU work but kept servers running for 79.5 ex
 Both planners used the same five-minute forecast and the 16 highest average CPU traces on each day for 24 hours. These days were new to this policy comparison. The experimental rule estimates the work lost while copying each VM as its CPU demand times copy duration times the simulated 10% penalty. We chose a budget equivalent to copying one 2 GiB VM using half a server. Equal VM memory and link speeds make this a 50% source demand cutoff here. The planner still ranks plans by expected powered time. This is our own simplified test inspired by VDC Planner. It does not measure network energy directly.
 
 All 12 simulations passed the power, placement and CPU work checks. Run python -B scripts/research/summarize_transfer_budget.py to reproduce the comparison from the archived logs in online_holdout_20110325 and online_holdout_20110403. Evidence is in results/predictor_investigation/evacuation_cost_study.
+
+## 2026-12-11 | Should we move VMs based on expected shutdown time?
+
+Keep the four-VM rule. On both days with meaningful energy savings, the new rule delivered less CPU work. These are four previously studied PlanetLab days.
+
+| Recording | Energy change | Server-minutes saved | CPU work missed, four-VM to new | Moves |
+| --- | ---: | ---: | ---: | ---: |
+| March 25 | 1.229% less | 84.62 | 0.017007% to 0.018706% | 294 to 423 |
+| April 3 | 0.001% less | 0.11 | 0.002173% to 0.001743% | 18 to 8 |
+| April 11 | 2.103% more | -144.62 | 0.022679% to 0.020524% | 387 to 402 |
+| April 12 | 0.692% less | 44.56 | 0.015815% to 0.018292% | 293 to 380 |
+
+The experimental planner replaces the four-VM limit with a check on the selected plan. It estimates typical off time using the lower median of up to ten recent completed shutdowns across all servers, capped at five minutes or the time remaining. It starts at five minutes. April 3 had no completed shutdown intervals and rejected all three optional plans.
+
+The planner estimates savings at 175 W per net server switched off and allows 250 W per VM during copying as a conservative screening assumption. The simulation reports server energy only. Transfer electricity was not measured separately. Both planners use the same five-minute CPU predictor. CPU performance here means the share of requested processing left undone.
+
+Run python -B scripts/research/summarize_payback.py to verify the history and rebuild results/predictor_investigation/evacuation_cost_study/payback.json. Use -Payback in place of -MaxEvacuationVms 4 to repeat the simulations with fresh labels. All 12 new policy runs passed the simulator checks.
