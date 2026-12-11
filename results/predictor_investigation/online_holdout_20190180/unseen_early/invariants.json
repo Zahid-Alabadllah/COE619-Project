@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "policy_runs": 3,
+  "counts": {
+    "power": 3,
+    "history": 3,
+    "placement": 3,
+    "continuous_work": 3
+  }
+}

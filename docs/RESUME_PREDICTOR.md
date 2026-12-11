@@ -455,3 +455,20 @@ Keep the four-VM rule. On 48 new VMs from the next day, the unchanged adaptive r
 | 75–85% | 22.400 → 22.252 | 94 → 42 | 0.003520% → 0.002826% |
 
 Each row goes from four-VM to adaptive. Group 1 kept servers on for 125 extra server-minutes, outweighing the other two groups' savings. In Group 2, less copying saved about 13,898 million instructions but other missed work rose by 44,990 million. Check when demand exceeded server capacity before revising the rule. Evidence is in results/predictor_investigation/azure_day2.
+
+## 2026-12-11 | Why the two groups regressed
+
+Group 1 had four VMs left on server 1 at minute 55. The baseline moved them all. The adaptive rule capped the move at three and the first empty server appeared at minute 315. Across all servers this cost 125 extra powered minutes.
+
+Group 2 had more simultaneous CPU demand than its servers could deliver. At about minute 370, the busiest server needed 10,939 units per second with 8,000 available. Integrating excess demand explains the extra 44,990 million instructions missed outside copying. Copying itself cost less.
+
+The revised experiment favors the eligible destination with the most forecast spare CPU. It allows four VMs until the first shutdown plan, then limits moves to three when demand fits on two average servers.
+
+| Day 2 | Energy saved vs four-VM | Moves | Requested work missed |
+|---|---:|---:|---:|
+| Group 1 | 0.54% | 83 → 75 | 0.004739% → 0.006027% |
+| Group 2 | 0.46% | 145 → 89 | 0.008014% → 0.007037% |
+| Group 3 | 0.66% | 94 → 44 | 0.003520% → 0.003119% |
+| Combined | 0.56% | 322 → 208 | 0.005288% → 0.005142% |
+
+Total energy fell from 57.544 to 57.220 kWh. Against the previous adaptive version (57.672 kWh, 206 moves), this took two more moves. Group 1 missed more work because of higher peak demand on individual servers. Keep the four-VM default. These groups have now been used for development.

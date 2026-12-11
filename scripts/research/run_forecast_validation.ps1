@@ -25,6 +25,8 @@ param(
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
     [switch]$BatchBuffer,
     [switch]$AdaptiveBatch,
+    [switch]$FirstShutdown,
+    [switch]$GuardLargeBatch,
     [switch]$SpreadForecast,
     [switch]$TriggerMargin,
     [switch]$WaitForPlan,
@@ -111,6 +113,14 @@ try {
     if ($AdaptiveBatch) {
         if (!$WaitForPlan -or $TriggerMargin -or $SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'Adaptive batch requires the delayed four-VM setup' }
         $properties += ' -Dcoe619.adaptiveBatch=true'
+    }
+    if ($FirstShutdown) {
+        if (!$SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'First shutdown requires four-VM forecast spreading' }
+        $properties += ' -Dcoe619.firstShutdown=true'
+    }
+    if ($GuardLargeBatch) {
+        if (!$SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'Large batch guard requires four-VM forecast spreading' }
+        $properties += ' -Dcoe619.guardLargeBatch=true'
     }
     if ($SpreadForecast) {
         if (!$WaitForPlan) { throw 'Forecast spreading requires WaitForPlan' }

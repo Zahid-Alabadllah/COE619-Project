@@ -405,7 +405,9 @@ public final class UnderloadReservationPlanner {
         List<Host> hosts = new ArrayList<>(policy.getDatacenter().getHostList());
         hosts.sort(Comparator.comparingLong(Host::getId));
         // Use a smaller batch when total current demand fits on two typical hosts.
-        boolean smallBatch = Boolean.getBoolean("coe619.adaptiveBatch") && !hosts.isEmpty()
+        boolean smallBatch = (Boolean.getBoolean("coe619.adaptiveBatch")
+            || (Boolean.getBoolean("coe619.firstShutdown") && policy instanceof ResearchRiskPolicy risk && risk.hasShutdownPlan()))
+            && !hosts.isEmpty()
             && hosts.stream().flatMap(h -> h.getVmList().stream()).distinct()
                 .mapToDouble(UnderloadReservationPlanner::demand).sum()
                 <= 2 * (Boolean.getBoolean("coe619.batchBuffer") ? 0.95 : 1.0) * hosts.stream().mapToDouble(Host::getTotalMipsCapacity).average().orElse(0);
@@ -521,6 +523,9 @@ public final class UnderloadReservationPlanner {
                         cost=-load/capacity;
                         if (smallBatch || Boolean.getBoolean("coe619.spreadForecast")) {
                             cost = groupRiskForecast(target, group) / capacity;
+                            // Large optional transfers must also fit the forecast admission limit.
+                            if (Boolean.getBoolean("coe619.guardLargeBatch") && candidates.size() == 4
+                                && cost > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) continue;
                         }
                         if (ranking.equals("forecast_uptime")) {
                             double projected = groupRiskForecast(target,group)/capacity;

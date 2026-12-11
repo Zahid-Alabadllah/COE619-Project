@@ -11,6 +11,7 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private long predictions,triggers;
     private boolean shutdownPlanned;
 
+    boolean hasShutdownPlan() { return shutdownPlanned; }
     void recordShutdownPlan() {
         shutdownPlanned = true;
     }
