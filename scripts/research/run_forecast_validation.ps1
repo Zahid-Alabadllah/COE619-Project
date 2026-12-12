@@ -30,6 +30,7 @@ param(
     [switch]$FourthActiveOnly,
     [switch]$PreferActiveRelief,
     [switch]$PhysicalFourthForecast,
+    [switch]$FifthHeadroom,
     [switch]$ForecastFifth,
     [switch]$SafeFourth,
     [switch]$EarnedRelief,
@@ -147,6 +148,10 @@ try {
     if ($PhysicalFourthForecast) {
         if (!$SafeFourth) { throw 'Physical forecast limit requires SafeFourth' }
         $properties += ' -Dcoe619.physicalFourthForecast=true'
+    }
+    if ($FifthHeadroom) {
+        if (!$ForecastFifth) { throw 'Five-VM headroom requires ForecastFifth' }
+        $properties += ' -Dcoe619.fifthHeadroom=true'
     }
     if ($ForecastFifth) {
         if (!$SafeFourth -or !$CheckReserve -or $PhysicalFourthForecast) { throw 'Forecast fifth VM requires the CPU and reserve checks' }

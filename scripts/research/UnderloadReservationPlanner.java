@@ -518,7 +518,10 @@ public final class UnderloadReservationPlanner {
                             admittedCpu = projected;
                         }
                     }
-                    if (admittedCpu / capacity > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) continue;
+                    double cpuLimit = ConsolidationExperiment.resolvedUpperThreshold(policy,target);
+                    if (policy instanceof ResearchRiskPolicy && candidates.size() == 5
+                        && Boolean.getBoolean("coe619.fifthHeadroom")) cpuLimit = Math.min(cpuLimit, 0.90);
+                    if (admittedCpu / capacity > cpuLimit) continue;
                     if(!futureFits(policy,target,room.members,vm,true))continue;
                     double powerFraction=(room.allocatedCpu+(Boolean.getBoolean("coe619.fluidCpu")?demand(vm):cpu))/capacity;
                     if(powerFraction>1+1e-9)throw new IllegalStateException("Prospective power exceeds physical CPU: "+powerFraction
@@ -541,7 +544,7 @@ public final class UnderloadReservationPlanner {
                             if (((Boolean.getBoolean("coe619.guardLargeBatch") || (smallBatch && Boolean.getBoolean("coe619.safeFourth"))) && candidates.size() == 4
                                 || (Boolean.getBoolean("coe619.forecastFifth") && candidates.size() == 5))
                                 && cost > (Boolean.getBoolean("coe619.physicalFourthForecast") ? 1.0
-                                    : ConsolidationExperiment.resolvedUpperThreshold(policy,target))) continue;
+                                    : cpuLimit)) continue;
                         }
                         if (ranking.equals("forecast_uptime")) {
                             double projected = groupRiskForecast(target,group)/capacity;

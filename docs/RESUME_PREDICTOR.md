@@ -569,3 +569,15 @@ The simulator experiment let five-VM moves compete with existing plans when the 
 | Heavy | 23.651 → 22.495 | 318 → 152 | 0.012853% → 0.008271% |
 
 All nine simulations passed the power, placement and continuous CPU checks. The candidate saved energy and reduced migrations in every group. Missed CPU work increased in the light and middle groups. In the light group, direct copying costs fell by about 16,759 million instructions, but remaining missed work rose by about 36,712 million. Fresh validation depends on meeting the CPU target.
+
+## 2026-12-12 | Extra CPU headroom for five-VM moves
+
+For optional five-VM evacuations only, the experimental rule lowered the current and five-minute destination CPU limits from 95% to 90%. The four-VM baseline comparison on the three development groups follows.
+
+| Group | Baseline to candidate energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.61925 to 15.34164 | 201 to 178 | 0.0191927% to 0.0203864% |
+| Middle | 18.91928 to 18.81639 | 252 to 187 | 0.0156136% to 0.0123966% |
+| Heavy | 23.65115 to 22.12944 | 318 to 143 | 0.0128530% to 0.0089439% |
+
+Light-group direct copying loss fell by about 14,256 million instructions against the four-VM baseline. Other missed work rose by about 30,547 million instructions, outweighing that gain. Against the previous five-VM rule, the extra margin reduced this other loss by about 6,165 million instructions but also made nine extra moves and used 0.058 kWh more. All nine simulations passed the accounting checks and matched the reactive controls. The light group still missed the CPU target, so fresh validation was deferred.
