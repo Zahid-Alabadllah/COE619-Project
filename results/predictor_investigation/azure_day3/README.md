@@ -93,3 +93,21 @@ The four-VM baseline first emptied a server at minute 480 after the minute-460 o
 The new test kept 5% spare CPU for current demand and allowed forecast demand up to the physical limit on optional four-VM moves. The three Azure groups matched the five-minute CPU policy exactly on energy, migrations, CPU work and reconstructed vacancy periods. The light group still used 16.216 kWh and made 135 migrations, with 0.016148% of CPU work missed. Energy remained 3.82% above the four-VM baseline. All nine simulations passed the power, placement and work checks. The forecast replay and reactive controls matched. This candidate missed the energy target for fresh validation.
 
 [Full comparison](physical4_comparison.json). Rebuild with python -B scripts/research/audit_azure_physical4.py.
+
+## 2026-12-12 | Post-burst placement and guarded five-VM moves
+
+The light Azure group's five-minute rule first had a feasible complete evacuation at minute 520 on the recorded placement, and it moved then. From minutes 460 to 575 the forecast rule accrued 380 occupied server-minutes against 415 for the four-VM baseline. This window therefore favored the forecast rule on occupancy. Across the day it accrued 205 more occupied server-minutes. Actual powered time was 204.5 server-minutes higher, according to the energy ledger.
+
+Hours 10–12 and 13–16 accounted for 255 extra occupied server-minutes before offsets elsewhere. The forecast rule usually had six, five and five VMs on three servers there. The four-VM limit prevented complete evacuations. On the exact five-minute snapshots in those hours, a five-VM evacuation passed current and forecast CPU checks at 54 points. At 53 points some five-VM placement fit the current and actual next reading. The feasible assignments can differ between the forecast and actual readings. The recorded forecasts were replayed from causal trace prefixes and checked against logged values when present. Snapshot feasibility uses the configured per-VM resource limits and cannot prove live transfer feasibility or savings.
+
+The simulator experiment let five-VM moves compete with existing plans when the destination fit current demand and the five-minute forecast and the chosen plan predicted a net shutdown. Existing large-move eligibility checks still applied.
+
+| Group | Energy baseline → five VMs (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.619 → 15.283 | 201 → 169 | 0.019193% → 0.020655% |
+| Middle | 18.919 → 18.481 | 252 → 212 | 0.015614% → 0.015642% |
+| Heavy | 23.651 → 22.495 | 318 → 152 | 0.012853% → 0.008271% |
+
+All nine simulations passed the power, placement and continuous CPU checks. The candidate saved energy and reduced migrations in every group. Missed CPU work increased in the light and middle groups. In the light group, direct copying costs fell by about 16,759 million instructions, but remaining missed work rose by about 36,712 million. Fresh validation depends on meeting the CPU target.
+
+[Placement audit](post_burst_placement.json) and [simulator comparison](forecast5_comparison.json). Rebuild with python -B scripts/research/audit_azure_post_burst.py and python -B scripts/research/audit_azure_forecast5.py.

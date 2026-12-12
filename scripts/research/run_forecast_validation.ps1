@@ -30,6 +30,7 @@ param(
     [switch]$FourthActiveOnly,
     [switch]$PreferActiveRelief,
     [switch]$PhysicalFourthForecast,
+    [switch]$ForecastFifth,
     [switch]$SafeFourth,
     [switch]$EarnedRelief,
     [switch]$SettledRelief,
@@ -146,6 +147,10 @@ try {
     if ($PhysicalFourthForecast) {
         if (!$SafeFourth) { throw 'Physical forecast limit requires SafeFourth' }
         $properties += ' -Dcoe619.physicalFourthForecast=true'
+    }
+    if ($ForecastFifth) {
+        if (!$SafeFourth -or !$CheckReserve -or $PhysicalFourthForecast) { throw 'Forecast fifth VM requires the CPU and reserve checks' }
+        $properties += ' -Dcoe619.forecastFifth=true'
     }
     if ($SafeFourth) {
         if (!$FirstShutdown -or !$SpreadForecast) { throw 'Safe fourth VM requires first shutdown and forecast spreading' }

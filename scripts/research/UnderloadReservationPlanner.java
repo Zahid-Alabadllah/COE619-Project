@@ -358,7 +358,7 @@ public final class UnderloadReservationPlanner {
             for (Vm vm : best.keySet()) {
                 if (!existing.containsKey(vm)) departures.merge(vm.getHost(), 1, Integer::sum);
             }
-            boolean fourVmBatch = departures.containsValue(4);
+            boolean fourVmBatch = (departures.containsValue(4) || (Boolean.getBoolean("coe619.forecastFifth") && departures.containsValue(5)));
             boolean skip = fourVmBatch && (bestScore >= 0
                 || (Boolean.getBoolean("coe619.twoIntervals") && !hasTwoIntervalsOfDowntime())
                 || (Boolean.getBoolean("coe619.fourthPayback")
@@ -453,7 +453,7 @@ public final class UnderloadReservationPlanner {
             if (candidates.size() != source.getVmList().size()) continue;
             // Restrict optional evacuations only. Overload relief is already staged.
             if (policy instanceof ResearchRiskPolicy
-                && candidates.size() > (smallBatch && !Boolean.getBoolean("coe619.safeFourth") ? 3 : Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE))) continue;
+                && candidates.size() > (Boolean.getBoolean("coe619.forecastFifth") ? 5 : (smallBatch && !Boolean.getBoolean("coe619.safeFourth") ? 3 : Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE)))) continue;
             if (policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.transferBudget")) {
                 // Equal link speeds and simultaneous copies. Budget half a host's
                 // demand for one 2 GiB transfer at the scheduler's 10% penalty.
@@ -538,7 +538,8 @@ public final class UnderloadReservationPlanner {
                         if (smallBatch || Boolean.getBoolean("coe619.spreadForecast")) {
                             cost = groupRiskForecast(target, group) / capacity;
                             // Large optional transfers must also fit the forecast admission limit.
-                            if ((Boolean.getBoolean("coe619.guardLargeBatch") || (smallBatch && Boolean.getBoolean("coe619.safeFourth"))) && candidates.size() == 4
+                            if (((Boolean.getBoolean("coe619.guardLargeBatch") || (smallBatch && Boolean.getBoolean("coe619.safeFourth"))) && candidates.size() == 4
+                                || (Boolean.getBoolean("coe619.forecastFifth") && candidates.size() == 5))
                                 && cost > (Boolean.getBoolean("coe619.physicalFourthForecast") ? 1.0
                                     : ConsolidationExperiment.resolvedUpperThreshold(policy,target))) continue;
                         }
