@@ -441,7 +441,7 @@ public final class UnderloadReservationPlanner {
             if (candidates.size() != source.getVmList().size()) continue;
             // Restrict optional evacuations only. Overload relief is already staged.
             if (policy instanceof ResearchRiskPolicy
-                && candidates.size() > (smallBatch ? 3 : Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE))) continue;
+                && candidates.size() > (smallBatch && !Boolean.getBoolean("coe619.safeFourth") ? 3 : Integer.getInteger("coe619.maxEvacuationVms", Integer.MAX_VALUE))) continue;
             if (policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.transferBudget")) {
                 // Equal link speeds and simultaneous copies. Budget half a host's
                 // demand for one 2 GiB transfer at the scheduler's 10% penalty.
@@ -524,7 +524,7 @@ public final class UnderloadReservationPlanner {
                         if (smallBatch || Boolean.getBoolean("coe619.spreadForecast")) {
                             cost = groupRiskForecast(target, group) / capacity;
                             // Large optional transfers must also fit the forecast admission limit.
-                            if (Boolean.getBoolean("coe619.guardLargeBatch") && candidates.size() == 4
+                            if ((Boolean.getBoolean("coe619.guardLargeBatch") || (smallBatch && Boolean.getBoolean("coe619.safeFourth"))) && candidates.size() == 4
                                 && cost > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) continue;
                         }
                         if (ranking.equals("forecast_uptime")) {

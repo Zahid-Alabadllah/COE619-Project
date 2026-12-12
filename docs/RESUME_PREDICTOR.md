@@ -491,3 +491,17 @@ Frozen commit 74da771 preceded the day-three comparison. From Azure 2019 seconds
 Total energy was 58.190 → 57.468 kWh. Combined CPU loss is weighted by requested work. The lightest fresh group kept servers powered for 6.15 extra server-hours and completed 17 empty-server moves versus 35. Fewer moves helped CPU work, but the rule left more servers running. Keep the four-VM default. This comparison measures the combined policy.
 
 All 81 development simulations and 18 fresh simulations passed power, placement and continuous work checks. Forecast replay matched. Fresh reactive controls matched across arms. Evidence is in results/predictor_investigation/azure_day3.
+
+## 2026-12-12 | Five-minute check for four-VM shutdowns
+
+In the lightest Azure group, the four-VM baseline emptied servers 35 times, including 13 moves of four VMs. The 50-minute policy emptied servers 17 times, including three moves of four VMs. For example, the baseline emptied server 1 around minute 250 for about 100 minutes. The 50-minute policy followed a different placement path and had no four-VM evacuation until minute 520. These are observed occupancy changes. The energy ledger measures actual powered time.
+
+The experimental rule permits a four-VM evacuation when the three-VM cap would apply, provided each destination passes both the existing current CPU limit and the five-minute CPU forecast check at the same limit. Other planner checks still apply.
+
+| Lightest group | Energy (kWh) | Migrations | CPU work missed | Powered server hours |
+|---|---:|---:|---:|---:|
+| Four-VM baseline | 15.619 | 201 | 0.019193% | 68.95 |
+| 50-minute rule | 16.696 | 80 | 0.008681% | 75.10 |
+| Five-minute check | 16.216 | 135 | 0.016148% | 72.36 |
+
+The check recovered 2.74 powered server-hours and 0.480 kWh compared with the 50-minute rule. It still used 3.82% more energy than the four-VM baseline and gave back some migration and CPU gains. The middle group used 18.670 kWh with 188 moves and 0.013657% missed CPU work. The heaviest group matched the 50-minute rule. All nine additional simulations passed the power, placement, and work checks. Forecast replay matched. The lightest group missed the adoption target, so there was no fresh holdout run.
