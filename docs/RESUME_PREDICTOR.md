@@ -581,3 +581,21 @@ For optional five-VM evacuations only, the experimental rule lowered the current
 | Heavy | 23.65115 to 22.12944 | 318 to 143 | 0.0128530% to 0.0089439% |
 
 Light-group direct copying loss fell by about 14,256 million instructions against the four-VM baseline. Other missed work rose by about 30,547 million instructions, outweighing that gain. Against the previous five-VM rule, the extra margin reduced this other loss by about 6,165 million instructions but also made nine extra moves and used 0.058 kWh more. All nine simulations passed the accounting checks and matched the reactive controls. The light group still missed the CPU target, so fresh validation was deferred.
+
+## 2026-12-13 | Forecast warning before overload
+
+The light group with the 10% five-VM margin spent 170.6 server-seconds above CPU capacity versus 118.0 for the four-VM baseline. Integrating demand above capacity explains approximately 212,767 million instructions of lost work versus 182,224. The largest new spike came at minute 570, 40 minutes after a five-VM evacuation. One host requested 14,136 MIPS with 8,000 available. This event occurred long after the migration completed.
+
+The experimental rule keeps the existing emergency trigger and admits an earlier warning when a server is already above 95% CPU and forecasts exceed physical CPU capacity five minutes later. It checks only hosts without a transfer when applying that warning. The 10% destination margin stays in force for optional five-VM moves.
+
+| Azure group | Energy saved | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 1.22% | 201 to 142 | 0.019193% to 0.016109% |
+| Middle | 0.70% | 252 to 194 | 0.015614% to 0.012685% |
+| Heavy | 6.43% | 318 to 143 | 0.012853% to 0.008944% |
+
+In the light group, overload-related loss fell to 167,133 million instructions and copying loss fell from 79,689 to 52,701 million instructions versus the four-VM baseline. The rule passed in all three Azure development groups.
+
+Frozen policy commit 033d889 preceded the fresh comparison. The new Bitbrains groups contained 16 complete VM traces each from July 9, August 18 and September 16, 2013. Selection used highest mean demand among eligible traces after excluding IDs found in prior provenance and archived traces. Hashes were checked against prior archived workloads. The natural traces averaged 2.61% to 5.94% CPU. Both policies used identical energy, made zero moves and missed zero CPU work on all three. A separate stress test added 50 percentage points, capped at 100%, to the same recordings. Both policies tied on all three measures there as well, with 7, 5 and 3 moves. This round shows an Azure development win and ties on the fresh provider. Fresh validation under stronger dynamic CPU demand remains open.
+
+All 45 policy runs in this round passed power, placement and CPU work checks. The reactive controls matched across arms and logged forecast replay matched.

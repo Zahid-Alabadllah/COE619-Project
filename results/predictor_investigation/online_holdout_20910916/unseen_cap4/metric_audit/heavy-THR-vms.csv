@@ -1,0 +1,17 @@
+vm,trace,capacity_mips,job_start,job_finish,job_status,last_vm_start,vm_stop,vm_execution_seconds,completed_transfer_seconds,pending_transfer_seconds,observed_end,finished_work_mi,legacy_denominator_mi,job_length_mi,progress_mi
+0,"results\predictor_investigation\online_holdout_20910916\traces\rnd_440.txt",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,111393478
+1,"results\predictor_investigation\online_holdout_20910916\traces\rnd_422.txt",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,106715182
+2,"results\predictor_investigation\online_holdout_20910916\traces\rnd_401.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,89879864
+3,"results\predictor_investigation\online_holdout_20910916\traces\rnd_419.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,89171342
+4,"results\predictor_investigation\online_holdout_20910916\traces\rnd_497.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,88415792
+5,"results\predictor_investigation\online_holdout_20910916\traces\rnd_496.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,88226188
+6,"results\predictor_investigation\online_holdout_20910916\traces\rnd_404.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,88136808
+7,"results\predictor_investigation\online_holdout_20910916\traces\rnd_405.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,88111810
+8,"results\predictor_investigation\online_holdout_20910916\traces\rnd_489.txt",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,88034338
+9,"results\predictor_investigation\online_holdout_20910916\traces\rnd_435.txt",2000.0,0.1,-1.0,INEXEC,3.4768000000000003,3.4768000000000003,0.0,3.2768,0.0,86400.0,0.0,0.0,2000000000,88012530
+10,"results\predictor_investigation\online_holdout_20910916\traces\rnd_448.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,87995340
+11,"results\predictor_investigation\online_holdout_20910916\traces\rnd_403.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,87988872
+12,"results\predictor_investigation\online_holdout_20910916\traces\rnd_449.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,87984836
+13,"results\predictor_investigation\online_holdout_20910916\traces\rnd_442.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,87984432
+14,"results\predictor_investigation\online_holdout_20910916\traces\rnd_446.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,87983626
+15,"results\predictor_investigation\online_holdout_20910916\traces\rnd_437.txt",2000.0,0.1,-1.0,INEXEC,0.0,-1.0,86400.0,0.0,0.0,86400.0,0.0,1.728E8,2000000000,87982434

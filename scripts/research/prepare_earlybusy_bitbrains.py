@@ -52,7 +52,7 @@ with zipfile.ZipFile(archive) as source:
                 pool[day].append((sum(values)/288,vm,values,name,hashlib.sha256(raw).hexdigest()))
         groups = {d:sorted(group,key=lambda x:(-x[0],x[1]))[:16] for d,group in pool.items() if len(group)>=16}
         day = min(groups,key=lambda d:(-sum(x[0] for x in groups[d]),d))
-        label = str(int(day) + 100000000)
+        label = "2090" + day[4:]
         days.append(label)
         folder = results / f"online_holdout_{label}"
         (folder/"traces").mkdir(parents=True)
@@ -71,7 +71,7 @@ with zipfile.ZipFile(archive) as source:
             (folder/"manifests"/(case+".txt")).write_text("\n".join(paths)+"\n")
         meta = dict(kind="rnd_shutdown_validation", day=day, archive_sha256=digest,
                     source="https://atlarge-research.com/gwa-traces/gwa_t_12_rnd.zip",
-                    first_vm=first,last_vm=first+99,chosen_file_sha256=selected,per_file_sha256=hashes,
+                    registry_key=label, first_vm=first,last_vm=first+99,chosen_file_sha256=selected,per_file_sha256=hashes,
                     selection="Highest total mean of top 16 complete VMs across eligible UTC days. Only heavy slot is run. Unscaled.")
         (folder/"provenance.json").write_text(json.dumps(meta,indent=2)+"\n")
         print(day,round(sum(x[0] for x in groups[day])/16,2))
