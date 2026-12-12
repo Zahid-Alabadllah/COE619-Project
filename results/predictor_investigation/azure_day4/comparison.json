@@ -1,0 +1,658 @@
+{
+  "20190350": {
+    "cap4": {
+      "energy_kwh": 15.486825116666667,
+      "powered_host_hours": 68.43293956115582,
+      "base_energy_kwh": 11.975764423202268,
+      "work_energy_kwh": 3.511060693464398,
+      "emptied_source_events": 18,
+      "occupied_host_hours": 68.41570083333333,
+      "migrations": 99,
+      "cpu_work_loss_percent": 0.004796124559,
+      "post_migration_empty_hours": 27.499089722222223,
+      "direct_copy_mi": 33949.33763559013,
+      "remaining_loss_mi": 30717.384029077002,
+      "by_batch_size": {
+        "1": {
+          "batches": 31,
+          "all_residents": 7,
+          "copy_mi": 17799.049192101465
+        },
+        "2": {
+          "batches": 8,
+          "all_residents": 1,
+          "copy_mi": 3869.4602847015753
+        },
+        "3": {
+          "batches": 8,
+          "all_residents": 3,
+          "copy_mi": 5473.535807288257
+        },
+        "4": {
+          "batches": 7,
+          "all_residents": 7,
+          "copy_mi": 6807.292351498814
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 7,
+          "copy_mi": 3449.575188150416
+        },
+        "1": {
+          "count": 4,
+          "copy_mi": 1340.5741746982294
+        },
+        "2": {
+          "count": 7,
+          "copy_mi": 3759.061886143001
+        },
+        "3": {
+          "count": 7,
+          "copy_mi": 2096.4126589824064
+        },
+        "4": {
+          "count": 4,
+          "copy_mi": 1914.635376768709
+        },
+        "5": {
+          "count": 10,
+          "copy_mi": 2655.4074542793114
+        },
+        "6": {
+          "count": 10,
+          "copy_mi": 3160.2965700952573
+        },
+        "7": {
+          "count": 7,
+          "copy_mi": 3097.975024341456
+        },
+        "8": {
+          "count": 11,
+          "copy_mi": 3347.912998479564
+        },
+        "9": {
+          "count": 9,
+          "copy_mi": 2468.9036254535035
+        },
+        "10": {
+          "count": 9,
+          "copy_mi": 2750.762501023836
+        },
+        "11": {
+          "count": 6,
+          "copy_mi": 2511.1121023135875
+        },
+        "12": {
+          "count": 2,
+          "copy_mi": 315.2058956670542
+        },
+        "13": {
+          "count": 2,
+          "copy_mi": 279.03510489025115
+        },
+        "14": {
+          "count": 2,
+          "copy_mi": 551.8296023572309
+        },
+        "15": {
+          "count": 2,
+          "copy_mi": 250.63747194630065
+        }
+      },
+      "offered_mi": 1348311973.0119936,
+      "missed_mi": 64666.72166466713,
+      "during_transfer_mi": 41817.14744627516,
+      "outside_transfer_mi": 22849.57421878937,
+      "repeats": 4,
+      "repeat_loss_mi": 2459.4601610929653
+    },
+    "earlybusy": {
+      "energy_kwh": 15.355081661111111,
+      "powered_host_hours": 67.68020889192293,
+      "base_energy_kwh": 11.844036556086513,
+      "work_energy_kwh": 3.5110451050245963,
+      "emptied_source_events": 15,
+      "occupied_host_hours": 67.66661111111111,
+      "migrations": 77,
+      "cpu_work_loss_percent": 0.005240084191,
+      "post_migration_empty_hours": 28.248179444444443,
+      "direct_copy_mi": 28661.450855149422,
+      "remaining_loss_mi": 41991.23169313511,
+      "by_batch_size": {
+        "1": {
+          "batches": 44,
+          "all_residents": 6,
+          "copy_mi": 20194.909146594277
+        },
+        "2": {
+          "batches": 5,
+          "all_residents": 3,
+          "copy_mi": 2471.0962907335197
+        },
+        "3": {
+          "batches": 5,
+          "all_residents": 4,
+          "copy_mi": 4124.533113258658
+        },
+        "4": {
+          "batches": 2,
+          "all_residents": 2,
+          "copy_mi": 1870.9123045629551
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 5,
+          "copy_mi": 1897.5323731522715
+        },
+        "1": {
+          "count": 6,
+          "copy_mi": 2368.7428854123236
+        },
+        "2": {
+          "count": 4,
+          "copy_mi": 1359.2192011384184
+        },
+        "3": {
+          "count": 4,
+          "copy_mi": 1390.563926385139
+        },
+        "4": {
+          "count": 4,
+          "copy_mi": 1349.77012713694
+        },
+        "5": {
+          "count": 9,
+          "copy_mi": 2761.419292565119
+        },
+        "6": {
+          "count": 5,
+          "copy_mi": 2207.4533567963285
+        },
+        "7": {
+          "count": 3,
+          "copy_mi": 1364.2155178814755
+        },
+        "8": {
+          "count": 6,
+          "copy_mi": 1884.8550568617156
+        },
+        "9": {
+          "count": 6,
+          "copy_mi": 1926.736935561866
+        },
+        "10": {
+          "count": 6,
+          "copy_mi": 2711.902411326469
+        },
+        "11": {
+          "count": 5,
+          "copy_mi": 2406.617419186818
+        },
+        "12": {
+          "count": 3,
+          "copy_mi": 1351.696537771605
+        },
+        "13": {
+          "count": 3,
+          "copy_mi": 471.8332025280032
+        },
+        "14": {
+          "count": 4,
+          "copy_mi": 1685.2713656370343
+        },
+        "15": {
+          "count": 4,
+          "copy_mi": 1523.6212458078878
+        }
+      },
+      "offered_mi": 1348311973.0119934,
+      "missed_mi": 70652.68254828453,
+      "during_transfer_mi": 36844.9335398967,
+      "outside_transfer_mi": 33807.74900813441,
+      "repeats": 1,
+      "repeat_loss_mi": 642.085749740848
+    },
+    "energy_saved_pct": 0.850680850097385
+  },
+  "20190365": {
+    "cap4": {
+      "energy_kwh": 19.439302994444446,
+      "powered_host_hours": 84.10964644004336,
+      "base_energy_kwh": 14.719188127007587,
+      "work_energy_kwh": 4.720114867436858,
+      "emptied_source_events": 28,
+      "occupied_host_hours": 84.08330555555557,
+      "migrations": 177,
+      "cpu_work_loss_percent": 0.008223394965,
+      "post_migration_empty_hours": 25.747241388888888,
+      "direct_copy_mi": 86566.56616501047,
+      "remaining_loss_mi": 62496.70822449491,
+      "by_batch_size": {
+        "1": {
+          "batches": 90,
+          "all_residents": 10,
+          "copy_mi": 51161.99111394034
+        },
+        "2": {
+          "batches": 13,
+          "all_residents": 4,
+          "copy_mi": 9987.700845058458
+        },
+        "3": {
+          "batches": 7,
+          "all_residents": 5,
+          "copy_mi": 7164.004888049215
+        },
+        "4": {
+          "batches": 10,
+          "all_residents": 9,
+          "copy_mi": 18252.869317962428
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 10,
+          "copy_mi": 4469.496372967147
+        },
+        "1": {
+          "count": 13,
+          "copy_mi": 7167.921038781658
+        },
+        "2": {
+          "count": 11,
+          "copy_mi": 5835.863245769285
+        },
+        "3": {
+          "count": 13,
+          "copy_mi": 6534.644192152909
+        },
+        "4": {
+          "count": 12,
+          "copy_mi": 5461.315219263924
+        },
+        "5": {
+          "count": 10,
+          "copy_mi": 5111.913907027114
+        },
+        "6": {
+          "count": 11,
+          "copy_mi": 5215.149941116286
+        },
+        "7": {
+          "count": 11,
+          "copy_mi": 6351.570103510592
+        },
+        "8": {
+          "count": 12,
+          "copy_mi": 5706.768445284378
+        },
+        "9": {
+          "count": 10,
+          "copy_mi": 4652.679759846624
+        },
+        "10": {
+          "count": 13,
+          "copy_mi": 6678.623471422469
+        },
+        "11": {
+          "count": 12,
+          "copy_mi": 6112.764401376928
+        },
+        "12": {
+          "count": 12,
+          "copy_mi": 5054.695980637606
+        },
+        "13": {
+          "count": 9,
+          "copy_mi": 4433.5967268519935
+        },
+        "14": {
+          "count": 10,
+          "copy_mi": 4537.989255518985
+        },
+        "15": {
+          "count": 8,
+          "copy_mi": 3241.5741034825664
+        }
+      },
+      "offered_mi": 1812673172.370143,
+      "missed_mi": 149063.2743895054,
+      "during_transfer_mi": 103695.23454355072,
+      "outside_transfer_mi": 45368.03984629362,
+      "repeats": 12,
+      "repeat_loss_mi": 6643.348238422174
+    },
+    "earlybusy": {
+      "energy_kwh": 19.177402675,
+      "powered_host_hours": 82.61334289448567,
+      "base_energy_kwh": 14.457335006534993,
+      "work_energy_kwh": 4.720067668465005,
+      "emptied_source_events": 30,
+      "occupied_host_hours": 82.58518166666666,
+      "migrations": 174,
+      "cpu_work_loss_percent": 0.009223266617,
+      "post_migration_empty_hours": 27.24536527777778,
+      "direct_copy_mi": 76086.21599596343,
+      "remaining_loss_mi": 91101.46358424821,
+      "by_batch_size": {
+        "1": {
+          "batches": 81,
+          "all_residents": 11,
+          "copy_mi": 40933.77424302455
+        },
+        "2": {
+          "batches": 9,
+          "all_residents": 2,
+          "copy_mi": 6998.272387052103
+        },
+        "4": {
+          "batches": 15,
+          "all_residents": 14,
+          "copy_mi": 23871.062176907246
+        },
+        "5": {
+          "batches": 3,
+          "all_residents": 3,
+          "copy_mi": 4283.107188979558
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 12,
+          "copy_mi": 6311.181045701514
+        },
+        "1": {
+          "count": 10,
+          "copy_mi": 4108.4280201317015
+        },
+        "2": {
+          "count": 10,
+          "copy_mi": 4972.927702711758
+        },
+        "3": {
+          "count": 8,
+          "copy_mi": 3464.1751104748864
+        },
+        "4": {
+          "count": 9,
+          "copy_mi": 3806.35517141625
+        },
+        "5": {
+          "count": 11,
+          "copy_mi": 4414.043742144543
+        },
+        "6": {
+          "count": 11,
+          "copy_mi": 4665.8205189129285
+        },
+        "7": {
+          "count": 7,
+          "copy_mi": 3738.9119625899375
+        },
+        "8": {
+          "count": 11,
+          "copy_mi": 5770.587364988783
+        },
+        "9": {
+          "count": 13,
+          "copy_mi": 6138.279727891572
+        },
+        "10": {
+          "count": 13,
+          "copy_mi": 4676.197039286672
+        },
+        "11": {
+          "count": 15,
+          "copy_mi": 6475.097429044131
+        },
+        "12": {
+          "count": 15,
+          "copy_mi": 5084.134724680633
+        },
+        "13": {
+          "count": 11,
+          "copy_mi": 5559.638508451397
+        },
+        "14": {
+          "count": 8,
+          "copy_mi": 2892.1926414927807
+        },
+        "15": {
+          "count": 10,
+          "copy_mi": 4008.2452860439794
+        }
+      },
+      "offered_mi": 1812673172.3701425,
+      "missed_mi": 167187.67958021164,
+      "during_transfer_mi": 99305.77102841336,
+      "outside_transfer_mi": 67881.90855157716,
+      "repeats": 9,
+      "repeat_loss_mi": 4467.733391676702
+    },
+    "energy_saved_pct": 1.3472721708144286
+  },
+  "20190380": {
+    "cap4": {
+      "energy_kwh": 24.387892719444448,
+      "powered_host_hours": 105.54906867459107,
+      "base_energy_kwh": 18.471087018053435,
+      "work_energy_kwh": 5.916805701391011,
+      "emptied_source_events": 53,
+      "occupied_host_hours": 105.49906194444445,
+      "migrations": 281,
+      "cpu_work_loss_percent": 0.012378390869999999,
+      "post_migration_empty_hours": 22.080574722222224,
+      "direct_copy_mi": 149281.81621670682,
+      "remaining_loss_mi": 131996.65090537112,
+      "by_batch_size": {
+        "1": {
+          "batches": 105,
+          "all_residents": 11,
+          "copy_mi": 64051.04156727107
+        },
+        "2": {
+          "batches": 11,
+          "all_residents": 6,
+          "copy_mi": 11275.259046858773
+        },
+        "3": {
+          "batches": 14,
+          "all_residents": 11,
+          "copy_mi": 19714.838113657657
+        },
+        "4": {
+          "batches": 28,
+          "all_residents": 25,
+          "copy_mi": 54240.67748891937
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 16,
+          "copy_mi": 7377.784031046253
+        },
+        "1": {
+          "count": 22,
+          "copy_mi": 10976.278529029689
+        },
+        "2": {
+          "count": 20,
+          "copy_mi": 11232.80559335393
+        },
+        "3": {
+          "count": 18,
+          "copy_mi": 9081.503958856107
+        },
+        "4": {
+          "count": 19,
+          "copy_mi": 11347.731937482817
+        },
+        "5": {
+          "count": 17,
+          "copy_mi": 8950.316652217478
+        },
+        "6": {
+          "count": 14,
+          "copy_mi": 7056.018509157089
+        },
+        "7": {
+          "count": 18,
+          "copy_mi": 10078.34328217917
+        },
+        "8": {
+          "count": 19,
+          "copy_mi": 9854.429709194628
+        },
+        "9": {
+          "count": 13,
+          "copy_mi": 6275.609070884142
+        },
+        "10": {
+          "count": 15,
+          "copy_mi": 7333.177120825949
+        },
+        "11": {
+          "count": 12,
+          "copy_mi": 5569.279389031704
+        },
+        "12": {
+          "count": 18,
+          "copy_mi": 10080.79416976896
+        },
+        "13": {
+          "count": 23,
+          "copy_mi": 12998.191593278869
+        },
+        "14": {
+          "count": 19,
+          "copy_mi": 10741.12290314652
+        },
+        "15": {
+          "count": 18,
+          "copy_mi": 10328.429767253534
+        }
+      },
+      "offered_mi": 2272334667.8012705,
+      "missed_mi": 281278.46712207794,
+      "during_transfer_mi": 200414.5359365021,
+      "outside_transfer_mi": 80863.93118656694,
+      "repeats": 19,
+      "repeat_loss_mi": 9928.709319647523
+    },
+    "earlybusy": {
+      "energy_kwh": 21.55183988611111,
+      "powered_host_hours": 89.3414142179955,
+      "base_energy_kwh": 15.634747488149214,
+      "work_energy_kwh": 5.917092397961899,
+      "emptied_source_events": 9,
+      "occupied_host_hours": 89.33145722222221,
+      "migrations": 71,
+      "cpu_work_loss_percent": 0.00753352868,
+      "post_migration_empty_hours": 6.416666666666666,
+      "direct_copy_mi": 23417.580346132534,
+      "remaining_loss_mi": 147769.40355870602,
+      "by_batch_size": {
+        "1": {
+          "batches": 5,
+          "all_residents": 1,
+          "copy_mi": 1236.014624316606
+        },
+        "2": {
+          "batches": 2,
+          "all_residents": 0,
+          "copy_mi": 1624.8234989130842
+        },
+        "3": {
+          "batches": 8,
+          "all_residents": 3,
+          "copy_mi": 7602.463446725029
+        },
+        "4": {
+          "batches": 7,
+          "all_residents": 3,
+          "copy_mi": 9382.945960690206
+        },
+        "5": {
+          "batches": 2,
+          "all_residents": 2,
+          "copy_mi": 3571.332815487613
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 3,
+          "copy_mi": 387.92007713920555
+        },
+        "1": {
+          "count": 8,
+          "copy_mi": 3309.003853436344
+        },
+        "2": {
+          "count": 6,
+          "copy_mi": 3206.482538653708
+        },
+        "3": {
+          "count": 4,
+          "copy_mi": 1084.2159788612003
+        },
+        "4": {
+          "count": 3,
+          "copy_mi": 948.9835753922958
+        },
+        "5": {
+          "count": 4,
+          "copy_mi": 1226.698379218664
+        },
+        "6": {
+          "count": 3,
+          "copy_mi": 690.9710279234079
+        },
+        "7": {
+          "count": 5,
+          "copy_mi": 1224.8255802104704
+        },
+        "8": {
+          "count": 4,
+          "copy_mi": 1278.4930101259074
+        },
+        "9": {
+          "count": 5,
+          "copy_mi": 1485.383973965477
+        },
+        "10": {
+          "count": 5,
+          "copy_mi": 1666.7229349692593
+        },
+        "11": {
+          "count": 4,
+          "copy_mi": 1553.5602944405255
+        },
+        "12": {
+          "count": 5,
+          "copy_mi": 1532.9611357501794
+        },
+        "13": {
+          "count": 4,
+          "copy_mi": 1213.5596824653626
+        },
+        "14": {
+          "count": 5,
+          "copy_mi": 1591.5982764475666
+        },
+        "15": {
+          "count": 3,
+          "copy_mi": 1016.2000271329655
+        }
+      },
+      "offered_mi": 2272334667.8012743,
+      "missed_mi": 171186.98390483856,
+      "during_transfer_mi": 90067.15397653577,
+      "outside_transfer_mi": 81119.82992853658,
+      "repeats": 5,
+      "repeat_loss_mi": 1293.5208606990734
+    },
+    "energy_saved_pct": 11.628937628842994
+  }
+}

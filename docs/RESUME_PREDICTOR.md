@@ -599,3 +599,16 @@ In the light group, overload-related loss fell to 167,133 million instructions a
 Frozen policy commit 033d889 preceded the fresh comparison. The new Bitbrains groups contained 16 complete VM traces each from July 9, August 18 and September 16, 2013. Selection used highest mean demand among eligible traces after excluding IDs found in prior provenance and archived traces. Hashes were checked against prior archived workloads. The natural traces averaged 2.61% to 5.94% CPU. Both policies used identical energy, made zero moves and missed zero CPU work on all three. A separate stress test added 50 percentage points, capped at 100%, to the same recordings. Both policies tied on all three measures there as well, with 7, 5 and 3 moves. This round shows an Azure development win and ties on the fresh provider. Fresh validation under stronger dynamic CPU demand remains open.
 
 All 45 policy runs in this round passed power, placement and CPU work checks. The reactive controls matched across arms and logged forecast replay matched.
+
+## 2026-12-13 | Frozen early warning on a fourth Azure day
+
+Tested the frozen rule from 033d889 on 48 disjoint Azure 2019 VM traces. The window was [259200,345600) seconds with prefixes Y, Z and a through f. Selection used the 16 most variable complete traces within each mean CPU band. The eligible pools contained 479, 121 and 78 VMs. The audit checked 364 prior unique archived trace hashes and 316 prior unique archived names. The settings matched the day-three runs.
+
+| Group | Energy saved | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 0.85% | 99 to 77 | 0.004796% to 0.005240% |
+| Middle | 1.35% | 177 to 174 | 0.008223% to 0.009223% |
+| Heavy | 11.63% | 281 to 71 | 0.012378% to 0.007534% |
+| Combined | 5.45% | 557 to 322 | 0.009111% to 0.007528% |
+
+Combined energy fell from 59.314 to 56.084 kWh. Combined missed work is weighted by offered CPU work. Energy and migrations improved in all groups. CPU delivery improved overall and in the heavy group. Increased loss beyond direct copying outweighed the copying savings in the light and middle groups. The candidate missed the per-group CPU target. All 18 simulations passed placement, power and CPU accounting checks. Reactive controls and forecast replay matched. This holdout is one Azure day and the selection favors variable CPU workloads.
