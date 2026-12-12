@@ -634,3 +634,9 @@ For a server already above 95% CPU, add the largest CPU increase over the last t
 | Heavy | 24.38789 to 23.40665 | 281 to 154 | 0.0123784% to 0.0099138% |
 
 The adaptive margin failed the light group on energy and CPU work, and the middle group on CPU work. Against the frozen early-warning rule it used more energy, made more moves or missed more work in every group. All nine runs passed accounting checks and matched reactive controls. The per-group target for fresh validation was missed.
+
+## Forecast check for overload relief destinations
+
+During overload relief, the experimental planner prefers destinations that pass the existing eligibility checks and are forecast to stay at or below 95% CPU after adding the VM. It uses the existing search when no destination qualifies. This experiment uses the same Azure day-four workloads and the frozen early-warning policy as the control.
+
+The light and heavy groups matched the frozen early-warning policy on energy, migrations and CPU work missed. The middle group used 19.134 versus 19.177 kWh and made 171 versus 174 moves, but missed 0.009985% versus 0.009223% of requested CPU work. Its CPU loss was also above the four-VM baseline of 0.008223%. All nine runs passed the power, placement and CPU accounting checks. The per-group target for fresh validation was missed.

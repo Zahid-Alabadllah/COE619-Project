@@ -10,6 +10,7 @@ report = {}
 flags = {
     "cap4": ((), ()),
     "earlybusy": ((), ()),
+    "reliefdest": (("forecastReliefTarget",), ()),
     "risewarn": (("recentRiseWarning",), ()),
     "recent": (("recentDemandGuard",), ()),
     "buffwarn": (("widerReliefWarning", "reliefForecastBuffer"), ()),
@@ -21,7 +22,7 @@ for day in days:
     for arm, (added, removed) in flags.items():
         path = RESULTS / f"online_holdout_{day}" / f"unseen_{arm}"
         row, _ = analyse(path)
-        if arm in ("wider", "reactive95", "recent", "buffwarn", "risewarn"):
+        if arm in ("wider", "reactive95", "recent", "buffwarn", "risewarn", "reliefdest"):
             def options(folder):
                 metadata = json.loads((folder / "run.json").read_text(encoding="utf-8-sig"))
                 return metadata["java_options"]
