@@ -35,3 +35,19 @@ The experimental rule permits a four-VM evacuation when the three-VM cap would a
 The check recovered 2.74 powered server-hours and 0.480 kWh compared with the 50-minute rule. It still used 3.82% more energy than the four-VM baseline and gave back some migration and CPU gains. The middle group used 18.670 kWh with 188 moves and 0.013657% missed CPU work. The heaviest group matched the 50-minute rule. All nine additional simulations passed the power, placement, and work checks. Forecast replay matched. The lightest group missed the adoption target, so there was no fresh holdout run.
 \n
 The full results and empty periods are in [the comparison](safe4_comparison.json). Rebuild with python -B scripts/research/audit_azure_safe4.py. The experiment runner is scripts/research/run_azure_safe4.ps1.
+
+## 2026-12-12 | Expected downtime before a four-VM move
+
+The first test used actual past shutdown durations to estimate savings, capped the estimate at the five-minute forecast horizon, and compared it with a modeled VM copy allowance. All three workloads matched the CPU-check-only results. Estimated copy energy is a screening assumption.
+
+The second test also required the median of up to ten completed shutdowns to reach about ten minutes. It rejected four-VM plans until a completed shutdown was available. This threshold was chosen as two five-minute intervals. The results use the same three Azure groups.
+
+| Group | Energy vs CPU check alone (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 16.216 → 16.391 | 135 → 127 | 0.016148% → 0.015806% |
+| Middle | 18.670 → 18.729 | 188 → 183 | 0.013657% → 0.012734% |
+| Heavy | 22.086 → 22.713 | 138 → 125 | 0.008893% → 0.007303% |
+
+The light group used 4.94% more energy than the four-VM baseline and had 4.41 extra powered server-hours. All 18 additional simulations passed power, placement and continuous work checks. The energy target for fresh validation was missed.
+
+[All five policies and empty periods](payback_comparison.json). The experiment runners are scripts/research/run_azure_pay4.ps1 and scripts/research/run_azure_pay10.ps1. Rebuild the comparison with python -B scripts/research/audit_azure_payback.py.

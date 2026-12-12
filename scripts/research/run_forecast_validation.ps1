@@ -25,6 +25,8 @@ param(
     [ValidateRange(0,1000)][int]$MaxEvacuationVms=0,
     [switch]$BatchBuffer,
     [switch]$AdaptiveBatch,
+    [switch]$TwoIntervals,
+    [switch]$FourthPayback,
     [switch]$SafeFourth,
     [switch]$EarnedRelief,
     [switch]$SettledRelief,
@@ -121,6 +123,14 @@ try {
     if ($AdaptiveBatch) {
         if (!$WaitForPlan -or $TriggerMargin -or $SpreadForecast -or $MaxEvacuationVms -ne 4) { throw 'Adaptive batch requires the delayed four-VM setup' }
         $properties += ' -Dcoe619.adaptiveBatch=true'
+    }
+    if ($TwoIntervals) {
+        if (!$FourthPayback) { throw 'Two intervals requires four-VM payback' }
+        $properties += ' -Dcoe619.twoIntervals=true'
+    }
+    if ($FourthPayback) {
+        if (!$SafeFourth -or !$CheckReserve) { throw 'Four-VM payback requires CPU and reserve checks' }
+        $properties += ' -Dcoe619.fourthPayback=true'
     }
     if ($SafeFourth) {
         if (!$FirstShutdown -or !$SpreadForecast) { throw 'Safe fourth VM requires first shutdown and forecast spreading' }

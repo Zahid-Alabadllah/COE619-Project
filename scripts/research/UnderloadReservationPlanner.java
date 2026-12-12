@@ -274,6 +274,14 @@ public final class UnderloadReservationPlanner {
         }
     }
 
+    private static boolean hasTwoIntervalsOfDowntime() {
+        var history = offTimes.stream().sorted().toList();
+        // Use only completed outages. Allow one second for simulator event offsets.
+        boolean accept = !history.isEmpty() && history.get((history.size() - 1) / 2) >= 599;
+        System.out.printf("DOWNTIME_GATE samples=%d accept=%s%n", history.size(), accept);
+        return accept;
+    }
+
     private static boolean paysBack(Map<Vm, Host> existing, Map<Vm, Host> plan, int score, double now) {
         if (existing.equals(plan)) return true;
         var history = offTimes.stream().sorted().toList();
@@ -295,7 +303,7 @@ public final class UnderloadReservationPlanner {
     private static boolean planByPoweredTime(VmAllocationPolicyMigrationAbstract policy, Set<Host> overloaded,
                                              Map<Vm, Host> existing) {
         boolean payback = Boolean.getBoolean("coe619.payback");
-        if (payback) observePower(policy);
+        if (payback || Boolean.getBoolean("coe619.fourthPayback")) observePower(policy);
         Map<Vm, Host> best = new LinkedHashMap<>(existing);
         boolean found = planInternal(policy,overloaded,best,Host.NULL,false);
         if (!found) return false;
@@ -350,7 +358,11 @@ public final class UnderloadReservationPlanner {
             for (Vm vm : best.keySet()) {
                 if (!existing.containsKey(vm)) departures.merge(vm.getHost(), 1, Integer::sum);
             }
-            boolean skip = departures.containsValue(4) && bestScore >= 0;
+            boolean fourVmBatch = departures.containsValue(4);
+            boolean skip = fourVmBatch && (bestScore >= 0
+                || (Boolean.getBoolean("coe619.twoIntervals") && !hasTwoIntervalsOfDowntime())
+                || (Boolean.getBoolean("coe619.fourthPayback")
+                    && !paysBack(existing, best, bestScore, policy.getDatacenter().getSimulation().clock())));
             System.out.printf("RESERVE_CHECK largest=%d score=%d skip=%s%n",
                 Collections.max(departures.values()), bestScore, skip);
             if (skip) return found;
