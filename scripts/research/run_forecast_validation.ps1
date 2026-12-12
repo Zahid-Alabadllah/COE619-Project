@@ -30,6 +30,7 @@ param(
     [switch]$FourthActiveOnly,
     [switch]$PreferActiveRelief,
     [switch]$PhysicalFourthForecast,
+    [switch]$EarlyBusyRelief,
     [switch]$FifthHeadroom,
     [switch]$ForecastFifth,
     [switch]$SafeFourth,
@@ -148,6 +149,10 @@ try {
     if ($PhysicalFourthForecast) {
         if (!$SafeFourth) { throw 'Physical forecast limit requires SafeFourth' }
         $properties += ' -Dcoe619.physicalFourthForecast=true'
+    }
+    if ($EarlyBusyRelief) {
+        if (!$FifthHeadroom -or !$PhysicalTrigger) { throw 'Early relief requires the five-VM headroom experiment' }
+        $properties += ' -Dcoe619.earlyBusyRelief=true'
     }
     if ($FifthHeadroom) {
         if (!$ForecastFifth) { throw 'Five-VM headroom requires ForecastFifth' }
