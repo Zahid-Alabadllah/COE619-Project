@@ -30,6 +30,10 @@ param(
     [switch]$FourthActiveOnly,
     [switch]$PreferActiveRelief,
     [switch]$PhysicalFourthForecast,
+    [switch]$ReactiveReliefMargin,
+    [switch]$ReliefForecastBuffer,
+    [switch]$WiderReliefWarning,
+    [switch]$RecentDemandGuard,
     [switch]$EarlyBusyRelief,
     [switch]$FifthHeadroom,
     [switch]$ForecastFifth,
@@ -149,6 +153,22 @@ try {
     if ($PhysicalFourthForecast) {
         if (!$SafeFourth) { throw 'Physical forecast limit requires SafeFourth' }
         $properties += ' -Dcoe619.physicalFourthForecast=true'
+    }
+    if ($ReactiveReliefMargin) {
+        if (!$FifthHeadroom -or !$PhysicalTrigger -or $EarlyBusyRelief) { throw 'Reactive relief replaces the early warning in the five-VM study' }
+        $properties += ' -Dcoe619.reactiveReliefMargin=true'
+    }
+    if ($ReliefForecastBuffer) {
+        if (!$WiderReliefWarning) { throw 'The warning buffer requires the wider forecast check' }
+        $properties += ' -Dcoe619.reliefForecastBuffer=true'
+    }
+    if ($WiderReliefWarning) {
+        if (!$EarlyBusyRelief) { throw 'Wider warning requires EarlyBusyRelief' }
+        $properties += ' -Dcoe619.widerReliefWarning=true'
+    }
+    if ($RecentDemandGuard) {
+        if (!$EarlyBusyRelief -or !$FifthHeadroom) { throw 'Recent demand guard requires frozen early relief and five-VM headroom' }
+        $properties += ' -Dcoe619.recentDemandGuard=true'
     }
     if ($EarlyBusyRelief) {
         if (!$FifthHeadroom -or !$PhysicalTrigger) { throw 'Early relief requires the five-VM headroom experiment' }

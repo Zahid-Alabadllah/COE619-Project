@@ -169,9 +169,16 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
             // Preserve half the admission margin for sudden increases during transfer.
             double trigger = Boolean.getBoolean("coe619.triggerMargin") && reliefReady(host)
                 ? (1.0 + getOverUtilizationThreshold(host)) / 2 : 1.0;
-            if (Boolean.getBoolean("coe619.earlyBusyRelief") && current > getOverUtilizationThreshold(host)
+            if (Boolean.getBoolean("coe619.reactiveReliefMargin")) return current > getOverUtilizationThreshold(host);
+            double warningFloor = Boolean.getBoolean("coe619.widerReliefWarning")
+                ? 0.90 : getOverUtilizationThreshold(host);
+            if (Boolean.getBoolean("coe619.earlyBusyRelief") && current > warningFloor
                 && current <= trigger && host.getVmsMigratingIn().isEmpty() && host.getVmsMigratingOut().isEmpty()) {
                 double forecast = UnderloadReservationPlanner.groupRiskForecast(host, host.getVmList());
+                if (Boolean.getBoolean("coe619.reliefForecastBuffer")) {
+                    // Keep half of the five-VM admission margin as a warning buffer.
+                    forecast += 0.05 * host.getTotalMipsCapacity();
+                }
                 if (forecast > host.getTotalMipsCapacity()) return true;
             }
             return current > trigger;

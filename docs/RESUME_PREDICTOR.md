@@ -612,3 +612,13 @@ Tested the frozen rule from 033d889 on 48 disjoint Azure 2019 VM traces. The win
 | Combined | 5.45% | 557 to 322 | 0.009111% to 0.007528% |
 
 Combined energy fell from 59.314 to 56.084 kWh. Combined missed work is weighted by offered CPU work. Energy and migrations improved in all groups. CPU delivery improved overall and in the heavy group. Increased loss beyond direct copying outweighed the copying savings in the light and middle groups. The candidate missed the per-group CPU target. All 18 simulations passed placement, power and CPU accounting checks. Reactive controls and forecast replay matched. This holdout is one Azure day and the selection favors variable CPU workloads.
+
+## Fourth-day CPU contention follow-up
+
+The frozen rule's excess CPU work missed came from contention. Across the day, the light group's server time above CPU capacity rose from 53 to 92 seconds, and the middle group's rose from 118 to 161. Integrated excess demand explains about 11,274 and 28,604 million additional missed instructions outside the direct copying penalty.
+
+At minute 675, the light group's server 2 forecast was 7,958 MIPS, below its 8,000 MIPS capacity. Actual demand rose to 9,219 MIPS. At minute 1110, the middle group's server 3 forecast was 7,089 MIPS and demand rose to 9,816 MIPS. In both cases the recorded VM membership matched at the two reading boundaries. The prior forecasts are reconstructed from causal prefixes. Neither warning would fire at a forecast trigger of 8,000.
+
+We tested four changes on the same workloads. The first began checking forecasts at 90% current demand. The second started relief at 95% current demand regardless of forecast. The third required the proposed destination group for a five-VM move to fit physical CPU capacity at each of the last three readings. The fourth added a five-point buffer to the wider forecast warning. All 36 simulations passed power, placement and continuous work checks. The forecast replay and reactive controls matched.
+
+The recent-reading placement check used 19.045 kWh and moved 140 VMs in the middle group, versus 19.439 kWh and 177 moves for the four-VM baseline. It still missed 0.009077% of CPU work against 0.008223%. The light group tied the existing frozen candidate. No variant passed the three-group target, so another fresh holdout was deferred.

@@ -1,0 +1,324 @@
+{
+  "20190350": {
+    "cap4": {
+      "direct_copy_mi": 33949.33763559013,
+      "outside_copy_mi": 30717.384029077002,
+      "contention": {
+        "shortage_mi": 30717.384029473837,
+        "residual_mi": -3.9683436625637114e-07,
+        "overloaded_host_seconds": 52.6288000000103,
+        "largest_slices": [
+          [
+            5184.672501611453,
+            57900.576801,
+            57903.2768,
+            0,
+            9920.249785876844
+          ],
+          [
+            4827.809757581139,
+            0.2,
+            3.4768000000000003,
+            1,
+            9473.330614496197
+          ],
+          [
+            4496.124796037485,
+            76200.576801,
+            76203.2768,
+            0,
+            9665.232022689926
+          ],
+          [
+            2322.170084425,
+            42000.576801,
+            42003.2768,
+            1,
+            8860.063312774484
+          ],
+          [
+            2298.6388702561735,
+            0.2,
+            3.4768000000000003,
+            0,
+            8701.488913042045
+          ]
+        ]
+      },
+      "previous_boundary": [
+        {
+          "minute": 965,
+          "host": 0,
+          "observed_mips": 9920.249785876844,
+          "same_residents_at_boundaries": false,
+          "previous_mips": 5501.057988945246,
+          "previous_forecast_mips": 5508.154707282949,
+          "loss_mi_in_largest_slice": 5184.672501611453
+        },
+        {
+          "minute": 1270,
+          "host": 0,
+          "observed_mips": 9665.232022689926,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 7479.060619444783,
+          "previous_forecast_mips": 7818.613057967465,
+          "loss_mi_in_largest_slice": 4496.124796037485
+        },
+        {
+          "minute": 700,
+          "host": 1,
+          "observed_mips": 8860.063312774484,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 6749.767597958712,
+          "previous_forecast_mips": 6172.110069181921,
+          "loss_mi_in_largest_slice": 2322.170084425
+        }
+      ]
+    },
+    "earlybusy": {
+      "direct_copy_mi": 28661.450855149422,
+      "outside_copy_mi": 41991.23169313511,
+      "contention": {
+        "shortage_mi": 41991.23169288184,
+        "residual_mi": 2.5326880859211087e-07,
+        "overloaded_host_seconds": 91.9504000000278,
+        "largest_slices": [
+          [
+            4827.809757581139,
+            0.2,
+            3.4768000000000003,
+            1,
+            9473.330614496197
+          ],
+          [
+            3292.068857879239,
+            40500.576801,
+            40503.2768,
+            2,
+            9219.28521376608
+          ],
+          [
+            3062.1220940499384,
+            79500.576801,
+            79503.2768,
+            0,
+            9134.119714135217
+          ],
+          [
+            2830.1694689147657,
+            57900.576801,
+            57903.2768,
+            0,
+            9048.211302640546
+          ],
+          [
+            2298.6388702561735,
+            0.2,
+            3.4768000000000003,
+            0,
+            8701.488913042045
+          ]
+        ]
+      },
+      "previous_boundary": [
+        {
+          "minute": 675,
+          "host": 2,
+          "observed_mips": 9219.28521376608,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 7746.849077001579,
+          "previous_forecast_mips": 7957.841927738282,
+          "loss_mi_in_largest_slice": 3292.068857879239
+        },
+        {
+          "minute": 1325,
+          "host": 0,
+          "observed_mips": 9134.119714135217,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 6975.45168305601,
+          "previous_forecast_mips": 6899.476975293706,
+          "loss_mi_in_largest_slice": 3062.1220940499384
+        },
+        {
+          "minute": 965,
+          "host": 0,
+          "observed_mips": 9048.211302640546,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 7765.914262081078,
+          "previous_forecast_mips": 7229.180433020764,
+          "loss_mi_in_largest_slice": 2830.1694689147657
+        }
+      ]
+    }
+  },
+  "20190365": {
+    "cap4": {
+      "direct_copy_mi": 86566.56616501047,
+      "outside_copy_mi": 62496.70822449491,
+      "contention": {
+        "shortage_mi": 62496.70822483598,
+        "residual_mi": -3.4106778912246227e-07,
+        "overloaded_host_seconds": 118.06480000006013,
+        "largest_slices": [
+          [
+            10660.677535030336,
+            0.2,
+            3.4768000000000003,
+            1,
+            11253.380595407207
+          ],
+          [
+            4129.4651085671985,
+            54900.576801,
+            54903.2768,
+            0,
+            9529.432088149724
+          ],
+          [
+            4118.812737090222,
+            29400.576801,
+            29403.2768,
+            1,
+            9525.486763917183
+          ],
+          [
+            4063.5498153658605,
+            61200.576801,
+            61203.2768,
+            3,
+            9505.019007551762
+          ],
+          [
+            3507.2249200901415,
+            75300.576801,
+            75303.2768,
+            0,
+            9298.972673725031
+          ]
+        ]
+      },
+      "previous_boundary": [
+        {
+          "minute": 915,
+          "host": 0,
+          "observed_mips": 9529.432088149724,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 7539.835555067183,
+          "previous_forecast_mips": 7548.428382502684,
+          "loss_mi_in_largest_slice": 4129.4651085671985
+        },
+        {
+          "minute": 490,
+          "host": 1,
+          "observed_mips": 9525.486763917183,
+          "same_residents_at_boundaries": false,
+          "previous_mips": 7154.587226845224,
+          "previous_forecast_mips": 7155.863283388893,
+          "loss_mi_in_largest_slice": 4118.812737090222
+        },
+        {
+          "minute": 1020,
+          "host": 3,
+          "observed_mips": 9505.019007551762,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 7061.2065550202105,
+          "previous_forecast_mips": 7314.026110053167,
+          "loss_mi_in_largest_slice": 4063.5498153658605
+        },
+        {
+          "minute": 1255,
+          "host": 0,
+          "observed_mips": 9298.972673725031,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 6727.608435453627,
+          "previous_forecast_mips": 6734.176862241587,
+          "loss_mi_in_largest_slice": 3507.2249200901415
+        }
+      ]
+    },
+    "earlybusy": {
+      "direct_copy_mi": 76086.21599596343,
+      "outside_copy_mi": 91101.46358424821,
+      "contention": {
+        "shortage_mi": 91101.46358402871,
+        "residual_mi": 2.195010893046856e-07,
+        "overloaded_host_seconds": 160.66320000006272,
+        "largest_slices": [
+          [
+            10660.677535030336,
+            0.2,
+            3.4768000000000003,
+            1,
+            11253.380595407207
+          ],
+          [
+            4903.296003044004,
+            66600.576801,
+            66603.2768,
+            3,
+            9816.036229286266
+          ],
+          [
+            3616.0716554829487,
+            54900.576801,
+            54903.2768,
+            2,
+            9339.28629436059
+          ],
+          [
+            3218.6840329906668,
+            16800.576801,
+            16803.2768,
+            2,
+            9192.105638924386
+          ],
+          [
+            2996.480115287145,
+            57600.576801,
+            57603.2768,
+            3,
+            9109.807861147634
+          ]
+        ]
+      },
+      "previous_boundary": [
+        {
+          "minute": 1110,
+          "host": 3,
+          "observed_mips": 9816.036229286266,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 7675.668675099393,
+          "previous_forecast_mips": 7089.222516283061,
+          "loss_mi_in_largest_slice": 4903.296003044004
+        },
+        {
+          "minute": 915,
+          "host": 2,
+          "observed_mips": 9339.28629436059,
+          "same_residents_at_boundaries": false,
+          "previous_mips": 8338.223665824898,
+          "previous_forecast_mips": 8342.59019222418,
+          "loss_mi_in_largest_slice": 3616.0716554829487
+        },
+        {
+          "minute": 280,
+          "host": 2,
+          "observed_mips": 9192.105638924386,
+          "same_residents_at_boundaries": true,
+          "previous_mips": 6936.076033224605,
+          "previous_forecast_mips": 6686.107257960211,
+          "loss_mi_in_largest_slice": 3218.6840329906668
+        },
+        {
+          "minute": 960,
+          "host": 3,
+          "observed_mips": 9109.807861147634,
+          "same_residents_at_boundaries": false,
+          "previous_mips": 4643.010798923084,
+          "previous_forecast_mips": 4677.25033781466,
+          "loss_mi_in_largest_slice": 2996.480115287145
+        }
+      ]
+    }
+  }
+}
