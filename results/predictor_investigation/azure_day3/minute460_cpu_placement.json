@@ -1,0 +1,66 @@
+{
+  "time_seconds": 27600,
+  "limit_mips": 7600,
+  "initial_mips": {
+    "1": 12757.56259715536,
+    "2": 10994.690521046243
+  },
+  "next_total_mips": 25693.76456294532,
+  "minimum_offloaded_mips_without_cross_moves": 8552.253118201603,
+  "three_servers_current": null,
+  "three_servers_current_and_next_oracle": null,
+  "current_total_mips": 23752.253118201603,
+  "three_servers_at_physical_limit": null,
+  "three_servers_at_physical_limit_with_next_reading": null,
+  "four_servers_current_and_next_oracle": {
+    "moves": [
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        6,
+        2,
+        0
+      ],
+      [
+        9,
+        1,
+        3
+      ],
+      [
+        10,
+        2,
+        3
+      ],
+      [
+        13,
+        2,
+        0
+      ],
+      [
+        14,
+        1,
+        0
+      ],
+      [
+        15,
+        1,
+        0
+      ]
+    ],
+    "now": {
+      "1": 7437.606346176536,
+      "2": 6270.462575528147,
+      "0": 6945.239195140126,
+      "3": 3098.9450013567935
+    },
+    "next": {
+      "1": 7565.719282116459,
+      "2": 6863.960567683223,
+      "0": 7544.661867036905,
+      "3": 3719.4228461087314
+    }
+  }
+}

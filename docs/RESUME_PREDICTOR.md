@@ -539,3 +539,11 @@ During migration planning, try eligible running servers with resident VMs first.
 All three groups matched the CPU check alone on energy, migrations, CPU work, and empty periods. The light group's transfer list matched exactly, including the minute-460 move. It used 16.216 kWh, made 135 migrations, and missed 0.016148% of requested CPU work. Compared with the four-VM baseline, energy was still 3.82% higher.
 
 All nine policy runs passed power, VM placement, and CPU work checks. Reactive controls and forecast replay matched. The preference did not clear the energy target for fresh validation.
+
+## 2026-12-12 | CPU capacity at minute 460
+
+Reconstructed the 16 VMs from the light group's five-minute CPU run. They were split between servers 1 and 2. Their demand was 12,758 and 10,995 MIPS against 8,000 physical MIPS per server. The usual 95% admission limit allows 7,600 MIPS per server, so three servers could admit at most 22,800 MIPS against 23,752 MIPS requested.
+
+Relaxing the limit to full capacity would give 24,000 MIPS in total, but exhaustive CPU placement found no way to fit the individual VMs on three servers. At the next trace reading, 25,694 MIPS of demand exceeded even that total. This is one measured event. It explains why conserving a server at this moment would require leaving some CPU work unmet.
+
+A CPU-only search using the actual next reading found a placement across four servers with seven VM moves while complying with the 95% limit at both readings. This is an offline reference using future data. RAM, storage, bandwidth, transient copy effects, and energy were not evaluated. No replacement policy was simulated. The remaining energy question concerns how quickly the extra servers can be released after the burst.
