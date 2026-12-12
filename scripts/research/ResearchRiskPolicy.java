@@ -9,6 +9,28 @@ import java.util.Comparator;
 /** Isolated capacity-risk experiment, never the default project policy. */
 public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private long predictions,triggers;
+    private boolean planningMigrations;
+
+    @Override
+    public java.util.Map<Vm, Host> getOptimizedAllocationMap(java.util.List<? extends Vm> vms) {
+        planningMigrations = Boolean.getBoolean("coe619.preferActiveRelief");
+        try {
+            return super.getOptimizedAllocationMap(vms);
+        } finally {
+            planningMigrations = false;
+        }
+    }
+
+    @Override
+    protected java.util.Optional<Host> findHostForVmInternal(
+            Vm vm, java.util.function.Predicate<Host> eligible) {
+        if (planningMigrations) {
+            var running = super.findHostForVmInternal(vm,
+                host -> host.isActive() && !host.getVmList().isEmpty() && eligible.test(host));
+            if (running.isPresent()) return running;
+        }
+        return super.findHostForVmInternal(vm, eligible);
+    }
     private boolean shutdownPlanned;
     private boolean earned;
     private final java.util.Map<Host, Double> offSince = new java.util.IdentityHashMap<>();

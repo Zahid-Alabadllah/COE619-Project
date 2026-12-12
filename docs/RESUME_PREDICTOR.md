@@ -531,3 +531,11 @@ The optional four-VM move now has an experimental restriction to powered-on dest
 | Heavy | 22.115 | 151 | 0.009968% |
 
 The middle and heavy groups each used more energy, moved more VMs, and missed more work than with the five-minute CPU check alone. All nine corrected runs passed power, placement and CPU work checks, including identical reactive controls. Fresh validation was conditional on an energy improvement in the light group.
+
+## 2026-12-12 | Running destinations during overload relief
+
+During migration planning, try eligible running servers with resident VMs first. If none qualifies, use the existing destination search. Initial allocation and the separate optional evacuation planner retain their previous rules. The experiment adds this preference to the five-minute CPU check.
+
+All three groups matched the CPU check alone on energy, migrations, CPU work, and empty periods. The light group's transfer list matched exactly, including the minute-460 move. It used 16.216 kWh, made 135 migrations, and missed 0.016148% of requested CPU work. Compared with the four-VM baseline, energy was still 3.82% higher.
+
+All nine policy runs passed power, VM placement, and CPU work checks. Reactive controls and forecast replay matched. The preference did not clear the energy target for fresh validation.
