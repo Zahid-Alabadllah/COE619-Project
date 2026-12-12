@@ -44,6 +44,7 @@ param(
     [switch]$SettledRelief,
     [switch]$WarmRelief,
     [switch]$RisingRelief,
+    [switch]$LargestReliefVm,
     [switch]$SelectiveRelief,
     [switch]$ExactRelief,
     [switch]$FitRelief,
@@ -211,6 +212,10 @@ try {
     if ($RisingRelief) {
         if (!$FitRelief) { throw 'Rising relief requires FitRelief' }
         $properties += ' -Dcoe619.risingRelief=true'
+    }
+    if ($LargestReliefVm) {
+        if (!$SelectiveRelief -or !$FitRelief -or $RisingRelief -or $ExactRelief) { throw 'Largest VM relief requires selective fit relief' }
+        $properties += ' -Dcoe619.largestReliefVm=true'
     }
     if ($SelectiveRelief) {
         if (!$FitRelief) { throw 'Selective relief requires FitRelief' }

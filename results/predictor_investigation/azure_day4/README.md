@@ -43,3 +43,15 @@ The adaptive margin failed the light group on energy and CPU work, and the middl
 During overload relief, the experimental planner prefers destinations that pass the existing eligibility checks and are forecast to stay at or below 95% CPU after adding the VM. It uses the existing search when no destination qualifies. This experiment uses the same Azure day-four workloads and the frozen early-warning policy as the control.
 
 The light and heavy groups matched the frozen early-warning policy on energy, migrations and CPU work missed. The middle group used 19.134 versus 19.177 kWh and made 171 versus 174 moves, but missed 0.009985% versus 0.009223% of requested CPU work. Its CPU loss was also above the four-VM baseline of 0.008223%. All nine runs passed the power, placement and CPU accounting checks. The per-group target for fresh validation was missed.
+
+## VM choice during overload relief
+
+If the usual VM choice would leave the source above physical CPU capacity after relief, choose the VM with the highest current demand. The experiment keeps the usual choice when it is sufficient, along with the frozen warning and evacuation rules.
+
+| Azure day-four group | Energy baseline to candidate (kWh) | Migrations | Requested work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.47284 | 99 to 92 | 0.0047961% to 0.0058076% |
+| Middle | 19.43930 to 19.19169 | 177 to 151 | 0.0082234% to 0.0085918% |
+| Heavy | 24.38789 to 21.55184 | 281 to 71 | 0.0123784% to 0.0075335% |
+
+Against the frozen early-warning rule, middle-group energy increased from 19.17740 to 19.19169 kWh. Migrations fell from 174 to 151 and missed work fell from 0.0092233% to 0.0085918%. The light group performed worse on all three metrics. The heavy group tied on all three. All nine simulations passed power, placement and CPU accounting checks. The light and middle groups missed the per-group CPU target for fresh validation.

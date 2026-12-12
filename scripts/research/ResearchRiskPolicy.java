@@ -135,6 +135,12 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
                     if (original.isEmpty() || ConsolidationExperiment.rawVmDemand(original.get(), now) >= deficit)
                         return original;
                 }
+                if (Boolean.getBoolean("coe619.largestReliefVm")) {
+                    return host.getMigratableVms().stream()
+                        .filter(vm -> !vm.isInMigration())
+                        .max(Comparator.comparingDouble((Vm vm) -> ConsolidationExperiment.rawVmDemand(vm, now))
+                            .thenComparingLong(vm -> -vm.getId()));
+                }
                 double excess = (ConsolidationExperiment.rawExecutingCpuFraction(host) - (Boolean.getBoolean("coe619.exactRelief") ? 1.0 : riskThreshold()))
                     * host.getTotalMipsCapacity();
                 if (Boolean.getBoolean("coe619.risingRelief")) {
