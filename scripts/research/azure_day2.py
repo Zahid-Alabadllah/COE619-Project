@@ -1,17 +1,17 @@
-"""Disjoint Azure follow-up. Pass --day3 for the next frozen comparison."""
+"""Disjoint Azure follow-up. Pass --day3 or --day4 for later frozen comparisons."""
 import gzip, hashlib, json, sys
 from prepare_azure_shutdown import ROOT, CACHE, RESULTS, SOURCE
 from audit_plan_transfers import analyse
 
+DAY4 = "--day4" in sys.argv
 DAY3 = "--day3" in sys.argv
-INDEX = "201902" if DAY3 else "201901"
-PREVIOUS = "201901" if DAY3 else "201900"
-START = 172800 if DAY3 else 86400
-PREFIX = b"QRSTUVWX" if DAY3 else b"IJKLMNOP"
-TAG = "day3" if DAY3 else "day2"
+INDEX, PREVIOUS, START, PREFIX, TAG, PARTS = (
+    ("201903", "201902", 259200, b"YZabcdef", "day4", range(20, 27)) if DAY4 else
+    ("201902", "201901", 172800, b"QRSTUVWX", "day3", range(13, 22)) if DAY3 else
+    ("201901", "201900", 86400, b"IJKLMNOP", "day2", range(7, 15))
+)
 OUT = RESULTS / f"azure_{TAG}"
 BANDS = (50, 65, 80)
-PARTS = range(13, 22) if DAY3 else range(7, 15)
 
 def extract(i):
     rows = {}
@@ -85,7 +85,7 @@ def compare():
     results = {}
     for day in json.loads((OUT/"days.json").read_text()):
         pair = {}
-        for arm in ("cap4", sys.argv[2] if DAY3 else "adaptive"):
+        for arm in ("cap4", sys.argv[2] if DAY3 or DAY4 else "adaptive"):
             run = RESULTS/f"online_holdout_{day}"/f"unseen_{arm}"
             old = RESULTS/f"online_holdout_{day.replace(INDEX,PREVIOUS)}"/run.name
             def options(p):
