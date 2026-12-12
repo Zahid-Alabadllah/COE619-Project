@@ -539,7 +539,8 @@ public final class UnderloadReservationPlanner {
                             cost = groupRiskForecast(target, group) / capacity;
                             // Large optional transfers must also fit the forecast admission limit.
                             if ((Boolean.getBoolean("coe619.guardLargeBatch") || (smallBatch && Boolean.getBoolean("coe619.safeFourth"))) && candidates.size() == 4
-                                && cost > ConsolidationExperiment.resolvedUpperThreshold(policy,target)) continue;
+                                && cost > (Boolean.getBoolean("coe619.physicalFourthForecast") ? 1.0
+                                    : ConsolidationExperiment.resolvedUpperThreshold(policy,target))) continue;
                         }
                         if (ranking.equals("forecast_uptime")) {
                             double projected = groupRiskForecast(target,group)/capacity;

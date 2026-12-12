@@ -85,3 +85,11 @@ Relaxing the limit to full capacity would give 24,000 MIPS in total, but exhaust
 A CPU-only search using the actual next reading found a placement across four servers with seven VM moves while complying with the 95% limit at both readings. This is an offline reference using future data. RAM, storage, bandwidth, transient copy effects, and energy were not evaluated. No replacement policy was simulated. The remaining energy question concerns how quickly the extra servers can be released after the burst.
 
 [CPU placement audit](minute460_cpu_placement.json). Rebuild with python -B scripts/research/audit_azure_minute460.py.
+
+## 2026-12-12 | Forecast capacity after the Azure burst
+
+The four-VM baseline first emptied a server at minute 480 after the minute-460 overload burst. It filled again around minute 485. The five-minute CPU policy first emptied a server at minute 520, and that server stayed empty for about 55 minutes. These times track occupancy after completed transfers.
+
+The new test kept 5% spare CPU for current demand and allowed forecast demand up to the physical limit on optional four-VM moves. The three Azure groups matched the five-minute CPU policy exactly on energy, migrations, CPU work and reconstructed vacancy periods. The light group still used 16.216 kWh and made 135 migrations, with 0.016148% of CPU work missed. Energy remained 3.82% above the four-VM baseline. All nine simulations passed the power, placement and work checks. The forecast replay and reactive controls matched. This candidate missed the energy target for fresh validation.
+
+[Full comparison](physical4_comparison.json). Rebuild with python -B scripts/research/audit_azure_physical4.py.

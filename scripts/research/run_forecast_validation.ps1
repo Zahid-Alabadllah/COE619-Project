@@ -29,6 +29,7 @@ param(
     [switch]$FourthPayback,
     [switch]$FourthActiveOnly,
     [switch]$PreferActiveRelief,
+    [switch]$PhysicalFourthForecast,
     [switch]$SafeFourth,
     [switch]$EarnedRelief,
     [switch]$SettledRelief,
@@ -141,6 +142,10 @@ try {
     if ($PreferActiveRelief) {
         if (!$SafeFourth -or !$ReadOnlyUnderload) { throw 'Active relief requires the isolated evacuation study' }
         $properties += ' -Dcoe619.preferActiveRelief=true'
+    }
+    if ($PhysicalFourthForecast) {
+        if (!$SafeFourth) { throw 'Physical forecast limit requires SafeFourth' }
+        $properties += ' -Dcoe619.physicalFourthForecast=true'
     }
     if ($SafeFourth) {
         if (!$FirstShutdown -or !$SpreadForecast) { throw 'Safe fourth VM requires first shutdown and forecast spreading' }
