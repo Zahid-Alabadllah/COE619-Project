@@ -159,6 +159,21 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         // Research choice: evacuate greatest expected CPU per unit of RAM transfer.
         return cpu/Math.max(1,vm.getRam().getCapacity());
     }
+    private static double recentRiseAllowance(Host host) {
+        double now = host.getSimulation().clock();
+        double largestRise = 0;
+        double newer = ConsolidationExperiment.rawExecutingCpuFraction(host) * host.getTotalMipsCapacity();
+        for (int step = 1; step <= 3 && now >= step * 300; step++) {
+            double time = now - step * 300;
+            double older = host.getVmList().stream()
+                .filter(vm -> vm.getHost() == host && vm.isCreated())
+                .mapToDouble(vm -> ConsolidationExperiment.rawVmDemand(vm, time)).sum();
+            largestRise = Math.max(largestRise, newer - older);
+            newer = older;
+        }
+        return Math.min(largestRise, 0.05 * host.getTotalMipsCapacity());
+    }
+
     @Override public boolean isOverloaded(Host host) {
         if(!host.isActive() || host.getVmList().isEmpty())return false;
         double current=ConsolidationExperiment.rawExecutingCpuFraction(host);
@@ -179,6 +194,7 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
                     // Keep half of the five-VM admission margin as a warning buffer.
                     forecast += 0.05 * host.getTotalMipsCapacity();
                 }
+                if (Boolean.getBoolean("coe619.recentRiseWarning")) forecast += recentRiseAllowance(host);
                 if (forecast > host.getTotalMipsCapacity()) return true;
             }
             return current > trigger;

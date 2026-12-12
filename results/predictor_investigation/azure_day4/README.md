@@ -25,3 +25,15 @@ We tested four changes on the same workloads. The first began checking forecasts
 The recent-reading placement check used 19.045 kWh and moved 140 VMs in the middle group, versus 19.439 kWh and 177 moves for the four-VM baseline. It still missed 0.009077% of CPU work against 0.008223%. The light group tied the existing frozen candidate. No variant passed the three-group target, so another fresh holdout was deferred.
 
 [Contention around forecast misses](relief_contention.json) and [all tested policies](relief_variants.json). Regenerate these using scripts/research/audit_day4_contention.py and scripts/research/audit_day4_relief_variants.py.
+
+## Warning margin based on recent CPU increases
+
+For a server already above 95% CPU, add the largest CPU increase over the last three five-minute steps to its next forecast, capped at five percentage points of physical capacity. Reconstruct the CPU history for the VMs currently on the server from past trace readings. Keep other settings from the frozen early-warning rule.
+
+| Azure day-four group | Energy baseline to candidate (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.60410 | 99 to 89 | 0.0047961% to 0.0056472% |
+| Middle | 19.43930 to 19.35239 | 177 to 173 | 0.0082234% to 0.0093024% |
+| Heavy | 24.38789 to 23.40665 | 281 to 154 | 0.0123784% to 0.0099138% |
+
+The adaptive margin failed the light group on energy and CPU work, and the middle group on CPU work. Against the frozen early-warning rule it used more energy, made more moves or missed more work in every group. All nine runs passed accounting checks and matched reactive controls. The per-group target for fresh validation was missed.

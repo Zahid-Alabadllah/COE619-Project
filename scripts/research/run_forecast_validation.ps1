@@ -34,6 +34,7 @@ param(
     [switch]$ReliefForecastBuffer,
     [switch]$WiderReliefWarning,
     [switch]$RecentDemandGuard,
+    [switch]$RecentRiseWarning,
     [switch]$EarlyBusyRelief,
     [switch]$FifthHeadroom,
     [switch]$ForecastFifth,
@@ -169,6 +170,10 @@ try {
     if ($RecentDemandGuard) {
         if (!$EarlyBusyRelief -or !$FifthHeadroom) { throw 'Recent demand guard requires frozen early relief and five-VM headroom' }
         $properties += ' -Dcoe619.recentDemandGuard=true'
+    }
+    if ($RecentRiseWarning) {
+        if (!$EarlyBusyRelief -or $ReliefForecastBuffer) { throw 'Recent rise requires early relief and its own warning margin' }
+        $properties += ' -Dcoe619.recentRiseWarning=true'
     }
     if ($EarlyBusyRelief) {
         if (!$FifthHeadroom -or !$PhysicalTrigger) { throw 'Early relief requires the five-VM headroom experiment' }
