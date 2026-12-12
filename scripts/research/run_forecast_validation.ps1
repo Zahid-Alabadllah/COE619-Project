@@ -27,6 +27,7 @@ param(
     [switch]$AdaptiveBatch,
     [switch]$TwoIntervals,
     [switch]$FourthPayback,
+    [switch]$FourthActiveOnly,
     [switch]$SafeFourth,
     [switch]$EarnedRelief,
     [switch]$SettledRelief,
@@ -131,6 +132,10 @@ try {
     if ($FourthPayback) {
         if (!$SafeFourth -or !$CheckReserve) { throw 'Four-VM payback requires CPU and reserve checks' }
         $properties += ' -Dcoe619.fourthPayback=true'
+    }
+    if ($FourthActiveOnly) {
+        if (!$SafeFourth) { throw 'Active destinations for four-VM moves require the forecast CPU check' }
+        $properties += ' -Dcoe619.fourthActiveOnly=true'
     }
     if ($SafeFourth) {
         if (!$FirstShutdown -or !$SpreadForecast) { throw 'Safe fourth VM requires first shutdown and forecast spreading' }

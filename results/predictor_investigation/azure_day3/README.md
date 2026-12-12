@@ -51,3 +51,17 @@ The second test also required the median of up to ten completed shutdowns to rea
 The light group used 4.94% more energy than the four-VM baseline and had 4.41 extra powered server-hours. All 18 additional simulations passed power, placement and continuous work checks. The energy target for fresh validation was missed.
 
 [All five policies and empty periods](payback_comparison.json). The experiment runners are scripts/research/run_azure_pay4.ps1 and scripts/research/run_azure_pay10.ps1. Rebuild the comparison with python -B scripts/research/audit_azure_payback.py.
+
+## 2026-12-12 | Already-running destinations
+
+The optional four-VM move now has an experimental restriction to powered-on destinations with residents. In the light group, every transfer and the final metrics matched the five-minute CPU check. Energy was 16.216 kWh, with 135 migrations and 0.016148% of requested CPU work missed. At minute 460, four VMs moved from server 1 to two empty servers, but others remained on server 1. That batch was overload relief outside the optional evacuation rule.
+
+| Group | Energy (kWh) | Migrations | CPU work missed |
+|---|---:|---:|---:|
+| Light | 16.216 | 135 | 0.016148% |
+| Middle | 18.744 | 204 | 0.014363% |
+| Heavy | 22.115 | 151 | 0.009968% |
+
+The middle and heavy groups each used more energy, moved more VMs, and missed more work than with the five-minute CPU check alone. All nine corrected runs passed power, placement and CPU work checks, including identical reactive controls. Fresh validation was conditional on an energy improvement in the light group.
+
+[Full comparison](active4_comparison.json). Run python -B scripts/research/audit_azure_active4.py to regenerate it.

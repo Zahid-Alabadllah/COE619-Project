@@ -479,6 +479,8 @@ public final class UnderloadReservationPlanner {
                 boolean bestReusesDestination = false;
                 for (Host target : hosts) {
                     Room room = trial.get(target);
+                    if (policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.fourthActiveOnly") && candidates.size() == 4
+                        && (!target.isActive() || target.getVmList().isEmpty())) continue;
                     if (ignoredTargets.contains(target) || target == vm.getHost() || !target.isSuitableForVm(vm)) continue;
                     double capacity = target.getTotalMipsCapacity();
                     if (!Boolean.getBoolean("coe619.globalPacking") && room.reservedCpu / capacity < policy.getUnderUtilizationThreshold()) continue;
