@@ -549,7 +549,7 @@ public final class UnderloadReservationPlanner {
                         if (candidates.size() == 5 && Boolean.getBoolean("coe619.recentDemandGuard")
                             && !recentDemandFits(target, group, 3)) continue;
                         if (candidates.size() >= 4 && Boolean.getBoolean("coe619.hourDemandGuard")
-                            && !recentDemandFits(target, group, 12)) continue;
+                            && !recentDemandFits(target, group, Integer.getInteger("coe619.hourDemandSteps", 12))) continue;
                         double load=ranking.equals("forecast")?groupRiskForecast(target,group)
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
                         cost=-load/capacity;

@@ -664,3 +664,17 @@ For optional four- and five-VM moves, the experimental policy checks the propose
 | Heavy | 24.38789 to 22.48529 | 281 to 57 | 0.0123784% to 0.0055982% |
 
 Against the frozen early-warning rule, all three groups had fewer migrations and missed less CPU work but consumed more energy. Against the four-VM baseline, the light group failed on energy and the middle group failed on missed work. All nine simulations passed power, placement, and CPU accounting checks. The candidate missed the target for fresh validation.
+
+## Shorter CPU history checks
+
+Compared six and nine five-minute readings with the existing twelve-reading check for optional four- and five-VM moves. All other settings matched the frozen early-warning policy.
+
+| Group | History | Energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|---:|
+| Light | 30 min | 15.48617 | 72 | 0.0052871% |
+| Light | 45 min | 15.61697 | 61 | 0.0043718% |
+| Middle | 30 or 45 min | 19.33672 | 133 | 0.0085970% |
+| Heavy | 30 min | 22.38290 | 58 | 0.0053206% |
+| Heavy | 45 min | 22.06236 | 66 | 0.0057270% |
+
+The light baseline used 15.48683 kWh, made 99 moves, and missed 0.0047961% of work. A 30-minute check nearly tied energy but missed more work. At 45 minutes it matched the one-hour rule, which improved CPU delivery but used 0.84% more energy than baseline. The middle group matched the one-hour rule under both shorter checks and still exceeded baseline CPU loss of 0.0082234%. Both variants beat baseline on all three measures in the heavy group. All 18 simulations passed power, placement and CPU accounting checks. The per-group target for fresh validation was missed.

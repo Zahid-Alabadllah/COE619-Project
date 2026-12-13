@@ -10,6 +10,8 @@ report = {}
 flags = {
     "cap4": ((), ()),
     "earlybusy": ((), ()),
+    "45guard": (("hourDemandGuard", "hourDemandSteps=9"), ()),
+    "halfguard": (("hourDemandGuard", "hourDemandSteps=6"), ()),
     "hourguard": (("hourDemandGuard",), ()),
     "largestrelief": (("largestReliefVm",), ()),
     "reliefdest": (("forecastReliefTarget",), ()),
@@ -24,13 +26,13 @@ for day in days:
     for arm, (added, removed) in flags.items():
         path = RESULTS / f"online_holdout_{day}" / f"unseen_{arm}"
         row, _ = analyse(path)
-        if arm in ("wider", "reactive95", "recent", "buffwarn", "risewarn", "reliefdest", "largestrelief", "hourguard"):
+        if arm in ("wider", "reactive95", "recent", "buffwarn", "risewarn", "reliefdest", "largestrelief", "hourguard", "halfguard", "45guard"):
             def options(folder):
                 metadata = json.loads((folder / "run.json").read_text(encoding="utf-8-sig"))
                 return metadata["java_options"]
             expected = set(options(path.with_name("unseen_earlybusy")).replace("unseen_earlybusy", f"unseen_{arm}").split())
             expected -= {f"-Dcoe619.{flag}=true" for flag in removed}
-            expected |= {f"-Dcoe619.{flag}=true" for flag in added}
+            expected |= {f"-Dcoe619.{flag}" if "=" in flag else f"-Dcoe619.{flag}=true" for flag in added}
             assert set(options(path).split()) == expected
             checks = json.loads((out / f"{day}_{arm}_checks.json").read_text())
             assert checks["counts"]["continuous_work_checks"] == 3

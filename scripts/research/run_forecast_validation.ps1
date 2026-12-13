@@ -34,6 +34,7 @@ param(
     [switch]$ReliefForecastBuffer,
     [switch]$WiderReliefWarning,
     [switch]$HourDemandGuard,
+    [ValidateRange(1,12)][int]$HourDemandSteps=12,
     [switch]$RecentDemandGuard,
     [switch]$ForecastReliefTarget,
     [switch]$RecentRiseWarning,
@@ -173,6 +174,7 @@ try {
     if ($HourDemandGuard) {
         if (!$EarlyBusyRelief -or !$FifthHeadroom -or $RecentDemandGuard) { throw 'Hour guard requires the frozen five-VM experiment' }
         $properties += ' -Dcoe619.hourDemandGuard=true'
+        if ($HourDemandSteps -ne 12) { $properties += " -Dcoe619.hourDemandSteps=$HourDemandSteps" }
     }
     if ($RecentDemandGuard) {
         if (!$EarlyBusyRelief -or !$FifthHeadroom) { throw 'Recent demand guard requires frozen early relief and five-VM headroom' }
