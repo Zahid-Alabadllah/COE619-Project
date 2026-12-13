@@ -593,6 +593,249 @@
         }
       ]
     },
+    "40fourth": {
+      "energy_kwh": 15.573381011111112,
+      "powered_host_hours": 68.92747822252795,
+      "base_energy_kwh": 12.062308688942393,
+      "work_energy_kwh": 3.5110723221687175,
+      "emptied_source_events": 12,
+      "occupied_host_hours": 68.91661111111111,
+      "migrations": 66,
+      "cpu_work_loss_percent": 0.0044649384129999995,
+      "post_migration_empty_hours": 26.998179444444443,
+      "direct_copy_mi": 25003.93482797277,
+      "remaining_loss_mi": 35197.36437780726,
+      "by_batch_size": {
+        "1": {
+          "batches": 40,
+          "all_residents": 5,
+          "copy_mi": 18521.386163013438
+        },
+        "2": {
+          "batches": 3,
+          "all_residents": 2,
+          "copy_mi": 1102.3998020924084
+        },
+        "3": {
+          "batches": 5,
+          "all_residents": 4,
+          "copy_mi": 4124.533113258658
+        },
+        "5": {
+          "batches": 1,
+          "all_residents": 1,
+          "copy_mi": 1255.6157496082578
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 4,
+          "copy_mi": 1885.298383995079
+        },
+        "1": {
+          "count": 6,
+          "copy_mi": 2368.7428854123236
+        },
+        "2": {
+          "count": 3,
+          "copy_mi": 716.4434316612958
+        },
+        "3": {
+          "count": 4,
+          "copy_mi": 1390.563926385139
+        },
+        "4": {
+          "count": 3,
+          "copy_mi": 1294.9638188551328
+        },
+        "5": {
+          "count": 5,
+          "copy_mi": 2033.4004655875651
+        },
+        "6": {
+          "count": 5,
+          "copy_mi": 1615.8914458707786
+        },
+        "7": {
+          "count": 3,
+          "copy_mi": 1364.2155178814755
+        },
+        "8": {
+          "count": 6,
+          "copy_mi": 2065.3372845096474
+        },
+        "9": {
+          "count": 6,
+          "copy_mi": 1908.0563379272714
+        },
+        "10": {
+          "count": 4,
+          "copy_mi": 1601.5500354453877
+        },
+        "11": {
+          "count": 3,
+          "copy_mi": 1343.5415441950645
+        },
+        "12": {
+          "count": 3,
+          "copy_mi": 1351.696537771605
+        },
+        "13": {
+          "count": 3,
+          "copy_mi": 471.8332025280032
+        },
+        "14": {
+          "count": 4,
+          "copy_mi": 1685.2713656370343
+        },
+        "15": {
+          "count": 4,
+          "copy_mi": 1907.1286443099616
+        }
+      },
+      "offered_mi": 1348311973.0119934,
+      "missed_mi": 60201.29920578003,
+      "during_transfer_mi": 31797.842061253443,
+      "outside_transfer_mi": 28403.457143986747,
+      "repeats": 1,
+      "repeat_loss_mi": 642.085749740848,
+      "empty_periods": [
+        {
+          "host": "3",
+          "start": 903.277,
+          "end": 11703.277,
+          "seconds": 10800.0,
+          "departed_vms": [
+            "1"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "3",
+          "start": 12003.277,
+          "end": 15603.277,
+          "seconds": 3600.0,
+          "departed_vms": [
+            "0"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "3",
+          "start": 16503.277,
+          "end": 18303.277,
+          "seconds": 1800.0,
+          "departed_vms": [
+            "4"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 20403.277,
+          "end": 21603.277,
+          "seconds": 1200.0,
+          "departed_vms": [
+            "3",
+            "9",
+            "8"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 39003.277,
+          "end": 39903.277,
+          "seconds": 900.0,
+          "departed_vms": [
+            "9",
+            "8",
+            "3"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 42003.277,
+          "end": 47103.277,
+          "seconds": 5100.0,
+          "departed_vms": [
+            "15",
+            "8",
+            "9"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 48603.277,
+          "end": 50703.277,
+          "seconds": 2100.0,
+          "departed_vms": [
+            "6",
+            "1"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 53403.277,
+          "end": 54303.277,
+          "seconds": 900.0,
+          "departed_vms": [
+            "7",
+            "5"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 56103.277,
+          "end": 57903.277,
+          "seconds": 1800.0,
+          "departed_vms": [
+            "11"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 60003.277,
+          "end": 60603.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "12",
+            "14",
+            "13"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "3",
+          "start": 18903.277,
+          "end": 86400.0,
+          "seconds": 67496.723,
+          "departed_vms": [
+            "14"
+          ],
+          "still_empty_at_end": true
+        },
+        {
+          "host": "2",
+          "start": 85503.277,
+          "end": 86400.0,
+          "seconds": 896.7229999999981,
+          "departed_vms": [
+            "8",
+            "1",
+            "9",
+            "7",
+            "6"
+          ],
+          "still_empty_at_end": true
+        }
+      ]
+    },
     "35fourth": {
       "energy_kwh": 15.573381011111112,
       "powered_host_hours": 68.92747822252795,
@@ -5503,6 +5746,395 @@
             "7",
             "5",
             "3"
+          ],
+          "still_empty_at_end": true
+        }
+      ]
+    },
+    "40fourth": {
+      "energy_kwh": 19.55532566666667,
+      "powered_host_hours": 84.77267223011573,
+      "base_energy_kwh": 14.835217640270253,
+      "work_energy_kwh": 4.720108026396415,
+      "emptied_source_events": 24,
+      "occupied_host_hours": 84.74997222222223,
+      "migrations": 135,
+      "cpu_work_loss_percent": 0.008368316817,
+      "post_migration_empty_hours": 22.83057472222222,
+      "direct_copy_mi": 59897.28130920966,
+      "remaining_loss_mi": 91792.95261017243,
+      "by_batch_size": {
+        "1": {
+          "batches": 73,
+          "all_residents": 11,
+          "copy_mi": 37827.88326257883
+        },
+        "2": {
+          "batches": 8,
+          "all_residents": 3,
+          "copy_mi": 5217.535674547415
+        },
+        "3": {
+          "batches": 3,
+          "all_residents": 3,
+          "copy_mi": 5236.188111338833
+        },
+        "4": {
+          "batches": 3,
+          "all_residents": 2,
+          "copy_mi": 4017.4895262470413
+        },
+        "5": {
+          "batches": 5,
+          "all_residents": 5,
+          "copy_mi": 7598.184734497552
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 8,
+          "copy_mi": 3827.540595760376
+        },
+        "1": {
+          "count": 9,
+          "copy_mi": 4015.0272340506667
+        },
+        "2": {
+          "count": 7,
+          "copy_mi": 3131.4452217106764
+        },
+        "3": {
+          "count": 9,
+          "copy_mi": 4385.787520120362
+        },
+        "4": {
+          "count": 11,
+          "copy_mi": 6096.651314030794
+        },
+        "5": {
+          "count": 5,
+          "copy_mi": 2020.2089885176958
+        },
+        "6": {
+          "count": 10,
+          "copy_mi": 4334.944682490696
+        },
+        "7": {
+          "count": 6,
+          "copy_mi": 2597.272329507087
+        },
+        "8": {
+          "count": 12,
+          "copy_mi": 6311.172827565141
+        },
+        "9": {
+          "count": 9,
+          "copy_mi": 4200.92972367309
+        },
+        "10": {
+          "count": 11,
+          "copy_mi": 4419.766342138941
+        },
+        "11": {
+          "count": 12,
+          "copy_mi": 5383.4145597470415
+        },
+        "12": {
+          "count": 10,
+          "copy_mi": 3437.586750472228
+        },
+        "13": {
+          "count": 5,
+          "copy_mi": 1902.268843905442
+        },
+        "14": {
+          "count": 5,
+          "copy_mi": 1799.9168992859509
+        },
+        "15": {
+          "count": 6,
+          "copy_mi": 2033.3474762334806
+        }
+      },
+      "offered_mi": 1812673172.3701427,
+      "missed_mi": 151690.2339193821,
+      "during_transfer_mi": 82423.37269790709,
+      "outside_transfer_mi": 69266.86122130646,
+      "repeats": 11,
+      "repeat_loss_mi": 6022.886135726836,
+      "empty_periods": [
+        {
+          "host": "0",
+          "start": 4206.654,
+          "end": 8103.277,
+          "seconds": 3896.6229999999996,
+          "departed_vms": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "0",
+          "start": 8403.277,
+          "end": 10803.277,
+          "seconds": 2400.0,
+          "departed_vms": [
+            "12"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "0",
+          "start": 11103.277,
+          "end": 18903.277,
+          "seconds": 7799.999999999998,
+          "departed_vms": [
+            "9"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "0",
+          "start": 25203.277,
+          "end": 25803.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "1",
+            "0",
+            "3"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "0",
+          "start": 26103.277,
+          "end": 28803.277,
+          "seconds": 2700.0,
+          "departed_vms": [
+            "11"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 34503.277,
+          "end": 35403.277,
+          "seconds": 900.0,
+          "departed_vms": [
+            "1",
+            "2",
+            "11"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 35703.277,
+          "end": 36003.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "3"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 42003.277,
+          "end": 42603.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "8",
+            "7",
+            "9"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 45003.277,
+          "end": 45303.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "0",
+            "10"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 45603.277,
+          "end": 46803.277,
+          "seconds": 1200.0,
+          "departed_vms": [
+            "5"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 47703.277,
+          "end": 48003.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "4",
+            "6",
+            "12",
+            "14",
+            "3"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 48903.277,
+          "end": 49203.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "11"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 49503.277,
+          "end": 50703.277,
+          "seconds": 1200.0,
+          "departed_vms": [
+            "13"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 63903.277,
+          "end": 64803.277,
+          "seconds": 900.0,
+          "departed_vms": [
+            "12",
+            "11",
+            "15",
+            "7"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 65103.277,
+          "end": 65703.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "10"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 66003.277,
+          "end": 66303.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "8"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 66603.277,
+          "end": 66903.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "8",
+            "4",
+            "10",
+            "11",
+            "9"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 67803.277,
+          "end": 68103.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "12",
+            "6"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 70803.277,
+          "end": 71403.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "0",
+            "1"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 73803.277,
+          "end": 74403.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "8",
+            "11",
+            "9",
+            "4",
+            "1"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 74703.277,
+          "end": 75303.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "6"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "0",
+          "start": 79503.277,
+          "end": 80103.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "2",
+            "14",
+            "7",
+            "15",
+            "13"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "4",
+          "start": 40803.277,
+          "end": 86400.0,
+          "seconds": 45596.723,
+          "departed_vms": [
+            "4"
+          ],
+          "still_empty_at_end": true
+        },
+        {
+          "host": "3",
+          "start": 77103.277,
+          "end": 86400.0,
+          "seconds": 9296.722999999998,
+          "departed_vms": [
+            "4",
+            "14",
+            "10",
+            "5",
+            "0"
           ],
           "still_empty_at_end": true
         }
@@ -12375,6 +13007,283 @@
             "3"
           ],
           "still_empty_at_end": false
+        }
+      ]
+    },
+    "40fourth": {
+      "energy_kwh": 22.340008891666667,
+      "powered_host_hours": 93.84505511766714,
+      "base_energy_kwh": 16.42288464559175,
+      "work_energy_kwh": 5.917124246074918,
+      "emptied_source_events": 13,
+      "occupied_host_hours": 93.83145722222221,
+      "migrations": 87,
+      "cpu_work_loss_percent": 0.006995329991000001,
+      "post_migration_empty_hours": 15.082423055555555,
+      "direct_copy_mi": 30214.646231192433,
+      "remaining_loss_mi": 128742.66227291219,
+      "by_batch_size": {
+        "1": {
+          "batches": 11,
+          "all_residents": 2,
+          "copy_mi": 5195.5718522907855
+        },
+        "2": {
+          "batches": 3,
+          "all_residents": 0,
+          "copy_mi": 2732.2712163201745
+        },
+        "3": {
+          "batches": 9,
+          "all_residents": 3,
+          "copy_mi": 8715.275694215075
+        },
+        "4": {
+          "batches": 7,
+          "all_residents": 5,
+          "copy_mi": 11186.966104946736
+        },
+        "5": {
+          "batches": 3,
+          "all_residents": 3,
+          "copy_mi": 2384.5613634196598
+        }
+      },
+      "by_vm": {
+        "0": {
+          "count": 6,
+          "copy_mi": 1838.3632422004534
+        },
+        "1": {
+          "count": 7,
+          "copy_mi": 2160.11463971506
+        },
+        "2": {
+          "count": 4,
+          "copy_mi": 1709.572603472695
+        },
+        "3": {
+          "count": 7,
+          "copy_mi": 2459.1022398207692
+        },
+        "4": {
+          "count": 3,
+          "copy_mi": 773.4107727294768
+        },
+        "5": {
+          "count": 4,
+          "copy_mi": 1246.9761378175365
+        },
+        "6": {
+          "count": 4,
+          "copy_mi": 1458.4933322839956
+        },
+        "7": {
+          "count": 6,
+          "copy_mi": 1707.3881783251607
+        },
+        "8": {
+          "count": 6,
+          "copy_mi": 2302.139518625784
+        },
+        "9": {
+          "count": 6,
+          "copy_mi": 2313.96035022994
+        },
+        "10": {
+          "count": 6,
+          "copy_mi": 2143.9961048792984
+        },
+        "11": {
+          "count": 4,
+          "copy_mi": 1184.248833835386
+        },
+        "12": {
+          "count": 6,
+          "copy_mi": 2007.8224469376996
+        },
+        "13": {
+          "count": 7,
+          "copy_mi": 2636.6546566759885
+        },
+        "14": {
+          "count": 7,
+          "copy_mi": 2821.399282729567
+        },
+        "15": {
+          "count": 4,
+          "copy_mi": 1451.0038909136197
+        }
+      },
+      "offered_mi": 2272334667.801273,
+      "missed_mi": 158957.3085041046,
+      "during_transfer_mi": 83706.95011280653,
+      "outside_transfer_mi": 75250.3583910229,
+      "repeats": 7,
+      "repeat_loss_mi": 1400.8581296919863,
+      "empty_periods": [
+        {
+          "host": "2",
+          "start": 303.277,
+          "end": 903.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "10",
+            "9",
+            "8"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "0",
+          "start": 8103.277,
+          "end": 10203.277,
+          "seconds": 2100.0,
+          "departed_vms": [
+            "4",
+            "6",
+            "5",
+            "7"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 8403.277,
+          "end": 10503.277,
+          "seconds": 2100.0,
+          "departed_vms": [
+            "2",
+            "12",
+            "13",
+            "3",
+            "7"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 14103.277,
+          "end": 14403.277,
+          "seconds": 300.0,
+          "departed_vms": [
+            "2",
+            "14",
+            "5",
+            "6",
+            "4"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 13803.277,
+          "end": 14403.277,
+          "seconds": 600.0,
+          "departed_vms": [
+            "14",
+            "8",
+            "9"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 15303.277,
+          "end": 19803.277,
+          "seconds": 4499.999999999998,
+          "departed_vms": [
+            "1",
+            "3",
+            "12",
+            "7",
+            "10"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 15003.277,
+          "end": 19803.277,
+          "seconds": 4799.999999999998,
+          "departed_vms": [
+            "3",
+            "13",
+            "15"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 20103.277,
+          "end": 21603.277,
+          "seconds": 1500.0,
+          "departed_vms": [
+            "0"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "1",
+          "start": 39903.277,
+          "end": 54003.277,
+          "seconds": 14100.0,
+          "departed_vms": [
+            "14",
+            "1",
+            "13",
+            "11"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 57003.277,
+          "end": 59703.277,
+          "seconds": 2700.0,
+          "departed_vms": [
+            "7",
+            "12",
+            "8",
+            "5"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "2",
+          "start": 62703.277,
+          "end": 76203.277,
+          "seconds": 13500.0,
+          "departed_vms": [
+            "3"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "4",
+          "start": 78603.277,
+          "end": 81603.277,
+          "seconds": 3000.0,
+          "departed_vms": [
+            "6",
+            "14",
+            "13",
+            "1"
+          ],
+          "still_empty_at_end": false
+        },
+        {
+          "host": "3",
+          "start": 81903.277,
+          "end": 86400.0,
+          "seconds": 4496.722999999998,
+          "departed_vms": [
+            "9",
+            "4",
+            "10",
+            "2"
+          ],
+          "still_empty_at_end": true
         }
       ]
     },
