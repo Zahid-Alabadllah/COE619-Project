@@ -68,7 +68,11 @@ public final class UnderloadReservationPlanner {
             double time = now - 300.0 * offset;
             if (time < 0) return false;
             double total = group.stream().mapToDouble(vm -> ConsolidationExperiment.rawVmDemand(vm, time)).sum();
-            if (total > host.getTotalMipsCapacity()) return false;
+            // The oldest reading is a weaker indication of current demand.
+            double historicalLimit = host.getTotalMipsCapacity();
+            if (steps == 7 && offset == steps && Boolean.getBoolean("coe619.relaxOldestDemand"))
+                historicalLimit *= 1.05;
+            if (total > historicalLimit) return false;
         }
         return true;
     }

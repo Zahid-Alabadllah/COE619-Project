@@ -33,6 +33,7 @@ param(
     [switch]$ReactiveReliefMargin,
     [switch]$ReliefForecastBuffer,
     [switch]$WiderReliefWarning,
+    [switch]$RelaxOldestDemand,
     [switch]$HourDemandFourthOnly,
     [switch]$HourDemandFifthOnly,
     [switch]$HourDemandGuard,
@@ -172,6 +173,10 @@ try {
     if ($WiderReliefWarning) {
         if (!$EarlyBusyRelief) { throw 'Wider warning requires EarlyBusyRelief' }
         $properties += ' -Dcoe619.widerReliefWarning=true'
+    }
+    if ($RelaxOldestDemand) {
+        if (!$HourDemandFourthOnly -or $HourDemandSteps -ne 7) { throw 'Oldest-reading allowance requires seven readings on four-VM moves' }
+        $properties += ' -Dcoe619.relaxOldestDemand=true'
     }
     if ($HourDemandFourthOnly) {
         if (!$HourDemandGuard -or $HourDemandFifthOnly) { throw 'Fourth-only history requires its own demand check' }

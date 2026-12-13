@@ -141,3 +141,15 @@ The experiment used eight five-minute readings for optional four-VM moves. Other
 | Heavy | 24.38789 to 22.34001 | 281 to 87 | 0.0123784% to 0.0069953% |
 
 The light group matched the 35- and 45-minute results. The middle group missed both the energy and CPU targets. The heavy group passed all three measures. All nine simulations passed power, placement and CPU accounting checks. Fresh validation was deferred because two groups missed a target.
+
+## Small allowance for the oldest reading in the 35-minute check
+
+For four-VM moves, the six most recent five-minute readings kept the full capacity limit. The seventh reading could exceed capacity by up to 5%. Current demand and forecast limits stayed the same.
+
+| Azure day-four group | Baseline to candidate energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.57338 | 99 to 66 | 0.0047961% to 0.0044649% |
+| Middle | 19.43930 to 19.45324 | 177 to 131 | 0.0082234% to 0.0084902% |
+| Heavy | 24.38789 to 22.00387 | 281 to 60 | 0.0123784% to 0.0058834% |
+
+The light and middle groups matched the strict 35-minute check. The heavy group improved on all three measures relative to the strict check. All nine simulations passed power, placement and CPU accounting checks. Fresh validation was deferred because the light and middle groups missed the per-group target.
