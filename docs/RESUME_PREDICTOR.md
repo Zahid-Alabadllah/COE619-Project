@@ -714,3 +714,15 @@ The experiment shortened the history check for optional four-VM moves from nine 
 | Heavy | 24.38789 to 22.38290 | 281 to 58 | 0.0123784% to 0.0053206% |
 
 Compared with 45 minutes, energy fell in the light and middle groups but both made more moves and lost more CPU work. The light group effectively tied baseline energy and the middle group saved 0.08%. Both missed the per-group CPU target, so fresh validation was deferred. All nine simulations passed the power, placement and CPU accounting checks.
+
+## Thirty-five-minute CPU history check for four-VM moves
+
+The experiment used seven five-minute readings for optional four-VM moves. Other settings matched the 30- and 45-minute checks.
+
+| Azure day-four group | Baseline to candidate energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.57338 | 99 to 66 | 0.0047961% to 0.0044649% |
+| Middle | 19.43930 to 19.45324 | 177 to 131 | 0.0082234% to 0.0084902% |
+| Heavy | 24.38789 to 22.48599 | 281 to 90 | 0.0123784% to 0.0072416% |
+
+The light group matched the 45-minute check. The middle group used 0.07% more energy than the baseline and missed more CPU work. The heavy group saved 7.80% energy and improved both other metrics. All nine simulations passed power, placement and CPU accounting checks. The light and middle groups missed the per-group target for fresh validation.
