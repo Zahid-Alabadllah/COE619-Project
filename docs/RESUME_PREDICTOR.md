@@ -690,3 +690,15 @@ The test kept the nine-reading check for optional five-VM evacuations and used t
 | Heavy | 24.38789 to 22.44196 | 281 to 79 | 0.0123784% to 0.0064933% |
 
 All nine runs passed power, placement and CPU accounting checks. The light group matched the frozen early-warning rule on the three main metrics. Compared with checking both four- and five-VM moves, energy improved in the light and middle groups, while missed work rose in both. The per-group CPU target for fresh validation was missed.
+
+## Applying the 45-minute check only to four-VM moves
+
+The test checked nine past CPU readings only for optional four-VM evacuations. Five-VM moves retained the earlier current and forecast CPU limits.
+
+| Azure day-four group | Energy baseline to candidate (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.57338 | 99 to 66 | 0.0047961% to 0.0044649% |
+| Middle | 19.43930 to 19.55472 | 177 to 119 | 0.0082234% to 0.0077124% |
+| Heavy | 24.38789 to 22.16486 | 281 to 83 | 0.0123784% to 0.0068997% |
+
+Missed CPU work and migrations fell in all three groups. Light and middle energy rose 0.56% and 0.59%. Heavy energy fell 9.12%. All nine simulations passed power, placement and CPU accounting checks. The light and middle groups missed the energy target for fresh validation.

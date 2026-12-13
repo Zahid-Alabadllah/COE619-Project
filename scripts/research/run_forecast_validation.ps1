@@ -33,6 +33,7 @@ param(
     [switch]$ReactiveReliefMargin,
     [switch]$ReliefForecastBuffer,
     [switch]$WiderReliefWarning,
+    [switch]$HourDemandFourthOnly,
     [switch]$HourDemandFifthOnly,
     [switch]$HourDemandGuard,
     [ValidateRange(1,12)][int]$HourDemandSteps=12,
@@ -171,6 +172,10 @@ try {
     if ($WiderReliefWarning) {
         if (!$EarlyBusyRelief) { throw 'Wider warning requires EarlyBusyRelief' }
         $properties += ' -Dcoe619.widerReliefWarning=true'
+    }
+    if ($HourDemandFourthOnly) {
+        if (!$HourDemandGuard -or $HourDemandFifthOnly) { throw 'Fourth-only history requires its own demand check' }
+        $properties += ' -Dcoe619.hourDemandFourthOnly=true'
     }
     if ($HourDemandFifthOnly) {
         if (!$HourDemandGuard) { throw 'Fifth-only history requires the long demand check' }
