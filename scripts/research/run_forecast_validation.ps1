@@ -33,6 +33,7 @@ param(
     [switch]$ReactiveReliefMargin,
     [switch]$ReliefForecastBuffer,
     [switch]$WiderReliefWarning,
+    [switch]$HourDemandFifthOnly,
     [switch]$HourDemandGuard,
     [ValidateRange(1,12)][int]$HourDemandSteps=12,
     [switch]$RecentDemandGuard,
@@ -170,6 +171,10 @@ try {
     if ($WiderReliefWarning) {
         if (!$EarlyBusyRelief) { throw 'Wider warning requires EarlyBusyRelief' }
         $properties += ' -Dcoe619.widerReliefWarning=true'
+    }
+    if ($HourDemandFifthOnly) {
+        if (!$HourDemandGuard) { throw 'Fifth-only history requires the long demand check' }
+        $properties += ' -Dcoe619.hourDemandFifthOnly=true'
     }
     if ($HourDemandGuard) {
         if (!$EarlyBusyRelief -or !$FifthHeadroom -or $RecentDemandGuard) { throw 'Hour guard requires the frozen five-VM experiment' }

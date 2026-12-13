@@ -678,3 +678,15 @@ Compared six and nine five-minute readings with the existing twelve-reading chec
 | Heavy | 45 min | 22.06236 | 66 | 0.0057270% |
 
 The light baseline used 15.48683 kWh, made 99 moves, and missed 0.0047961% of work. A 30-minute check nearly tied energy but missed more work. At 45 minutes it matched the one-hour rule, which improved CPU delivery but used 0.84% more energy than baseline. The middle group matched the one-hour rule under both shorter checks and still exceeded baseline CPU loss of 0.0082234%. Both variants beat baseline on all three measures in the heavy group. All 18 simulations passed power, placement and CPU accounting checks. The per-group target for fresh validation was missed.
+
+## Applying the 45-minute check only to five-VM moves
+
+The test kept the nine-reading check for optional five-VM evacuations and used the frozen early-warning rule's existing checks for smaller moves.
+
+| Azure day-four group | Energy baseline to candidate (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.35508 | 99 to 77 | 0.0047961% to 0.0052401% |
+| Middle | 19.43930 to 19.04488 | 177 to 140 | 0.0082234% to 0.0090771% |
+| Heavy | 24.38789 to 22.44196 | 281 to 79 | 0.0123784% to 0.0064933% |
+
+All nine runs passed power, placement and CPU accounting checks. The light group matched the frozen early-warning rule on the three main metrics. Compared with checking both four- and five-VM moves, energy improved in the light and middle groups, while missed work rose in both. The per-group CPU target for fresh validation was missed.
