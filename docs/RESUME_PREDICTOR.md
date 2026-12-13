@@ -652,3 +652,15 @@ If the usual VM choice would leave the source above physical CPU capacity after 
 | Heavy | 24.38789 to 21.55184 | 281 to 71 | 0.0123784% to 0.0075335% |
 
 Against the frozen early-warning rule, middle-group energy increased from 19.17740 to 19.19169 kWh. Migrations fell from 174 to 151 and missed work fell from 0.0092233% to 0.0085918%. The light group performed worse on all three metrics. The heavy group tied on all three. All nine simulations passed power, placement and CPU accounting checks. The light and middle groups missed the per-group CPU target for fresh validation.
+
+## One-hour CPU history check for large shutdown moves
+
+For optional four- and five-VM moves, the experimental policy checks the proposed destination group at each of the previous twelve five-minute readings. It rejects that destination if the group would have exceeded physical capacity at any point. It retains the current and forecast checks and the separate overload relief path.
+
+| Azure day-four group | Baseline to candidate energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.48683 to 15.61697 | 99 to 61 | 0.0047961% to 0.0043718% |
+| Middle | 19.43930 to 19.33672 | 177 to 133 | 0.0082234% to 0.0085970% |
+| Heavy | 24.38789 to 22.48529 | 281 to 57 | 0.0123784% to 0.0055982% |
+
+Against the frozen early-warning rule, all three groups had fewer migrations and missed less CPU work but consumed more energy. Against the four-VM baseline, the light group failed on energy and the middle group failed on missed work. All nine simulations passed power, placement, and CPU accounting checks. The candidate missed the target for fresh validation.

@@ -62,9 +62,9 @@ public final class UnderloadReservationPlanner {
         if(Boolean.getBoolean("coe619.fluidCpu"))return ConsolidationExperiment.rawVmDemand(vm,vm.getSimulation().clock());
         return vm.getCpuPercentRequested() * vm.getTotalMipsCapacity();
     }
-    private static boolean recentDemandFits(Host host, Set<Vm> group) {
+    private static boolean recentDemandFits(Host host, Set<Vm> group, int steps) {
         double now = host.getSimulation().clock();
-        for (int offset = 1; offset <= 3; offset++) {
+        for (int offset = 1; offset <= steps; offset++) {
             double time = now - 300.0 * offset;
             if (time < 0) return false;
             double total = group.stream().mapToDouble(vm -> ConsolidationExperiment.rawVmDemand(vm, time)).sum();
@@ -547,7 +547,9 @@ public final class UnderloadReservationPlanner {
                         Set<Vm> group=Collections.newSetFromMap(new IdentityHashMap<>());
                         group.addAll(room.members);group.add(vm);
                         if (candidates.size() == 5 && Boolean.getBoolean("coe619.recentDemandGuard")
-                            && !recentDemandFits(target, group)) continue;
+                            && !recentDemandFits(target, group, 3)) continue;
+                        if (candidates.size() >= 4 && Boolean.getBoolean("coe619.hourDemandGuard")
+                            && !recentDemandFits(target, group, 12)) continue;
                         double load=ranking.equals("forecast")?groupRiskForecast(target,group)
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
                         cost=-load/capacity;
