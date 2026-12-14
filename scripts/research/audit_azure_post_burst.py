@@ -2,11 +2,14 @@
 import gzip
 import itertools
 import json
+import sys
 
 from audit_selection_energy import ROOT, RESULTS, audit
 from lad_candidate import select
 
-folder = RESULTS / "online_holdout_20190250"
+day = sys.argv[1] if len(sys.argv) > 1 else "20190250"
+candidate = "safe4" if day == "20190250" else "45fourth"
+folder = RESULTS / f"online_holdout_{day}"
 window = range(460, 576, 5)
 traces = [
     [float(x) * 20 for x in (ROOT / name).read_text().splitlines()]
@@ -48,7 +51,7 @@ def load_run(run):
     return owners, sorted(moves), forecast, decisions
 
 
-def assignments(residents, blocked, reading, predicted=None, batch_limit=4):
+def assignments(residents, blocked, reading, predicted=None, batch_limit=4, history=()):
     """Keep each resident in place except for the VMs from one source."""
     output = {}
     for source, vms in residents.items():
@@ -67,6 +70,9 @@ def assignments(residents, blocked, reading, predicted=None, batch_limit=4):
                 any(predicted[v] is None for v in groups[h]) or sum(predicted[v] for v in groups[h]) > 7600
                 for h in set(destinations)
             ):
+                continue
+            if len(vms) == 4 and any(sum(past[v] for v in groups[h]) > 8000
+                                     for h in set(destinations) for past in history):
                 continue
             output[source] = list(zip(vms, destinations))
             break
@@ -89,7 +95,7 @@ def occupied_minutes(owners, moves, start, end):
 
 
 report = {}
-for label in ("cap4", "safe4"):
+for label in ("cap4", candidate):
     run = folder / f"unseen_{label}"
     owners, moves, forecast, decisions = load_run(run)
     window_occupancy = occupied_minutes(owners, moves, 460 * 60, 575 * 60)
@@ -109,12 +115,16 @@ for label in ("cap4", "safe4"):
         reading = [load[t // 300] for load in traces]
         # Treat sources and destinations above the physical limit as busy with overload relief.
         blocked |= {h for h,vms in residents.items() if sum(reading[v] for v in vms) > 8000}
-        predicted = replayed[t // 300]
+        predicted = replayed[t // 300].copy()
         for vm, estimate in enumerate(predicted):
             if (t, vm) in forecast:
-                assert abs(forecast[t, vm] - estimate) < 1e-6, (label, t, vm)
+                if day == "20190250":
+                    assert abs(forecast[t, vm] - estimate) < 1e-6, (label, t, vm)
+                predicted[vm] = forecast[t, vm]
         actual_next = [load[min(t // 300 + 1, 287)] for load in traces]
-        rows.append(dict(minute=t // 60, residents=residents, blocked=sorted(blocked),
+        history = [[load[t // 300 - j] for load in traces] for j in range(1, 10) if t // 300 >= j]
+        history_feasible = assignments(residents, blocked, reading, predicted, batch_limit=5, history=history)
+        rows.append(dict(history_feasible=history_feasible, forecast_values_logged=sum((t,v) in forecast for v in range(16)),minute=t // 60, residents=residents, blocked=sorted(blocked),
                          current=assignments(residents, blocked, reading),
                          forecast=assignments(residents, blocked, reading, predicted),
                          next_reading=assignments(residents, blocked, reading, actual_next),
@@ -128,4 +138,4 @@ for label in ("cap4", "safe4"):
     print("window occupied server-minutes", window_occupancy)
     print("full day feasible points", {key: sum(bool(r[key]) for r in rows)
                                        for key in ("current", "forecast", "next_reading")})
-(RESULTS / "azure_day3/post_burst_placement.json").write_text(json.dumps(report, indent=2) + "\n")
+(RESULTS / ("azure_day3/post_burst_placement.json" if day == "20190250" else f"azure_day4/{day}_placement_screen.json")).write_text(json.dumps(report, indent=2) + "\n")

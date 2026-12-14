@@ -750,3 +750,15 @@ For four-VM moves, the six most recent five-minute readings kept the full capaci
 | Heavy | 24.38789 to 22.00387 | 281 to 60 | 0.0123784% to 0.0058834% |
 
 The light and middle groups matched the strict 35-minute check. The heavy group improved on all three measures relative to the strict check. All nine simulations passed power, placement and CPU accounting checks. Fresh validation was deferred because the light and middle groups missed the per-group target.
+
+## Energy gap after the four-VM history experiments
+
+The 45-minute check on four-VM moves beat baseline on migrations and missed CPU work in all three day-four groups. The measured light and middle energy gaps came almost entirely from total powered-on time. Light used 68.927 versus 68.433 server-hours, about 29.7 extra server-minutes. Middle used 84.769 versus 84.110 server-hours, about 39.6 extra server-minutes. The delivered-work energy differences were below 0.00003 kWh in each group. Evidence is in azure_day4/relief_variants.json.
+
+Use this policy as the starting point for the next diagnostic. Compare occupied and powered time across the full day to find intervals where the candidate kept an extra server online. Check whether complete VM moves could release that server while passing current, forecast and recent-history CPU checks. Treat any offline feasibility result as a lead. Confirm gains in simulation against the four-VM baseline in all groups before testing on a fresh day.
+
+## Where the 45-minute rule spent its extra powered time
+
+The full-day occupancy audit agrees with the power ledger. The largest light-group gap was 25 occupied server-minutes during simulation hour 13. The largest middle-group gap was about 35 during hour 17. At five-minute boundaries in those hours, the fixed-placement screen first found a feasible source evacuation at minute 810 and 1070 respectively. The simulator selected a shutdown plan at both points. The screen checks receiving servers against current and predicted CPU demand, the VM count from resource limits, and the previous nine readings for four-VM moves. It holds all VMs outside the evacuated source in place. Forecast values come from the log where available, with a trace-prefix estimate elsewhere. The latter is approximate and may differ from the simulator's observed history.
+
+Earlier in those hours, total CPU demand sometimes fit on fewer servers even though no single-source move passed the screen. This is a lead for a targeted redistribution test, with CPU, RAM, bandwidth, storage and transfer feasibility checked before using it in simulation. Total CPU capacity alone cannot establish that a placement works. The energy target still has to be demonstrated across groups and then checked on fresh workloads.
