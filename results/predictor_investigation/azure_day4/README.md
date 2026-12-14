@@ -272,3 +272,5 @@ Across the three matched 24-hour simulations, energy fell 4.00%, migrations fell
 
 Freeze the candidate before testing day 5. Use trace seconds [345600, 432000), VM identifiers starting with g through n, and the existing selection procedure. Take 16 unique complete VM CPU files per daily average range (45% to under 55%, 60% to under 70%, 75% to under 85%), highest variance first. Reject previously used VM identities and file hashes. Each group must use less energy, make fewer migrations and miss less requested CPU work than the four-VM baseline.
 [Matched results](residual_fullram_comparison.json). Reproduce the development candidate in a clean run directory with `./scripts/research/run_azure_45fourth.ps1 -FullRamHistory`.
+
+[Fresh Azure test and limits of the result](../azure_day5/README.md).

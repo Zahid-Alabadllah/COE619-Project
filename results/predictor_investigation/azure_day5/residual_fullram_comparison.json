@@ -1,0 +1,77 @@
+{
+  "20190450": {
+    "unseen_cap4": {
+      "energy_kwh": 15.953107463888887,
+      "powered_host_hours": 69.94571044819517,
+      "migrations": 174,
+      "cpu_work_loss_percent": 0.011686193170000001,
+      "offered_mi": 1425808146.7089384,
+      "missed_mi": 166622.69432091713,
+      "direct_copy_mi": 71243.79787585812,
+      "remaining_loss_mi": 95378.89644505901
+    },
+    "residual_fullram": {
+      "energy_kwh": 15.820889394444444,
+      "powered_host_hours": 69.19022133186505,
+      "migrations": 129,
+      "cpu_work_loss_percent": 0.01188748598,
+      "offered_mi": 1425808146.708938,
+      "missed_mi": 169492.74360203743,
+      "direct_copy_mi": 50673.96975225279,
+      "remaining_loss_mi": 118818.77384978463
+    },
+    "energy_saved_percent": 0.8287919437873104,
+    "server_minutes_saved": 45.3293469798075,
+    "passed": false
+  },
+  "20190465": {
+    "unseen_cap4": {
+      "energy_kwh": 18.83565511666667,
+      "powered_host_hours": 81.43658043930289,
+      "migrations": 130,
+      "cpu_work_loss_percent": 0.005970489455,
+      "offered_mi": 1760458467.26599,
+      "missed_mi": 105107.9871442318,
+      "direct_copy_mi": 60636.003479660474,
+      "remaining_loss_mi": 44471.98366457132
+    },
+    "residual_fullram": {
+      "energy_kwh": 18.601375516666668,
+      "powered_host_hours": 80.0977857756141,
+      "migrations": 95,
+      "cpu_work_loss_percent": 0.005764009157,
+      "offered_mi": 1760458467.2659893,
+      "missed_mi": 101472.98725628853,
+      "direct_copy_mi": 42634.000805572185,
+      "remaining_loss_mi": 58838.986450716344
+    },
+    "energy_saved_percent": 1.2438091404248452,
+    "server_minutes_saved": 80.32767982132725,
+    "passed": true
+  },
+  "20190480": {
+    "unseen_cap4": {
+      "energy_kwh": 22.152746183333335,
+      "powered_host_hours": 93.92742267308171,
+      "migrations": 76,
+      "cpu_work_loss_percent": 0.0036432454659999997,
+      "offered_mi": 2194811693.146396,
+      "missed_mi": 79962.37748718262,
+      "direct_copy_mi": 35030.036368182686,
+      "remaining_loss_mi": 44932.34111899993
+    },
+    "residual_fullram": {
+      "energy_kwh": 22.151417461111112,
+      "powered_host_hours": 93.91923067030598,
+      "migrations": 19,
+      "cpu_work_loss_percent": 0.001808315694,
+      "offered_mi": 2194811693.146397,
+      "missed_mi": 39689.12429237366,
+      "direct_copy_mi": 8332.408100981353,
+      "remaining_loss_mi": 31356.716191392305
+    },
+    "energy_saved_percent": 0.005998002284801629,
+    "server_minutes_saved": 0.49152016654375075,
+    "passed": true
+  }
+}

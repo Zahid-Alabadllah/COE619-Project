@@ -866,3 +866,19 @@ The first difference between the fixed 20- and 25-minute runs explained why this
 Across the three matched 24-hour simulations, energy fell 4.00%, migrations fell from 557 to 260 and missed work fell 35.58% relative to baseline. Most energy savings came from heavy. Each group received identical CPU requests under both rules. All nine candidate-batch policy runs passed power, placement and continuous work checks. All 40,699 checked forecasts matched their replay. Both policies use forecasts, so the comparison measures the whole policy.
 
 Freeze the candidate before testing day 5. Use trace seconds [345600, 432000), VM identifiers starting with g through n, and the existing selection procedure. Take 16 unique complete VM CPU files per daily average range (45% to under 55%, 60% to under 70%, 75% to under 85%), highest variance first. Reject previously used VM identities and file hashes. Each group must use less energy, make fewer migrations and miss less requested CPU work than the four-VM baseline.
+
+## Fresh Azure test of the memory-aware rule
+
+All 3 development groups passed. On 48 new Azure VMs, middle and heavy passed all 3 measures. Light used less energy and made fewer moves, but missed slightly more CPU work. Keep the four-VM baseline as the reference and the new rule as a candidate.
+
+The rule checks 20 minutes of CPU history for four-VM moves. It checks 25 minutes if adding a VM would fill the destination's memory. This gives the planner one more reading to check before it uses the last available space. The same rule ran on each group. Commit 944c910 fixed the settings before the new tests.
+
+| Group | Energy saved | Powered server-minutes saved | Migrations, baseline to candidate | Requested CPU work missed, baseline to candidate |
+|---|---:|---:|---:|---:|
+| Light | 0.83% | 45.33 | 174 to 129 | 0.011686% to 0.011887% |
+| Middle | 1.24% | 80.33 | 130 to 95 | 0.005970% to 0.005764% |
+| Heavy | 0.006% | 0.49 | 76 to 19 | 0.003643% to 0.001808% |
+
+Across the 3 groups, total energy fell from 56.9415 to 56.5737 kWh. The 0.65% saving came almost entirely from light and middle. Migrations fell from 380 to 243. For the same processing requests, the amount of CPU work missed fell 11.67%. Both rules use forecasts. This test compares complete policies, so the forecast's independent energy contribution remains open.
+
+In light, the new rule reduced CPU loss from copying VMs by about 20,570 million instructions (MI). CPU loss from competing demands rose by about 23,440 MI. The largest extra loss was 6,791 MI in the 5-minute interval starting at minute 735. At its start, the busiest server faced 10,114 MI per second with 8,000 available. Under the four-VM rule the busiest server faced 8,179. Investigate whether an earlier move put several VMs with simultaneous demand spikes on the same server. Treat this day as development data for any further tuning.
