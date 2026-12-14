@@ -792,3 +792,9 @@ The simulator completed all 3 planned moves in 9.8304 seconds. At the next 5-min
 | 45-minute rule with targeted replay | 19.628226 | 137 | 0.0087109% |
 
 All 3 policy runs cleared the power, forecast history, placement, and continuous CPU work checks. The replay is a diagnostic on a previously examined workload. It is rejected as a policy change. The next analysis should test whether a plan leaves enough capacity over several readings, especially on the server that donated helper VMs and then received the evacuated VM.
+
+## CPU headroom after evacuation and light-group replay
+
+The offline audit holds each proposed placement fixed and checks recorded CPU demand for 30 minutes. In the middle-group replay at minute 860, server 0 would need 7,858 of its 8,000 MIPS at the next update, above the 7,600 MIPS planning limit. A different server would exceed physical capacity 15 minutes after the move. Every screened middle-group plan exceeded physical capacity within 30 minutes under fixed placement. This uses future readings for diagnosis only.
+
+The light-group plan at minute 685 stayed within physical CPU capacity in the offline audit. The live replay emptied its source 14.84 minutes before that source was used again. Compared with the four-VM baseline, the replay used 15.370457 instead of 15.486825 kWh and made 82 instead of 99 migrations. The share of requested CPU work missed increased from 0.0047961% to 0.0053649%. Compared with the 45-minute rule, the replay saved 69.6 powered server-minutes and made 16 more migrations. All 3 policy runs passed the power, forecast history, placement and continuous CPU-work checks. The replay misses the CPU target, so fresh validation is deferred.

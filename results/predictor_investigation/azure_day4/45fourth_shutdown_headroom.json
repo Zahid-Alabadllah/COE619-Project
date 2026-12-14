@@ -1,0 +1,468 @@
+{
+  "20190350": [
+    {
+      "minute": 335,
+      "source": 2,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 0,
+          "demand_mips": 7388.581
+        },
+        {
+          "offset": 5,
+          "host": 0,
+          "demand_mips": 7358.961
+        },
+        {
+          "offset": 10,
+          "host": 0,
+          "demand_mips": 7372.365
+        },
+        {
+          "offset": 15,
+          "host": 0,
+          "demand_mips": 8679.931
+        },
+        {
+          "offset": 20,
+          "host": 0,
+          "demand_mips": 8347.543
+        },
+        {
+          "offset": 25,
+          "host": 0,
+          "demand_mips": 8643.387
+        },
+        {
+          "offset": 30,
+          "host": 1,
+          "demand_mips": 8645.318
+        }
+      ]
+    },
+    {
+      "minute": 685,
+      "source": 1,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 2,
+          "demand_mips": 7367.155
+        },
+        {
+          "offset": 5,
+          "host": 2,
+          "demand_mips": 6062.085
+        },
+        {
+          "offset": 10,
+          "host": 2,
+          "demand_mips": 7434.837
+        },
+        {
+          "offset": 15,
+          "host": 2,
+          "demand_mips": 7825.55
+        },
+        {
+          "offset": 20,
+          "host": 2,
+          "demand_mips": 7365.666
+        },
+        {
+          "offset": 25,
+          "host": 2,
+          "demand_mips": 6174.177
+        },
+        {
+          "offset": 30,
+          "host": 2,
+          "demand_mips": 6050.255
+        }
+      ]
+    },
+    {
+      "minute": 690,
+      "source": 1,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 2,
+          "demand_mips": 6062.899
+        },
+        {
+          "offset": 5,
+          "host": 2,
+          "demand_mips": 6723.994
+        },
+        {
+          "offset": 10,
+          "host": 0,
+          "demand_mips": 6428.11
+        },
+        {
+          "offset": 15,
+          "host": 2,
+          "demand_mips": 6024.851
+        },
+        {
+          "offset": 20,
+          "host": 0,
+          "demand_mips": 6059.098
+        },
+        {
+          "offset": 25,
+          "host": 0,
+          "demand_mips": 6612.47
+        },
+        {
+          "offset": 30,
+          "host": 0,
+          "demand_mips": 4878.812
+        }
+      ]
+    },
+    {
+      "minute": 695,
+      "source": 1,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 2,
+          "demand_mips": 6723.994
+        },
+        {
+          "offset": 5,
+          "host": 0,
+          "demand_mips": 6428.11
+        },
+        {
+          "offset": 10,
+          "host": 2,
+          "demand_mips": 6024.851
+        },
+        {
+          "offset": 15,
+          "host": 0,
+          "demand_mips": 6059.098
+        },
+        {
+          "offset": 20,
+          "host": 0,
+          "demand_mips": 6612.47
+        },
+        {
+          "offset": 25,
+          "host": 0,
+          "demand_mips": 4878.812
+        },
+        {
+          "offset": 30,
+          "host": 2,
+          "demand_mips": 6842.738
+        }
+      ]
+    },
+    {
+      "minute": 1215,
+      "source": 0,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 1,
+          "demand_mips": 7424.201
+        },
+        {
+          "offset": 5,
+          "host": 1,
+          "demand_mips": 7820.497
+        },
+        {
+          "offset": 10,
+          "host": 1,
+          "demand_mips": 8828.964
+        },
+        {
+          "offset": 15,
+          "host": 1,
+          "demand_mips": 9153.871
+        },
+        {
+          "offset": 20,
+          "host": 1,
+          "demand_mips": 8137.944
+        },
+        {
+          "offset": 25,
+          "host": 2,
+          "demand_mips": 7106.742
+        },
+        {
+          "offset": 30,
+          "host": 2,
+          "demand_mips": 7118.053
+        }
+      ]
+    }
+  ],
+  "20190365": [
+    {
+      "minute": 810,
+      "source": 2,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 0,
+          "demand_mips": 7589.48
+        },
+        {
+          "offset": 5,
+          "host": 0,
+          "demand_mips": 7523.754
+        },
+        {
+          "offset": 10,
+          "host": 0,
+          "demand_mips": 8278.932
+        },
+        {
+          "offset": 15,
+          "host": 3,
+          "demand_mips": 7650.26
+        },
+        {
+          "offset": 20,
+          "host": 3,
+          "demand_mips": 7320.994
+        },
+        {
+          "offset": 25,
+          "host": 0,
+          "demand_mips": 8493.387
+        },
+        {
+          "offset": 30,
+          "host": 0,
+          "demand_mips": 8288.149
+        }
+      ]
+    },
+    {
+      "minute": 850,
+      "source": 2,
+      "transfer_window_clear": false,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 0,
+          "demand_mips": 7884.16
+        },
+        {
+          "offset": 5,
+          "host": 1,
+          "demand_mips": 7556.392
+        },
+        {
+          "offset": 10,
+          "host": 1,
+          "demand_mips": 7777.361
+        },
+        {
+          "offset": 15,
+          "host": 0,
+          "demand_mips": 8137.271
+        },
+        {
+          "offset": 20,
+          "host": 0,
+          "demand_mips": 8615.497
+        },
+        {
+          "offset": 25,
+          "host": 0,
+          "demand_mips": 8466.803
+        },
+        {
+          "offset": 30,
+          "host": 0,
+          "demand_mips": 9304.202
+        }
+      ]
+    },
+    {
+      "minute": 860,
+      "source": 2,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 0,
+          "demand_mips": 7455.068
+        },
+        {
+          "offset": 5,
+          "host": 0,
+          "demand_mips": 7858.118
+        },
+        {
+          "offset": 10,
+          "host": 0,
+          "demand_mips": 7885.737
+        },
+        {
+          "offset": 15,
+          "host": 1,
+          "demand_mips": 8182.232
+        },
+        {
+          "offset": 20,
+          "host": 1,
+          "demand_mips": 8612.884
+        },
+        {
+          "offset": 25,
+          "host": 1,
+          "demand_mips": 8452.568
+        },
+        {
+          "offset": 30,
+          "host": 0,
+          "demand_mips": 8030.808
+        }
+      ]
+    },
+    {
+      "minute": 1000,
+      "source": 1,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 2,
+          "demand_mips": 6925.347
+        },
+        {
+          "offset": 5,
+          "host": 0,
+          "demand_mips": 6785.258
+        },
+        {
+          "offset": 10,
+          "host": 0,
+          "demand_mips": 6638.836
+        },
+        {
+          "offset": 15,
+          "host": 3,
+          "demand_mips": 8595.591
+        },
+        {
+          "offset": 20,
+          "host": 0,
+          "demand_mips": 9053.803
+        },
+        {
+          "offset": 25,
+          "host": 0,
+          "demand_mips": 7126.318
+        },
+        {
+          "offset": 30,
+          "host": 2,
+          "demand_mips": 7208.625
+        }
+      ]
+    },
+    {
+      "minute": 1005,
+      "source": 0,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 3,
+          "demand_mips": 6731.192
+        },
+        {
+          "offset": 5,
+          "host": 3,
+          "demand_mips": 6885.228
+        },
+        {
+          "offset": 10,
+          "host": 3,
+          "demand_mips": 8403.689
+        },
+        {
+          "offset": 15,
+          "host": 3,
+          "demand_mips": 9726.406
+        },
+        {
+          "offset": 20,
+          "host": 3,
+          "demand_mips": 9264.158
+        },
+        {
+          "offset": 25,
+          "host": 3,
+          "demand_mips": 9200.961
+        },
+        {
+          "offset": 30,
+          "host": 3,
+          "demand_mips": 9098.478
+        }
+      ]
+    },
+    {
+      "minute": 1010,
+      "source": 0,
+      "transfer_window_clear": true,
+      "observations": [
+        {
+          "offset": 0,
+          "host": 3,
+          "demand_mips": 6894.097
+        },
+        {
+          "offset": 5,
+          "host": 1,
+          "demand_mips": 7771.143
+        },
+        {
+          "offset": 10,
+          "host": 1,
+          "demand_mips": 8626.333
+        },
+        {
+          "offset": 15,
+          "host": 3,
+          "demand_mips": 7429.295
+        },
+        {
+          "offset": 20,
+          "host": 3,
+          "demand_mips": 7418.183
+        },
+        {
+          "offset": 25,
+          "host": 1,
+          "demand_mips": 8040.462
+        },
+        {
+          "offset": 30,
+          "host": 1,
+          "demand_mips": 7172.415
+        }
+      ]
+    }
+  ]
+}
