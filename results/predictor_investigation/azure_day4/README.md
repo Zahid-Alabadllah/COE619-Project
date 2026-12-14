@@ -220,3 +220,17 @@ All 15 simulations from the five completed replays passed power, forecast histor
 
 The 30-minute screen checked all enumerated final placements against the six following CPU readings. It found one qualifying middle-group time, minute 850, with a different three-move plan. The simulator rejected its first move during live admission. The light-group minute-685 replay with largest-VM overload relief also stopped because the earlier policy change altered placement and the scripted VM was absent from its expected source. Neither failed replay produces a comparable result. Future CPU readings in this screen were used solely for diagnosis. In the six-reading output the legacy field fits_actual_next_reading refers to all six readings.
 [Light-group CPU work audit](20190350_replay_685_work.json) and [30-minute placement screen](45fourth_sequential_observed_6.json).
+
+## Check CPU demand left behind after overload relief
+
+After the existing relief checks allow VM selection, the candidate checks what would stay on an overloaded server if the normal choice moved. If the remaining VMs would exceed CPU capacity now or at the next reading according to the forecast, it looks for the smallest VM whose departure clears both checks. The existing selection remains the fallback. There are no workload-specific times or replay moves in this rule.
+
+| Azure group | Baseline to candidate energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.486825 to 15.355113 | 99 to 77 | 0.0047961% to 0.0043415% |
+| Middle | 19.439303 to 19.787073 | 177 to 85 | 0.0082234% to 0.0048455% |
+| Heavy | 24.387893 to 22.252660 | 281 to 91 | 0.0123784% to 0.0071349% |
+
+The light and heavy groups pass all three targets. The middle group used 1.79% more energy and accumulated 119.2 extra powered server-minutes versus baseline. It emptied a source 13 times versus 28 for baseline and 20 for the unchanged 45-minute rule. Those counts describe placement behavior, and the power ledger confirms the extra runtime. Fresh validation was deferred.
+
+Compared with the unchanged 45-minute rule, the light replay at minute 685 added 6,171 MI of direct migration copy loss and 5,963 MI of other CPU loss. The new rule, without any scripted moves, reduced both components versus the four-VM baseline in this group. All 9 simulations passed the power, placement and CPU work checks. Forecast replay matched exactly for every group. The run options differ from the 45-minute policy only by the new flag. Reproduce with scripts/research/run_azure_45fourth.ps1 -CheckResidualDemand.

@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^20[0-9]{6}$')][string]$Day,
     [ValidateSet('online','half','control','online_guard','mean_guard','robust_guard')][string]$Model = 'online',
     [string]$Label = '',
+    [switch]$CheckResidualDemand,
     [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
     [switch]$StablePlanning,
     [switch]$ReadOnlyUnderload,
@@ -342,6 +343,10 @@ try {
     $log = "target/forecast-$Day-$Label.log"
     New-Item -ItemType Directory -Path target -Force | Out-Null
     $started = (Get-Date).ToUniversalTime().ToString('o')
+    if ($CheckResidualDemand) {
+        if (!$FitRelief) { throw 'Checking residual demand requires FitRelief' }
+        $properties += ' -Dcoe619.checkResidualDemand=true'
+    }
     if ($TransferReplay) {
         if (!$FluidCpu) { throw 'Transfer replay requires FluidCpu' }
         $properties += " -Dcoe619.transferReplay=$TransferReplay"

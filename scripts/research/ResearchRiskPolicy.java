@@ -128,6 +128,17 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
                 if (!(host.getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy risk)
                     || !risk.hasShutdownPlan() || !reliefReady(host)) return fallback.getVmToMigrate(host);
                 double now = host.getSimulation().clock();
+                if (Boolean.getBoolean("coe619.checkResidualDemand")
+                    && ConsolidationExperiment.rawExecutingCpuFraction(host) > 1.0) {
+                    var original = fallback.getVmToMigrate(host);
+                    if (original.isPresent() && !leavesCpuRoom(host, original.get(), now)) {
+                        var alternative = host.getMigratableVms().stream()
+                            .filter(vm -> !vm.isInMigration() && leavesCpuRoom(host, vm, now))
+                            .min(Comparator.comparingDouble((Vm vm) -> ConsolidationExperiment.rawVmDemand(vm, now))
+                                .thenComparingLong(Vm::getId));
+                        if (alternative.isPresent()) return alternative;
+                    }
+                }
                 if (Boolean.getBoolean("coe619.selectiveRelief")) {
                     var original = fallback.getVmToMigrate(host);
                     double deficit = (ConsolidationExperiment.rawExecutingCpuFraction(host) - 1.0)
@@ -175,6 +186,13 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
             :ConsolidationExperiment.rawVmDemand(vm,host.getSimulation().clock());
         // Research choice: evacuate greatest expected CPU per unit of RAM transfer.
         return cpu/Math.max(1,vm.getRam().getCapacity());
+    }
+    private static boolean leavesCpuRoom(Host host, Vm removed, double now) {
+        var remaining = host.getVmList().stream().filter(vm -> vm != removed).toList();
+        double current = remaining.stream().mapToDouble(vm -> ConsolidationExperiment.rawVmDemand(vm, now)).sum();
+        return current <= host.getTotalMipsCapacity()
+            && UnderloadReservationPlanner.groupRiskForecast(host, remaining)
+                <= host.getTotalMipsCapacity();
     }
     private static double recentRiseAllowance(Host host) {
         double now = host.getSimulation().clock();
