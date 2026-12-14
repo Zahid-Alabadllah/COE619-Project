@@ -167,3 +167,10 @@ In the hours with at least 9.5 extra occupied server-minutes, screened plans tha
 In the light group's largest gap, the first qualifying plan was at minute 795, 15 minutes before the recorded evacuation. It had four total moves and fit the actual next reading. In the middle group's largest gap no plan passed, but earlier windows offered candidates. At minute 850, one rearrangement plus one evacuation move fit current demand, the forecast, and the next actual reading. These points are candidates for a bounded planner experiment with a shared move budget. They do not establish how long the servers stay off or whether the full-day target is met.
 
 [Rebalancing screen](45fourth_two_move_screen.json). Replay with python -B scripts/research/audit_45fourth_rebalance.py.
+
+## Checking the order of VM moves
+
+The offline screen now checks that each helper VM fits before it moves. It tries both orders for two helper moves and keeps the original forecast and final placement checks. It assumes each move finishes before the next begins.
+
+This ruled out the light group's apparent early shutdown at minutes 795, 800 and 805. The two helper moves traded VMs between servers. One receiving server would temporarily exceed the 7,600 MIPS planning limit, while starting with the other move would require a ninth VM slot. Other light-group opportunities, including minute 695, still passed. The middle group's two-move plan at minute 850 still passed, and its largest gap still had no qualifying plan. These are offline results. They establish neither shutdown duration nor savings in a live simulation.
+[Sequential screen results](45fourth_sequential_screen.json). Replay with `python -B scripts/research/audit_45fourth_rebalance.py --sequential`.

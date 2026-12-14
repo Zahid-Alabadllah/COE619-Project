@@ -1,10 +1,27 @@
 """Check whether up to two additional relocations can unlock a complete evacuation."""
 import itertools
 import json
+import sys
 
 from audit_selection_energy import ROOT, RESULTS
 from lad_candidate import select
 
+
+def order_helpers(residents, helpers, current):
+    for order in itertools.permutations(helpers):
+        placement = {host: list(vms) for host, vms in residents.items()}
+        for vm, donor, target in order:
+            receiving = placement[target]
+            if len(receiving) >= 8 or sum(current[v] for v in receiving) + current[vm] > 7600:
+                break
+            placement[donor].remove(vm)
+            receiving.append(vm)
+        else:
+            return order
+    return None
+
+
+sequential = "--sequential" in sys.argv[1:]
 out = RESULTS / "azure_day4"
 results = {}
 for day in ("20190350", "20190365"):
@@ -38,6 +55,10 @@ for day in ("20190350", "20190365"):
                     if len({vm for vm, _, _ in helpers}) != count:
                         continue
                     initial = {h: list(residents[h]) for h in receivers}
+                    if sequential:
+                        helpers = order_helpers(initial, helpers, current)
+                        if helpers is None:
+                            continue
                     helper_targets = set()
                     for vm, donor, target in helpers:
                         initial[donor].remove(vm)
@@ -71,4 +92,5 @@ for day in ("20190350", "20190365"):
     print(day, [(r["minute"], len(r["up_to_two_extra_moves"]["moves"]) if r["up_to_two_extra_moves"] else None,
                   len(r["fits_actual_next_reading"]["moves"]) if r["fits_actual_next_reading"] else None)
                  for r in examined if r["up_to_two_extra_moves"]])
-(out / "45fourth_two_move_screen.json").write_text(json.dumps(results, indent=2) + "\n")
+filename = "45fourth_sequential_screen.json" if sequential else "45fourth_two_move_screen.json"
+(out / filename).write_text(json.dumps(results, indent=2) + "\n")
