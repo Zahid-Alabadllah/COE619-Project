@@ -1,0 +1,357 @@
+{
+  "20190350": {
+    "observed_median_transfer_seconds": 3.277,
+    "candidates": [
+      {
+        "minute": 335,
+        "source": 2,
+        "moves": [
+          [
+            12,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            0
+          ],
+          [
+            8,
+            2,
+            1
+          ],
+          [
+            9,
+            2,
+            1
+          ]
+        ],
+        "estimated_finish": 20113.108,
+        "next_recorded_transfer": 20400.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 20403.277
+      },
+      {
+        "minute": 685,
+        "source": 1,
+        "moves": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            8,
+            1,
+            0
+          ],
+          [
+            9,
+            1,
+            2
+          ],
+          [
+            15,
+            1,
+            2
+          ]
+        ],
+        "estimated_finish": 41113.108,
+        "next_recorded_transfer": 42000.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 42003.277
+      },
+      {
+        "minute": 690,
+        "source": 1,
+        "moves": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            8,
+            1,
+            0
+          ],
+          [
+            9,
+            1,
+            2
+          ],
+          [
+            15,
+            1,
+            2
+          ]
+        ],
+        "estimated_finish": 41413.108,
+        "next_recorded_transfer": 42000.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 42003.277
+      },
+      {
+        "minute": 695,
+        "source": 1,
+        "moves": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            8,
+            1,
+            0
+          ],
+          [
+            9,
+            1,
+            2
+          ],
+          [
+            15,
+            1,
+            2
+          ]
+        ],
+        "estimated_finish": 41713.108,
+        "next_recorded_transfer": 42000.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 42003.277
+      },
+      {
+        "minute": 1215,
+        "source": 0,
+        "moves": [
+          [
+            6,
+            2,
+            1
+          ],
+          [
+            10,
+            2,
+            1
+          ],
+          [
+            11,
+            0,
+            1
+          ],
+          [
+            12,
+            0,
+            2
+          ],
+          [
+            13,
+            0,
+            2
+          ],
+          [
+            14,
+            0,
+            1
+          ]
+        ],
+        "estimated_finish": 72919.662,
+        "next_recorded_transfer": 80700.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": null
+      }
+    ]
+  },
+  "20190365": {
+    "observed_median_transfer_seconds": 3.277,
+    "candidates": [
+      {
+        "minute": 810,
+        "source": 2,
+        "moves": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            9,
+            0,
+            3
+          ],
+          [
+            11,
+            2,
+            0
+          ]
+        ],
+        "estimated_finish": 48609.831,
+        "next_recorded_transfer": 48900.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 48903.277
+      },
+      {
+        "minute": 850,
+        "source": 2,
+        "moves": [
+          [
+            4,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ],
+        "estimated_finish": 51006.554,
+        "next_recorded_transfer": 51000.0,
+        "transfer_window_clear": false,
+        "next_recorded_source_empty": null
+      },
+      {
+        "minute": 860,
+        "source": 2,
+        "moves": [
+          [
+            9,
+            0,
+            1
+          ],
+          [
+            10,
+            0,
+            3
+          ],
+          [
+            2,
+            2,
+            0
+          ]
+        ],
+        "estimated_finish": 51609.831,
+        "next_recorded_transfer": 53100.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": null
+      },
+      {
+        "minute": 1000,
+        "source": 1,
+        "moves": [
+          [
+            4,
+            2,
+            3
+          ],
+          [
+            14,
+            3,
+            0
+          ],
+          [
+            7,
+            1,
+            3
+          ],
+          [
+            11,
+            1,
+            0
+          ],
+          [
+            12,
+            1,
+            2
+          ],
+          [
+            15,
+            1,
+            2
+          ]
+        ],
+        "estimated_finish": 60019.662,
+        "next_recorded_transfer": 64200.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 64203.277
+      },
+      {
+        "minute": 1005,
+        "source": 0,
+        "moves": [
+          [
+            9,
+            2,
+            1
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            6,
+            0,
+            3
+          ],
+          [
+            10,
+            0,
+            3
+          ],
+          [
+            13,
+            0,
+            1
+          ]
+        ],
+        "estimated_finish": 60316.385,
+        "next_recorded_transfer": 64200.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 73803.277
+      },
+      {
+        "minute": 1010,
+        "source": 0,
+        "moves": [
+          [
+            7,
+            1,
+            3
+          ],
+          [
+            9,
+            2,
+            1
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            6,
+            0,
+            2
+          ],
+          [
+            10,
+            0,
+            3
+          ],
+          [
+            13,
+            0,
+            1
+          ]
+        ],
+        "estimated_finish": 60619.662,
+        "next_recorded_transfer": 64200.0,
+        "transfer_window_clear": true,
+        "next_recorded_source_empty": 73803.277
+      }
+    ]
+  }
+}

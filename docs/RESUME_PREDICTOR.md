@@ -774,3 +774,9 @@ In the light group's largest gap, the first qualifying plan was at minute 795, 1
 The offline screen now checks that each helper VM fits before it moves. It tries both orders for two helper moves and keeps the original forecast and final placement checks. It assumes each move finishes before the next begins.
 
 This ruled out the light group's apparent early shutdown at minutes 795, 800 and 805. The two helper moves traded VMs between servers. One receiving server would temporarily exceed the 7,600 MIPS planning limit, while starting with the other move would require a ninth VM slot. Other light-group opportunities, including minute 695, still passed. The middle group's two-move plan at minute 850 still passed, and its largest gap still had no qualifying plan. These are offline results. They establish neither shutdown duration nor savings in a live simulation.
+
+## Transfer timing for screened plans
+
+The 45-minute rule's migration logs show a median of 3.277 seconds per transfer in both groups. Using that duration for each proposed move in sequence, the middle group's 2-move plan at minute 850 overlaps a migration the current rule starts immediately. At minute 860, a 3-move plan has a clear window against the recorded transfers (about 10 seconds for the plan, 25 minutes until a recorded move touches those servers). At minute 1000, a 6-move plan could finish about 70 minutes before the same source next empties in the recorded run. In the light group, the 4-move plan at minute 695 could finish about 5 minutes before the recorded source empties.
+
+The timing screen uses the existing run as a reference. If the new moves execute, subsequent decisions may change. An earlier empty source does not establish lower total powered time, lower energy, or better CPU delivery.
