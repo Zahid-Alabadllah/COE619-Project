@@ -1,0 +1,74 @@
+"""Check whether up to two additional relocations can unlock a complete evacuation."""
+import itertools
+import json
+
+from audit_selection_energy import ROOT, RESULTS
+from lad_candidate import select
+
+out = RESULTS / "azure_day4"
+results = {}
+for day in ("20190350", "20190365"):
+    original = RESULTS / f"online_holdout_{day}"
+    paths = (original / "manifests/heavy.txt").read_text().splitlines()
+    fractions = [tuple(float(x) / 100 for x in (ROOT / p).read_text().splitlines()) for p in paths]
+    rows = json.loads((out / f"{day}_placement_screen.json").read_text())["45fourth"]["points"]
+    occupied = json.loads((out / "45fourth_hourly_occupancy.json").read_text())[day]["difference"]
+    examined = []
+    for row in rows:
+        minute = row["minute"]
+        if occupied[minute // 60] < 9.5 or row["history_feasible"]:
+            continue
+        index = minute // 5
+        residents = {int(h): vms for h, vms in row["residents"].items()}
+        blocked = set(row["blocked"])
+        current = [2000 * x[index] for x in fractions]
+        forecast = [2000 * select(x, index) for x in fractions]
+        following = [2000 * x[index+1] for x in fractions]
+        past = [[2000 * x[index-i] for x in fractions] for i in range(1, 10)]
+        best = None
+        stable = None
+        for source, departures in residents.items():
+            if source in blocked or len(departures) > 5:
+                continue
+            receivers = sorted(set(residents) - {source} - blocked)
+            choices = [(vm, donor, target) for donor, target in itertools.permutations(receivers, 2)
+                       for vm in residents[donor]]
+            for count in (1, 2):
+                for helpers in itertools.combinations(choices, count):
+                    if len({vm for vm, _, _ in helpers}) != count:
+                        continue
+                    initial = {h: list(residents[h]) for h in receivers}
+                    helper_targets = set()
+                    for vm, donor, target in helpers:
+                        initial[donor].remove(vm)
+                        initial[target].append(vm)
+                        helper_targets.add(target)
+                    if any(len(initial[h]) > 8 or sum(current[v] for v in initial[h]) > 7600
+                           for h in helper_targets):
+                        continue
+                    for destinations in itertools.product(receivers, repeat=len(departures)):
+                        groups = {h: list(initial[h]) for h in receivers}
+                        for vm, target in zip(departures, destinations):
+                            groups[target].append(vm)
+                        affected = set(destinations) | helper_targets
+                        limit = 7200 if len(departures) == 5 else 7600
+                        if any(len(groups[h]) > 8 or max(sum(a[v] for v in groups[h]) for a in (current, forecast)) > limit
+                               for h in affected):
+                            continue
+                        if len(departures) == 4 and any(sum(a[v] for v in groups[h]) > 8000
+                                                         for a in past for h in affected):
+                            continue
+                        plan = {"source": source, "moves": [list(move) for move in helpers] +
+                                [[vm, source, h] for vm, h in zip(departures, destinations)]}
+                        if best is None or len(plan["moves"]) < len(best["moves"]):
+                            best = plan
+                        if all(sum(following[v] for v in vms) <= 8000 for vms in list(groups.values()) +
+                               [vms for h, vms in residents.items() if h in blocked]):
+                            if stable is None or len(plan["moves"]) < len(stable["moves"]):
+                                stable = plan
+        examined.append(dict(minute=minute, up_to_two_extra_moves=best, fits_actual_next_reading=stable))
+    results[day] = examined
+    print(day, [(r["minute"], len(r["up_to_two_extra_moves"]["moves"]) if r["up_to_two_extra_moves"] else None,
+                  len(r["fits_actual_next_reading"]["moves"]) if r["fits_actual_next_reading"] else None)
+                 for r in examined if r["up_to_two_extra_moves"]])
+(out / "45fourth_two_move_screen.json").write_text(json.dumps(results, indent=2) + "\n")
