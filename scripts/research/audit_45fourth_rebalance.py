@@ -1,7 +1,7 @@
 """Check whether up to two additional relocations can unlock a complete evacuation."""
+import argparse
 import itertools
 import json
-import sys
 
 from audit_selection_energy import ROOT, RESULTS
 from lad_candidate import select
@@ -21,7 +21,12 @@ def order_helpers(residents, helpers, current):
     return None
 
 
-sequential = "--sequential" in sys.argv[1:]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--sequential", action="store_true")
+parser.add_argument("--observed-window", type=int, choices=(1, 6), default=1,
+                    help="Future readings checked retrospectively, never used for admission")
+args = parser.parse_args()
+sequential = args.sequential
 out = RESULTS / "azure_day4"
 results = {}
 for day in ("20190350", "20190365"):
@@ -40,7 +45,9 @@ for day in ("20190350", "20190365"):
         blocked = set(row["blocked"])
         current = [2000 * x[index] for x in fractions]
         forecast = [2000 * select(x, index) for x in fractions]
-        following = [2000 * x[index+1] for x in fractions]
+        following = [[2000 * x[index+step] for x in fractions]
+                     for step in range(1, args.observed_window + 1)
+                     if index + step < min(map(len, fractions))]
         past = [[2000 * x[index-i] for x in fractions] for i in range(1, 10)]
         best = None
         stable = None
@@ -83,8 +90,12 @@ for day in ("20190350", "20190365"):
                                 [[vm, source, h] for vm, h in zip(departures, destinations)]}
                         if best is None or len(plan["moves"]) < len(best["moves"]):
                             best = plan
-                        if all(sum(following[v] for v in vms) <= 8000 for vms in list(groups.values()) +
-                               [vms for h, vms in residents.items() if h in blocked]):
+                        remaining = list(groups.values()) + [vms for h, vms in residents.items()
+                                                              if h in blocked and h != source]
+                        if len(following) == args.observed_window and all(
+                            sum(reading[v] for v in vms) <= 8000
+                            for reading in following for vms in remaining
+                        ):
                             if stable is None or len(plan["moves"]) < len(stable["moves"]):
                                 stable = plan
         examined.append(dict(minute=minute, up_to_two_extra_moves=best, fits_actual_next_reading=stable))
@@ -93,4 +104,6 @@ for day in ("20190350", "20190365"):
                   len(r["fits_actual_next_reading"]["moves"]) if r["fits_actual_next_reading"] else None)
                  for r in examined if r["up_to_two_extra_moves"]])
 filename = "45fourth_sequential_screen.json" if sequential else "45fourth_two_move_screen.json"
+if args.observed_window != 1:
+    filename = f"45fourth_{'sequential' if sequential else 'two_move'}_observed_{args.observed_window}.json"
 (out / filename).write_text(json.dumps(results, indent=2) + "\n")

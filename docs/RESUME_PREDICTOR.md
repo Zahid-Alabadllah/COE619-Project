@@ -798,3 +798,21 @@ All 3 policy runs cleared the power, forecast history, placement, and continuous
 The offline audit holds each proposed placement fixed and checks recorded CPU demand for 30 minutes. In the middle-group replay at minute 860, server 0 would need 7,858 of its 8,000 MIPS at the next update, above the 7,600 MIPS planning limit. A different server would exceed physical capacity 15 minutes after the move. Every screened middle-group plan exceeded physical capacity within 30 minutes under fixed placement. This uses future readings for diagnosis only.
 
 The light-group plan at minute 685 stayed within physical CPU capacity in the offline audit. The live replay emptied its source 14.84 minutes before that source was used again. Compared with the four-VM baseline, the replay used 15.370457 instead of 15.486825 kWh and made 82 instead of 99 migrations. The share of requested CPU work missed increased from 0.0047961% to 0.0053649%. Compared with the 45-minute rule, the replay saved 69.6 powered server-minutes and made 16 more migrations. All 3 policy runs passed the power, forecast history, placement and continuous CPU-work checks. The replay misses the CPU target, so fresh validation is deferred.
+
+## Replay comparisons and where the CPU work went
+
+The light-group minute-685 replay missed 12,134 more MI than the unchanged 45-minute rule. The first 30 minutes after the move accounted for 1,568 MI of that difference. The largest later differences were at minutes 1325, 990 and 850. This points to changes in later placements and migrations as well as the cost of the first moves. The work audit sums the same interval records used by the simulator and reconciles them with its full-day ledger.
+
+| Group and diagnostic replay | Energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light four-VM baseline | 15.486825 | 99 | 0.0047961% |
+| Light minute 685 with earlier overload warnings | 15.326844 | 88 | 0.0060038% |
+| Light minute 690 | 15.704665 | 53 | 0.0034846% |
+| Light minute 695 | 15.719249 | 53 | 0.0034738% |
+| Middle four-VM baseline | 19.439303 | 177 | 0.0082234% |
+| Middle minute 1000 | 19.439182 | 125 | 0.0074108% |
+| Middle minute 1005 | 19.453894 | 130 | 0.0080582% |
+
+All 15 simulations from the five completed replays passed power, forecast history, placement and continuous CPU-work checks. The middle minute-1000 replay used effectively the same energy as baseline, a difference of 0.000121 kWh. It used a plan chosen from a previously examined trace and cannot establish a general rule. The light group still misses one target in every completed replay.
+
+The 30-minute screen checked all enumerated final placements against the six following CPU readings. It found one qualifying middle-group time, minute 850, with a different three-move plan. The simulator rejected its first move during live admission. The light-group minute-685 replay with largest-VM overload relief also stopped because the earlier policy change altered placement and the scripted VM was absent from its expected source. Neither failed replay produces a comparable result. Future CPU readings in this screen were used solely for diagnosis. In the six-reading output the legacy field fits_actual_next_reading refers to all six readings.
