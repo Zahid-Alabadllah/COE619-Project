@@ -830,3 +830,23 @@ After the existing relief checks allow VM selection, the candidate checks what w
 The light and heavy groups pass all three targets. The middle group used 1.79% more energy and accumulated 119.2 extra powered server-minutes versus baseline. It emptied a source 13 times versus 28 for baseline and 20 for the unchanged 45-minute rule. Those counts describe placement behavior, and the power ledger confirms the extra runtime. Fresh validation was deferred.
 
 Compared with the unchanged 45-minute rule, the light replay at minute 685 added 6,171 MI of direct migration copy loss and 5,963 MI of other CPU loss. The new rule, without any scripted moves, reduced both components versus the four-VM baseline in this group. All 9 simulations passed the power, placement and CPU work checks. Forecast replay matched exactly for every group. The run options differ from the 45-minute policy only by the new flag. Reproduce with scripts/research/run_azure_45fourth.ps1 -CheckResidualDemand.
+
+## Why the middle group kept servers on and the shorter-history test
+
+Between minutes 720 and 1070, the 45-minute rule with the new CPU relief check kept the same 16 VMs spread evenly over 4 servers. It made no moves in that window before minute 1070. The four-VM baseline emptied server 4 at minute 815. The candidate emptied that server at minute 1070. Other servers also changed occupancy, so the full-day difference was 119.2 powered server-minutes.
+
+In an offline screen of that window, 39 five-minute points had a complete evacuation that fit both current and estimated CPU demand. None also passed the nine-reading CPU history check. The screen approximates the simulator forecast where logged values are unavailable. Preferring active destinations for overload relief matched the previous results across all groups. Using 35 minutes of history left middle-group energy essentially unchanged from the 45-minute candidate. Using 25 minutes recovered 94.6 powered server-minutes in the middle group, leaving 24.6 extra versus baseline.
+
+| Azure group | Baseline to 25-minute energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.486825 to 15.355113 | 99 to 77 | 0.0047961% to 0.0043415% |
+| Middle | 19.439303 to 19.510986 | 177 to 129 | 0.0082234% to 0.0073614% |
+| Heavy | 24.387893 to 22.180036 | 281 to 102 | 0.0123784% to 0.0074873% |
+
+The 25-minute rule still missed the middle energy target by 0.37%. All 9 policy runs in that comparison passed power, placement and continuous CPU work checks, with exact forecast replay. An initial run overlapped a shared build and failed to load a Java class. The successful comparison was executed serially.
+
+## Twenty-minute check and stall rule
+
+The fixed 20-minute history check closed the middle energy gap. Against the four-VM baseline it used 19.379570 instead of 19.439303 kWh, made 124 instead of 177 migrations, and missed 0.0075018% instead of 0.0082234% of requested CPU work. Heavy also beat the baseline on all three measures. Light missed the energy target at 15.616696 instead of 15.486825 kWh, with 48 instead of 99 migrations and 0.0032450% instead of 0.0047961% CPU work missed.
+
+The stall rule uses 25 minutes normally and 20 after 60 minutes without a new shutdown plan, following the first shutdown plan. It applies only to four-VM moves, with the residual-CPU rule and all other checks unchanged. It matched the fixed 20-minute metrics in all three groups. The 20-minute and stall runs passed the simulator's power, placement and CPU work checks. No shared rule cleared all groups, so fresh-workload validation was deferred.

@@ -58,6 +58,11 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private double lastShutdownPlan = Double.NEGATIVE_INFINITY;
 
     boolean hasShutdownPlan() { return shutdownPlanned; }
+    int consolidationHistorySteps(int defaultSteps, int batchSize, double now) {
+        if (Boolean.getBoolean("coe619.stallHistory") && shutdownPlanned && batchSize == 4
+            && now - lastShutdownPlan >= 3600) return defaultSteps - 1;
+        return defaultSteps;
+    }
     void recordShutdownPlan(double now) {
         observePowerForRelief();
         lastShutdownPlan = now;

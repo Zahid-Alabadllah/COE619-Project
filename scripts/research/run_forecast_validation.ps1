@@ -3,6 +3,7 @@ param(
     [ValidateSet('online','half','control','online_guard','mean_guard','robust_guard')][string]$Model = 'online',
     [string]$Label = '',
     [switch]$CheckResidualDemand,
+    [switch]$StallHistory,
     [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
     [switch]$StablePlanning,
     [switch]$ReadOnlyUnderload,
@@ -343,6 +344,12 @@ try {
     $log = "target/forecast-$Day-$Label.log"
     New-Item -ItemType Directory -Path target -Force | Out-Null
     $started = (Get-Date).ToUniversalTime().ToString('o')
+    if ($StallHistory) {
+        if (!$CheckResidualDemand -or !$HourDemandFourthOnly -or $HourDemandSteps -ne 5) {
+            throw 'Stall history requires the residual CPU check and five readings for four-VM moves'
+        }
+        $properties += ' -Dcoe619.stallHistory=true'
+    }
     if ($CheckResidualDemand) {
         if (!$FitRelief) { throw 'Checking residual demand requires FitRelief' }
         $properties += ' -Dcoe619.checkResidualDemand=true'

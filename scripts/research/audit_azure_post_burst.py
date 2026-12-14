@@ -8,9 +8,10 @@ from audit_selection_energy import ROOT, RESULTS, audit
 from lad_candidate import select
 
 day = sys.argv[1] if len(sys.argv) > 1 else "20190250"
-candidate = "safe4" if day == "20190250" else "45fourth"
+custom_run = sys.argv[2] if len(sys.argv) > 2 else None
+candidate = custom_run or ("safe4" if day == "20190250" else "45fourth")
 folder = RESULTS / f"online_holdout_{day}"
-window = range(460, 576, 5)
+window = range(720, 1070, 5) if custom_run else range(460, 576, 5)
 traces = [
     [float(x) * 20 for x in (ROOT / name).read_text().splitlines()]
     for name in (folder / "manifests/heavy.txt").read_text().splitlines()
@@ -96,9 +97,10 @@ def occupied_minutes(owners, moves, start, end):
 
 report = {}
 for label in ("cap4", candidate):
-    run = folder / f"unseen_{label}"
+    run = folder / (custom_run if custom_run and label == candidate else f"unseen_{label}")
     owners, moves, forecast, decisions = load_run(run)
-    window_occupancy = occupied_minutes(owners, moves, 460 * 60, 575 * 60)
+    end_minute = window.stop if custom_run else 575
+    window_occupancy = occupied_minutes(owners, moves, window.start * 60, end_minute * 60)
     hourly = [occupied_minutes(owners, moves, h * 3600, (h + 1) * 3600) for h in range(24)]
     totals = audit(run)
     assert abs(sum(hourly) - totals["occupied_host_hours"] * 60) < .1
@@ -138,4 +140,7 @@ for label in ("cap4", candidate):
     print("window occupied server-minutes", window_occupancy)
     print("full day feasible points", {key: sum(bool(r[key]) for r in rows)
                                        for key in ("current", "forecast", "next_reading")})
-(RESULTS / ("azure_day3/post_burst_placement.json" if day == "20190250" else f"azure_day4/{day}_placement_screen.json")).write_text(json.dumps(report, indent=2) + "\n")
+output = (f"azure_day4/{day}_{custom_run}_placement_screen.json" if custom_run
+          else "azure_day3/post_burst_placement.json" if day == "20190250"
+          else f"azure_day4/{day}_placement_screen.json")
+(RESULTS / output).write_text(json.dumps(report, indent=2) + "\n")
