@@ -1,5 +1,6 @@
 package kfupm.coe619;
 import java.util.List;
+import java.util.ArrayDeque;
 import org.cloudsimplus.core.CloudSimPlus;
 import org.cloudsimplus.core.events.SimEvent;
 import org.cloudsimplus.hosts.Host;
@@ -9,6 +10,10 @@ import java.util.Map;
 
 /** Refresh fluid allocations after arrivals, before another event advances time. */
 public final class FluidDatacenter extends DatacenterSimple {
+    private record ReplayMove(long vm, long source, long target) {}
+    private final ArrayDeque<ReplayMove> replay = new ArrayDeque<>();
+    private ReplayMove inFlight;
+    private boolean replayStarted;
     private boolean startupCheckScheduled;
     private double pendingOverloadReview=Double.POSITIVE_INFINITY;
     private double nextTraceBoundary=Double.POSITIVE_INFINITY;
@@ -23,6 +28,10 @@ public final class FluidDatacenter extends DatacenterSimple {
         // Seed the destination interval immediately after ownership changes;
         // waiting for the next periodic tick discards the intervening work.
         target.updateProcessing(getSimulation().clock());
+        if (inFlight != null && vm.getId() == inFlight.vm() && target.getId() == inFlight.target()) {
+            inFlight = null;
+            startReplayMove();
+        }
         if(Boolean.getBoolean("coe619.postTransferReview") && isMigrationsEnabled()) {
             double highest=getHostList().stream().filter(Host::isActive).mapToDouble(ConsolidationExperiment::rawExecutingCpuFraction).max().orElse(0);
             if(highest>1+1e-9 && !Double.isFinite(pendingOverloadReview)) {
@@ -46,6 +55,21 @@ public final class FluidDatacenter extends DatacenterSimple {
             if(nextTraceBoundary<=86400)schedule(nextTraceBoundary-getSimulation().clock(),org.cloudsimplus.core.CloudSimTag.VM_UPDATE_CLOUDLET_PROCESSING);
         }
         super.processEvent(event);
+        if (!replayStarted && getVmAllocationPolicy() instanceof PredictiveLinearRegressionPolicy
+                && event.getTag() == org.cloudsimplus.core.CloudSimTag.VM_UPDATE_CLOUDLET_PROCESSING) {
+            String specification = System.getProperty("coe619.transferReplay", "");
+            if (!specification.isEmpty()) {
+                String[] parts = specification.split(",");
+                if (getSimulation().clock() >= Double.parseDouble(parts[0])) {
+                    replayStarted = true;
+                    for (int i = 1; i < parts.length; i++) {
+                        String[] ids = parts[i].split("/");
+                        replay.add(new ReplayMove(Long.parseLong(ids[0]), Long.parseLong(ids[1]), Long.parseLong(ids[2])));
+                    }
+                    startReplayMove();
+                }
+            }
+        }
         if(event.getTag()==org.cloudsimplus.core.CloudSimTag.CLOUDLET_SUBMIT || event.getTag()==org.cloudsimplus.core.CloudSimTag.CLOUDLET_SUBMIT_ACK) {
             updateHostsProcessing();
             if(!startupCheckScheduled) {
@@ -55,5 +79,30 @@ public final class FluidDatacenter extends DatacenterSimple {
                 schedule(nextTraceBoundary-getSimulation().clock(),org.cloudsimplus.core.CloudSimTag.VM_UPDATE_CLOUDLET_PROCESSING);
             }
         }
+    }
+
+    private void startReplayMove() {
+        ReplayMove move = replay.poll();
+        if (move == null) {
+            System.out.println("TRANSFER_REPLAY completed time=" + getSimulation().clock());
+            return;
+        }
+        Host source = getHostList().stream().filter(h -> h.getId() == move.source()).findFirst().orElseThrow();
+        Host target = getHostList().stream().filter(h -> h.getId() == move.target()).findFirst().orElseThrow();
+        Vm vm = source.getVmList().stream().filter(v -> v.getId() == move.vm()).findFirst().orElseThrow();
+        double now = getSimulation().clock();
+        double projected = ConsolidationExperiment.rawExecutingCpuFraction(target)
+                + ConsolidationExperiment.rawVmDemand(vm, now) / target.getTotalMipsCapacity();
+        if (!source.isActive() || !target.isActive() || vm.isInMigration() || !target.isSuitableForVm(vm)
+                || !source.getVmsMigratingIn().isEmpty() || !target.getVmsMigratingIn().isEmpty()
+                || !source.getVmsMigratingOut().isEmpty() || !target.getVmsMigratingOut().isEmpty()
+                || projected > 0.95 + 1e-9) {
+            throw new IllegalStateException("Transfer replay rejected: " + move + " projected=" + projected);
+        }
+        inFlight = move;
+        requestVmMigration(vm, target);
+        if (!target.getVmsMigratingIn().contains(vm)) throw new IllegalStateException("Transfer replay not admitted: " + move);
+        System.out.printf("TRANSFER_REPLAY started time=%s vm=%d source=%d target=%d%n",
+                now, move.vm(), move.source(), move.target());
     }
 }

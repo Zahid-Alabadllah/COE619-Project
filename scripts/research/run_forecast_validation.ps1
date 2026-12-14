@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^20[0-9]{6}$')][string]$Day,
     [ValidateSet('online','half','control','online_guard','mean_guard','robust_guard')][string]$Model = 'online',
     [string]$Label = '',
+    [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
     [switch]$StablePlanning,
     [switch]$ReadOnlyUnderload,
     [switch]$UnderloadDemandAdmission,
@@ -341,6 +342,10 @@ try {
     $log = "target/forecast-$Day-$Label.log"
     New-Item -ItemType Directory -Path target -Force | Out-Null
     $started = (Get-Date).ToUniversalTime().ToString('o')
+    if ($TransferReplay) {
+        if (!$FluidCpu) { throw 'Transfer replay requires FluidCpu' }
+        $properties += " -Dcoe619.transferReplay=$TransferReplay"
+    }
     $env:JAVA_TOOL_OPTIONS = $properties
     & ./scripts/run.ps1 -FrameworkFix -StablePlanning:$StablePlanning -ReadOnlyUnderload:$ReadOnlyUnderload -FluidCpu:$FluidCpu -Scenario $Scenario -OutputDir $output *> $log
     if ($LASTEXITCODE -ne 0) { throw 'Simulation failed; retain target log for diagnosis' }

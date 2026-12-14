@@ -1,0 +1,6 @@
+TRANSFER_REPLAY started time=51600.0 vm=9 source=0 target=1
+TRANSFER_REPLAY started time=51603.2768 vm=10 source=0 target=3
+TRANSFER_REPLAY started time=51606.5536 vm=2 source=2 target=0
+MIGRATION_AUDIT scenario=heavy policy=LR vm=2 start=51606.554 finish=51609.830 source=2 destination=0
+TRANSFER_REPLAY completed time=51609.8304
+MIGRATION_AUDIT scenario=heavy policy=LR vm=8 start=51900.000 finish=51903.277 source=0 destination=2

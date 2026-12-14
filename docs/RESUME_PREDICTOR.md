@@ -780,3 +780,15 @@ This ruled out the light group's apparent early shutdown at minutes 795, 800 and
 The 45-minute rule's migration logs show a median of 3.277 seconds per transfer in both groups. Using that duration for each proposed move in sequence, the middle group's 2-move plan at minute 850 overlaps a migration the current rule starts immediately. At minute 860, a 3-move plan has a clear window against the recorded transfers (about 10 seconds for the plan, 25 minutes until a recorded move touches those servers). At minute 1000, a 6-move plan could finish about 70 minutes before the same source next empties in the recorded run. In the light group, the 4-move plan at minute 695 could finish about 5 minutes before the recorded source empties.
 
 The timing screen uses the existing run as a reference. If the new moves execute, subsequent decisions may change. An earlier empty source does not establish lower total powered time, lower energy, or better CPU delivery.
+
+## Live replay of the middle-group plan at minute 860
+
+The simulator completed all 3 planned moves in 9.8304 seconds. At the next 5-minute CPU update it moved VM 8 from server 0 into the server the plan had just emptied. Server 2 was empty for 4.89 minutes. The full-day replay made 18 more migrations and accumulated 25.2 more powered server-minutes than the unchanged 45-minute rule.
+
+| Rule | Energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Four-VM baseline | 19.439303 | 177 | 0.0082234% |
+| 45-minute rule | 19.554719 | 119 | 0.0077124% |
+| 45-minute rule with targeted replay | 19.628226 | 137 | 0.0087109% |
+
+All 3 policy runs cleared the power, forecast history, placement, and continuous CPU work checks. The replay is a diagnostic on a previously examined workload. It is rejected as a policy change. The next analysis should test whether a plan leaves enough capacity over several readings, especially on the server that donated helper VMs and then received the evacuated VM.
