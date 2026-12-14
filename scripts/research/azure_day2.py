@@ -1,11 +1,13 @@
-"""Disjoint Azure follow-up. Pass --day3 or --day4 for later frozen comparisons."""
+"""Disjoint Azure follow-up. Pass --day3, --day4 or --day5 for later comparisons."""
 import gzip, hashlib, json, sys
 from prepare_azure_shutdown import ROOT, CACHE, RESULTS, SOURCE
 from audit_plan_transfers import analyse
 
+DAY5 = "--day5" in sys.argv
 DAY4 = "--day4" in sys.argv
 DAY3 = "--day3" in sys.argv
 INDEX, PREVIOUS, START, PREFIX, TAG, PARTS = (
+    ("201904", "201903", 345600, b"ghijklmn", "day5", range(26, 34)) if DAY5 else
     ("201903", "201902", 259200, b"YZabcdef", "day4", range(20, 27)) if DAY4 else
     ("201902", "201901", 172800, b"QRSTUVWX", "day3", range(13, 22)) if DAY3 else
     ("201901", "201900", 86400, b"IJKLMNOP", "day2", range(7, 15))
@@ -27,6 +29,8 @@ def extract(i):
         json.dump({hashlib.sha256(k).hexdigest():v for k,v in rows.items()}, f)
 
 def prepare():
+    if DAY5 and (OUT / "days.json").exists():
+        raise FileExistsError("Day 5 workloads have already been selected")
     used = set()
     for path in RESULTS.glob("online_holdout_*/provenance.json"):
         if path.parent.name in {f'online_holdout_{INDEX}{c}' for c in BANDS}:
@@ -103,6 +107,8 @@ def compare():
 
 if __name__=="__main__":
     if sys.argv[1]=="compare":
+        if DAY5:
+            raise SystemExit("Use compare_azure_history.py azure_day5 for the frozen RAM rule")
         compare()
     elif sys.argv[1]=="prepare":
         prepare()

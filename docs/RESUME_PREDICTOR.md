@@ -850,3 +850,19 @@ The 25-minute rule still missed the middle energy target by 0.37%. All 9 policy 
 The fixed 20-minute history check closed the middle energy gap. Against the four-VM baseline it used 19.379570 instead of 19.439303 kWh, made 124 instead of 177 migrations, and missed 0.0075018% instead of 0.0082234% of requested CPU work. Heavy also beat the baseline on all three measures. Light missed the energy target at 15.616696 instead of 15.486825 kWh, with 48 instead of 99 migrations and 0.0032450% instead of 0.0047961% CPU work missed.
 
 The stall rule uses 25 minutes normally and 20 after 60 minutes without a new shutdown plan, following the first shutdown plan. It applies only to four-VM moves, with the residual-CPU rule and all other checks unchanged. It matched the fixed 20-minute metrics in all three groups. The 20-minute and stall runs passed the simulator's power, placement and CPU work checks. No shared rule cleared all groups, so fresh-workload validation was deferred.
+
+## Check one more CPU reading when the destination fills its memory
+
+The same rule passed all three development groups. For an optional four-VM evacuation, check 20 minutes of CPU history. If placing a VM would use the receiving server's last available RAM, check 25 minutes for that placement. Keep the five-minute forecast and the check on CPU demand left behind after overload relief.
+
+The first difference between the fixed 20- and 25-minute runs explained why this was worth testing. In light, the 20-minute rule moved four VMs to one server at minute 665, filling its memory. In middle, the four VMs moved to three servers at minute 775. Each destination still had room. The new rule uses available memory during planning. It never uses the group's label or a scripted time.
+
+| Group | Baseline to candidate kWh | Powered server-minutes saved | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|---:|
+| Light | 15.486825 to 15.355113 | 45.16 | 99 to 77 | 0.0047961% to 0.0043415% |
+| Middle | 19.439303 to 19.379570 | 20.49 | 177 to 124 | 0.0082234% to 0.0075018% |
+| Heavy | 24.387893 to 22.208053 | 747.51 | 281 to 59 | 0.0123784% to 0.0054730% |
+
+Across the three matched 24-hour simulations, energy fell 4.00%, migrations fell from 557 to 260 and missed work fell 35.58% relative to baseline. Most energy savings came from heavy. Each group received identical CPU requests under both rules. All nine candidate-batch policy runs passed power, placement and continuous work checks. All 40,699 checked forecasts matched their replay. Both policies use forecasts, so the comparison measures the whole policy.
+
+Freeze the candidate before testing day 5. Use trace seconds [345600, 432000), VM identifiers starting with g through n, and the existing selection procedure. Take 16 unique complete VM CPU files per daily average range (45% to under 55%, 60% to under 70%, 75% to under 85%), highest variance first. Reject previously used VM identities and file hashes. Each group must use less energy, make fewer migrations and miss less requested CPU work than the four-VM baseline.

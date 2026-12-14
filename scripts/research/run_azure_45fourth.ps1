@@ -1,12 +1,90 @@
-param([switch]$CheckResidualDemand)
+param(
+    [switch]$CheckResidualDemand,
+    [switch]$FullRamHistory,
+    [switch]$Day5
+)
 
-$ErrorActionPreference='Stop'
-$label = if ($CheckResidualDemand) { 'residual_cpu' } else { 'unseen_45fourth' }
-$auditLabel = if ($CheckResidualDemand) { 'residual_cpu' } else { '45fourth' }
-foreach($day in (Get-Content results/predictor_investigation/azure_day4/days.json -Raw | ConvertFrom-Json)){
-$folder="results/predictor_investigation/online_holdout_$day"
-./scripts/research/run_forecast_validation.ps1 -Day $day -Label $label -CheckResidualDemand:$CheckResidualDemand -Model robust_guard -StablePlanning -ReadOnlyUnderload -UnderloadDemandAdmission -UnderloadDemandSources -CollectVmDemand -PostTransferReview -GlobalPacking -FluidCpu -ForecastRule step -ForecastRiskThreshold 1 -RiskMode blend_lad -DestinationRanking forecast_plan -VmSelection mmt -RiskThreshold 0.95 -ForecastEvacuationOnly -ForecastTieOnly -PhysicalTrigger -CheckReserve -WaitForPlan -SpreadForecast -FirstShutdown -FitRelief -SelectiveRelief -EarnedRelief -SafeFourth -ForecastFifth -FifthHeadroom -EarlyBusyRelief -HourDemandGuard -HourDemandFourthOnly -HourDemandSteps 9 -TriggerMargin -MaxEvacuationVms 4 -FullDay -AuditMetrics -AuditCpuDemand -AuditPlacement -AuditPower -DecisionAudit -ExactWindow -AuditForecasts -WorkloadManifests "$folder/manifests" -Scenario heavy
-if (!$? -or $LASTEXITCODE) {throw 'run failed'}
-python -B scripts/research/check_capacity_model.py "$folder/$label" --control "$folder/unseen_cap4" --output "results/predictor_investigation/azure_day4/${day}_${auditLabel}_checks.json"
-if ($LASTEXITCODE) {throw 'validation failed'}
+if ($FullRamHistory) { $CheckResidualDemand = $true }
+if ($Day5 -and !$FullRamHistory) { throw 'Day 5 is reserved for the frozen RAM history rule' }
+$cohort = if ($Day5) { 'azure_day5' } else { 'azure_day4' }
+$evidence = "results/predictor_investigation/$cohort"
+$steps = if ($FullRamHistory) { 4 } else { 9 }
+$ErrorActionPreference="Stop"
+$label = if ($FullRamHistory) { "residual_fullram" } elseif ($CheckResidualDemand) { "residual_cpu" } else { "unseen_45fourth" }
+$auditLabel = if ($FullRamHistory) { $label } elseif ($CheckResidualDemand) { "residual_cpu" } else { "45fourth" }
+if ($Day5) {
+    $development = Get-Content results/predictor_investigation/azure_day4/residual_fullram_comparison.json -Raw | ConvertFrom-Json
+    foreach ($key in '20190350','20190365','20190380') {
+        if ($development.$key.passed -ne $true) { throw "Development gate failed for $key" }
+    }
+    python -B scripts/research/check_azure_day4_disjoint.py --day5
+    if ($LASTEXITCODE) { throw 'Trace verification failed' }
+}
+foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
+    $folder = "results/predictor_investigation/online_holdout_$day"
+    $common = @{
+        Day = $day
+        Model = 'robust_guard'
+        StablePlanning = $true
+        ReadOnlyUnderload = $true
+        UnderloadDemandAdmission = $true
+        UnderloadDemandSources = $true
+        CollectVmDemand = $true
+        PostTransferReview = $true
+        GlobalPacking = $true
+        FluidCpu = $true
+        ForecastRule = 'step'
+        ForecastRiskThreshold = 1
+        RiskMode = 'blend_lad'
+        DestinationRanking = 'forecast_plan'
+        VmSelection = 'mmt'
+        RiskThreshold = 0.95
+        ForecastEvacuationOnly = $true
+        MaxEvacuationVms = 4
+        FullDay = $true
+        AuditMetrics = $true
+        AuditCpuDemand = $true
+        AuditPlacement = $true
+        AuditPower = $true
+        DecisionAudit = $true
+        ExactWindow = $true
+        AuditForecasts = $true
+        WorkloadManifests = "$folder/manifests"
+        Scenario = 'heavy'
+    }
+    if ($Day5) {
+        ./scripts/research/run_forecast_validation.ps1 @common -Label unseen_cap4
+        if (!$? -or $LASTEXITCODE) { throw 'Baseline simulation failed' }
+        python -B scripts/research/check_capacity_model.py "$folder/unseen_cap4" --output "$evidence/${day}_cap4_checks.json"
+        if ($LASTEXITCODE) { throw 'Baseline validation failed' }
+    }
+    $candidate = @{
+        CheckResidualDemand = $CheckResidualDemand
+        ForecastTieOnly = $true
+        PhysicalTrigger = $true
+        CheckReserve = $true
+        WaitForPlan = $true
+        SpreadForecast = $true
+        FirstShutdown = $true
+        FitRelief = $true
+        SelectiveRelief = $true
+        EarnedRelief = $true
+        SafeFourth = $true
+        ForecastFifth = $true
+        FifthHeadroom = $true
+        EarlyBusyRelief = $true
+        HourDemandGuard = $true
+        HourDemandFourthOnly = $true
+        HourDemandSteps = $steps
+        FullRamHistory = $FullRamHistory
+        TriggerMargin = $true
+    }
+    ./scripts/research/run_forecast_validation.ps1 @common @candidate -Label $label
+    if (!$? -or $LASTEXITCODE) { throw 'Candidate simulation failed' }
+    python -B scripts/research/check_capacity_model.py "$folder/$label" --control "$folder/unseen_cap4" --output "$evidence/${day}_${auditLabel}_checks.json"
+    if ($LASTEXITCODE) { throw 'Candidate validation failed' }
+}
+if ($FullRamHistory) {
+    python -B scripts/research/compare_azure_history.py $cohort
+    if ($LASTEXITCODE) { throw 'Comparison failed' }
 }

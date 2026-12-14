@@ -4,6 +4,7 @@ param(
     [string]$Label = '',
     [switch]$CheckResidualDemand,
     [switch]$StallHistory,
+    [switch]$FullRamHistory,
     [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
     [switch]$StablePlanning,
     [switch]$ReadOnlyUnderload,
@@ -344,6 +345,12 @@ try {
     $log = "target/forecast-$Day-$Label.log"
     New-Item -ItemType Directory -Path target -Force | Out-Null
     $started = (Get-Date).ToUniversalTime().ToString('o')
+    if ($FullRamHistory) {
+        if (!$CheckResidualDemand -or !$HourDemandFourthOnly -or $HourDemandSteps -ne 4 -or $StallHistory) {
+            throw 'Full RAM history requires four readings, four-VM checks and residual CPU relief'
+        }
+        $properties += ' -Dcoe619.fullRamHistory=true'
+    }
     if ($StallHistory) {
         if (!$CheckResidualDemand -or !$HourDemandFourthOnly -or $HourDemandSteps -ne 5) {
             throw 'Stall history requires the residual CPU check and five readings for four-VM moves'

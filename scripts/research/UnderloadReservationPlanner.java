@@ -552,11 +552,17 @@ public final class UnderloadReservationPlanner {
                         group.addAll(room.members);group.add(vm);
                         if (candidates.size() == 5 && Boolean.getBoolean("coe619.recentDemandGuard")
                             && !recentDemandFits(target, group, 3)) continue;
+                        int historySteps = Integer.getInteger("coe619.hourDemandSteps", 12);
+                        if (Boolean.getBoolean("coe619.fullRamHistory") && candidates.size() == 4
+                                && room.ram == vm.getRam().getCapacity()) {
+                            // A full receiver cannot accept another VM to relieve a later spike elsewhere.
+                            historySteps++;
+                        }
                         if (Boolean.getBoolean("coe619.hourDemandGuard")
                             && candidates.size() >= (Boolean.getBoolean("coe619.hourDemandFifthOnly") ? 5 : 4)
                             && (!Boolean.getBoolean("coe619.hourDemandFourthOnly") || candidates.size() == 4)
                             && !recentDemandFits(target, group, risk.consolidationHistorySteps(
-                                Integer.getInteger("coe619.hourDemandSteps", 12), candidates.size(),
+                                historySteps, candidates.size(),
                                 target.getSimulation().clock()))) continue;
                         double load=ranking.equals("forecast")?groupRiskForecast(target,group)
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
