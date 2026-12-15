@@ -24,7 +24,8 @@ def main():
     if args.day9:
         runs = ("unseen_cap4", "residual_fullthird3", "residual_earlycpu", "residual_cpuheadroom")
     if args.day10:
-        runs = ("unseen_cap4", "residual_cpuheadroom")
+        runs = ("unseen_cap4", "residual_cpuheadroom", "residual_day10_noheadroom",
+                "residual_day10_fourth3", "residual_day10_fourth2", "residual_day10_fifth3")
     report = {}
     for day in json.loads((output / "days.json").read_text()):
         metrics = {}

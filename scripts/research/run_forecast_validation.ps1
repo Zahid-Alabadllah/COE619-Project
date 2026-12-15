@@ -8,10 +8,11 @@ param(
     [switch]$StallHistory,
     [switch]$FullRamHistory,
     [switch]$FullFifthHistory,
+    [ValidateRange(2,5)][int]$FullFifthHistorySteps = 5,
     [ValidateRange(0,5)][int]$FullThirdHistorySteps = 0,
     [switch]$OrderFourthByRisk,
     [switch]$SearchFourthDestinations,
-    [ValidateRange(3,5)][int]$FullFourthHistorySteps = 5,
+    [ValidateRange(2,5)][int]$FullFourthHistorySteps = 5,
     [switch]$ReliefTargetHistory,
     [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
     [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
@@ -381,6 +382,9 @@ try {
     if ($FullFifthHistory) {
         if (!$FullRamHistory -or !$FifthHeadroom) { throw 'Five-VM history requires the memory and headroom checks' }
         $properties += ' -Dcoe619.fullFifthHistory=true'
+        if ($FullFifthHistorySteps -ne 5) {
+            $properties += " -Dcoe619.fullFifthHistorySteps=$FullFifthHistorySteps"
+        }
     }
     if ($FullRamHistory) {
         if (!$CheckResidualDemand -or !$HourDemandFourthOnly -or $HourDemandSteps -ne 4 -or $StallHistory) {

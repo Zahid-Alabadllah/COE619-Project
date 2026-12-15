@@ -2,7 +2,7 @@ param(
     [switch]$CheckResidualDemand,
     [switch]$FullRamHistory,
     [switch]$FullFifthHistory,
-    [ValidateRange(3,5)][int]$FullFourthHistorySteps = 5,
+    [ValidateRange(2,5)][int]$FullFourthHistorySteps = 5,
     [switch]$ReliefTargetHistory,
     [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
     [switch]$Day5,
@@ -11,6 +11,8 @@ param(
     [switch]$Day8,
     [switch]$Day9,
     [switch]$Day10,
+    [ValidateRange(2,4)][int]$Day10FourthHistorySteps = 4,
+    [ValidateRange(2,5)][int]$Day10FifthHistorySteps = 5,
     [switch]$EarlyResidualDemand,
     [switch]$ResidualForecastHeadroom,
     [ValidateRange(0,5)][int]$FullThirdHistorySteps = 0,
@@ -24,7 +26,7 @@ if ($Day9 -or $Day10) {
     $FullThirdHistorySteps = 3
     $SearchFourthDestinations = $true
     $FullFifthHistory = $true
-    $FullFourthHistorySteps = 4
+    $FullFourthHistorySteps = if ($Day10) { $Day10FourthHistorySteps } else { 4 }
     $OpenHistorySteps = 2
     $ReliefTargetHistory = $true
     if ($Day10) { $ResidualForecastHeadroom = $true }
@@ -113,6 +115,13 @@ if ($EarlyResidualDemand) {
 if ($ResidualForecastHeadroom) {
     if ((!$Day9 -and !$Day10) -or $EarlyResidualDemand) { throw 'Forecast headroom requires day 9 or 10 with normal relief timing' }
     $label = 'residual_cpuheadroom'
+    if ($Day10 -and $Day10FourthHistorySteps -lt 4) {
+        $label = "residual_day10_fourth$Day10FourthHistorySteps"
+    }
+    if ($Day10 -and $Day10FifthHistorySteps -lt 5) {
+        if ($Day10FourthHistorySteps -lt 4) { throw 'Test one history change at a time' }
+        $label = "residual_day10_fifth$Day10FifthHistorySteps"
+    }
     $auditLabel = $label
 }
 if ($Day6) {
@@ -191,6 +200,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         HourDemandSteps = $steps
         FullRamHistory = $FullRamHistory
         FullFifthHistory = $FullFifthHistory
+        FullFifthHistorySteps = $Day10FifthHistorySteps
         FullThirdHistorySteps = $FullThirdHistorySteps
         OrderFourthByRisk = $OrderFourthByRisk
         SearchFourthDestinations = $SearchFourthDestinations

@@ -569,7 +569,8 @@ public final class UnderloadReservationPlanner {
                             && room.ram == vm.getRam().getCapacity()
                             && !recentDemandFits(target, group, thirdHistory)) continue;
                         if (Boolean.getBoolean("coe619.fullFifthHistory") && candidates.size() == 5
-                            && room.ram == vm.getRam().getCapacity() && !recentDemandFits(target, group, 5)) continue;
+                            && room.ram == vm.getRam().getCapacity()
+                            && !recentDemandFits(target, group, Integer.getInteger("coe619.fullFifthHistorySteps", 5))) continue;
                         if (candidates.size() == 5 && Boolean.getBoolean("coe619.recentDemandGuard")
                             && !recentDemandFits(target, group, 3)) continue;
                         int historySteps = Integer.getInteger("coe619.hourDemandSteps", 12);

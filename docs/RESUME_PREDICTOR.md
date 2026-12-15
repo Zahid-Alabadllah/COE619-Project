@@ -968,3 +968,7 @@ The 27 policy runs passed the simulator checks and their forecasts replayed exac
 ## Day-9 validation and minimum forecast headroom after relief
 
 The 15-minute check for three-VM moves passed all day-8 measures. On independent day 9, light saved energy and made fewer moves but missed about 345 more MI, an increase of 0.70%. Middle and heavy passed all measures. Day-9 diagnosis found a minute-115 move leaving 7,415 MIPS of forecast demand followed by 9,213 MIPS at minute 120. A 10% spare-CPU margin when selecting the outgoing VM passed all day-9 groups with the existing timing and fallback. The light group saved 0.098% energy, made 51 instead of 73 moves and missed 20.76% less CPU work. Freeze and test this candidate on day 10.
+
+## Independent day-10 check and late shutdown diagnosis
+
+The frozen 90% forecast limit for residual source demand passed all groups on day 9. On 48 unused day-10 VMs it saved 0.58% energy overall, reduced migrations from 555 to 367 and cut missed CPU work 16.37%. Light and heavy passed all three measures. Middle made 87 fewer migrations and missed 29.66% less work but used 1.40% more energy. Removing the headroom check recovered about 40 of the 89 extra powered server-minutes, leaving a persistent energy gap. Tested shorter histories for four- and five-VM placements also missed middle's energy target. The largest occupancy gap occurred around hours 19 to 21. The next analysis should trace the individual late placements and subsequent relief moves instead of tuning history length again.
