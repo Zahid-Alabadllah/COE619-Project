@@ -43,6 +43,24 @@
       "cpu_work_loss_percent": 0.003741117948,
       "powered_host_hours": 69.58959377715675,
       "passed": true
+    },
+    "residual_fullfifth": {
+      "energy_kwh": 15.95981708888889,
+      "migrations": 54,
+      "offered_mi": 1390659317.9804049,
+      "missed_mi": 49090.426053762436,
+      "cpu_work_loss_percent": 0.003530010939,
+      "powered_host_hours": 70.50535021694915,
+      "passed": true
+    },
+    "residual_fullfifth1": {
+      "energy_kwh": 15.95981708888889,
+      "migrations": 54,
+      "offered_mi": 1390659317.9804049,
+      "missed_mi": 49090.426053762436,
+      "cpu_work_loss_percent": 0.003530010939,
+      "powered_host_hours": 70.50535021694915,
+      "passed": true
     }
   },
   "20190565": {
@@ -89,6 +107,24 @@
       "cpu_work_loss_percent": 0.006270827347,
       "powered_host_hours": 82.01900356142086,
       "passed": false
+    },
+    "residual_fullfifth": {
+      "energy_kwh": 18.939077830555554,
+      "migrations": 118,
+      "offered_mi": 1772114480.5119748,
+      "missed_mi": 107966.68630695343,
+      "cpu_work_loss_percent": 0.006092534511,
+      "powered_host_hours": 81.85415733791169,
+      "passed": false
+    },
+    "residual_fullfifth1": {
+      "energy_kwh": 18.982833997222222,
+      "migrations": 112,
+      "offered_mi": 1772114480.5119753,
+      "missed_mi": 105598.83313179016,
+      "cpu_work_loss_percent": 0.005958917118,
+      "powered_host_hours": 82.10415734009658,
+      "passed": false
     }
   },
   "20190580": {
@@ -128,6 +164,24 @@
       "passed": true
     },
     "residual_open1": {
+      "energy_kwh": 21.736652286111113,
+      "migrations": 20,
+      "offered_mi": 2186675566.261563,
+      "missed_mi": 40155.622383117676,
+      "cpu_work_loss_percent": 0.001836377696,
+      "powered_host_hours": 91.67022421469476,
+      "passed": true
+    },
+    "residual_fullfifth": {
+      "energy_kwh": 21.75107165,
+      "migrations": 20,
+      "offered_mi": 2186675566.261563,
+      "missed_mi": 40086.92411184311,
+      "cpu_work_loss_percent": 0.0018332360200000002,
+      "powered_host_hours": 91.75261955747841,
+      "passed": true
+    },
+    "residual_fullfifth1": {
       "energy_kwh": 21.736652286111113,
       "migrations": 20,
       "offered_mi": 2186675566.261563,

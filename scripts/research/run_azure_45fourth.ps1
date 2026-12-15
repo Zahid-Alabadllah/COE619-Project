@@ -1,6 +1,7 @@
 param(
     [switch]$CheckResidualDemand,
     [switch]$FullRamHistory,
+    [switch]$FullFifthHistory,
     [switch]$ReliefTargetHistory,
     [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
     [switch]$Day5,
@@ -20,6 +21,10 @@ $label = if ($ReliefTargetHistory) { 'residual_targethistory' } elseif ($FullRam
 if ($OpenHistorySteps -lt 4) {
     if (!$Day6) { throw 'The shorter history experiment uses the day-6 comparison' }
     $label = "residual_open$OpenHistorySteps"
+}
+if ($FullFifthHistory) {
+    if (!$Day6) { throw 'Five-VM placement history uses the day-6 comparison' }
+    $label = "residual_fullfifth$OpenHistorySteps"
 }
 $auditLabel = if ($FullRamHistory) { $label } elseif ($CheckResidualDemand) { "residual_cpu" } else { "45fourth" }
 if ($Day6) {
@@ -95,6 +100,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         HourDemandFourthOnly = $true
         HourDemandSteps = $steps
         FullRamHistory = $FullRamHistory
+        FullFifthHistory = $FullFifthHistory
         ReliefTargetHistory = $ReliefTargetHistory
         OpenHistorySteps = $OpenHistorySteps
         TriggerMargin = $true

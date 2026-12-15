@@ -5,6 +5,7 @@ param(
     [switch]$CheckResidualDemand,
     [switch]$StallHistory,
     [switch]$FullRamHistory,
+    [switch]$FullFifthHistory,
     [switch]$ReliefTargetHistory,
     [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
     [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
@@ -354,6 +355,10 @@ try {
     if ($ReliefTargetHistory) {
         if (!$FullRamHistory) { throw 'Relief target history requires the memory-aware rule' }
         $properties += ' -Dcoe619.reliefTargetHistory=true'
+    }
+    if ($FullFifthHistory) {
+        if (!$FullRamHistory -or !$FifthHeadroom) { throw 'Five-VM history requires the memory and headroom checks' }
+        $properties += ' -Dcoe619.fullFifthHistory=true'
     }
     if ($FullRamHistory) {
         if (!$CheckResidualDemand -or !$HourDemandFourthOnly -or $HourDemandSteps -ne 4 -or $StallHistory) {

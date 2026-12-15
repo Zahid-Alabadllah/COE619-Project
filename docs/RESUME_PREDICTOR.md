@@ -910,3 +910,17 @@ We tested 15, 10 and 5 minutes of CPU history for receiving servers with RAM lef
 | Heavy | 22.237914 to 21.751072 | 200 to 20 | 0.007303% to 0.001833% |
 
 Middle still used 0.23% more energy, made 37 fewer migrations and missed 18.17% less CPU work. Its 15-minute variant used 0.53% more energy and the 5-minute variant used 0.23% more. Both preserved fewer migrations and lower CPU loss. All 27 policy runs passed simulator checks, and forecast replay matched exactly. Fresh testing was deferred because no variant passed all three groups. The 15-minute light and middle runs use the original residual_shorthistory flag. Heavy used residual_open3 after the equivalent setting became a parameter.
+
+## Five-VM placements that fill a receiving server
+
+With the 10-minute four-VM check, the middle group still accumulated 15 extra occupied server-minutes. The largest remaining late gap was 10 minutes in hour 22. At minute 1315, a five-VM evacuation filled both receiving servers. One of the resulting groups had required 8,711 MIPS at minute 1310 and 9,810 MIPS at minute 1295, against 8,000 MIPS of capacity. At minute 1325 the policy moved VM 14 to server 1, then moved it back at minute 1330.
+
+The new variant also checks 25 minutes of CPU history when a five-VM move would fill the receiving server's last RAM slot. The test keeps the four-VM placement checks and the overload destination checks. This changed placements earlier in the day too. With the 10-minute four-VM check, middle recovered 10 occupied server-minutes overall, even though its hour-22 occupancy gap grew. With the 5-minute four-VM check, middle energy was 18.982834 kWh, higher than with the 10-minute setting.
+
+| Group | Baseline to 10-minute variant energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.989284 to 15.959817 | 71 to 54 | 0.0040480% to 0.0035300% |
+| Middle | 18.925245 to 18.939078 | 150 to 118 | 0.0070965% to 0.0060925% |
+| Heavy | 22.237914 to 21.751072 | 200 to 20 | 0.0073027% to 0.0018332% |
+
+The 10-minute variant still used 0.073% more energy in middle, with 32 fewer migrations and 14.15% less CPU work missed. About 4.6 extra powered server-minutes remain. All 18 trial simulations passed the physical and CPU checks, and forecast replay matched exactly. Neither variant cleared all three groups, so fresh validation was deferred. Reproduce with scripts/research/run_azure_45fourth.ps1 -Day6 -OpenHistorySteps 2 -FullFifthHistory in a clean run directory. The first run is archived under residual_fullfifth.
