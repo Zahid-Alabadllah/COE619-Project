@@ -27,7 +27,8 @@ def main():
         runs = ("unseen_cap4", "residual_cpuheadroom", "residual_day10_noheadroom",
                 "residual_day10_fourth3", "residual_day10_fourth2", "residual_day10_fifth3",
                 "residual_day10_outlier", "residual_day10_peaktie", "residual_day10_largepeaktie",
-                "residual_day10_lowhistory", "residual_day10_recentpeaktie")
+                "residual_day10_lowhistory", "residual_day10_recentpeaktie",
+                "residual_day10_peak_noheadroom")
     report = {}
     for day in json.loads((output / "days.json").read_text()):
         metrics = {}

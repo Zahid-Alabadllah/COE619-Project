@@ -47,3 +47,5 @@ The bounds seen in the placement screen explain the remaining tradeoff. At minut
 - [Matched results for all four variants](history_variants.json)
 
 Reproduce the experiments using scripts/research/run_azure_45fourth.ps1 -Day10 with one of -ForecastPeakTie, -LargeBatchPeakTie, -LowDemandFourthHistory or -RecentPeakTie.
+
+Removing the 10% source headroom requirement while using the peak forecast tie-break was also tested across all three groups. Light and middle still missed the energy target at 15.647799 and 18.743562 kWh respectively. All nine simulation runs passed the checks. This diagnostic uses the same peak tie-break settings with only the residualForecastHeadroom flag omitted.
