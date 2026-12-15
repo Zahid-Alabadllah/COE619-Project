@@ -564,6 +564,10 @@ public final class UnderloadReservationPlanner {
                     if(policy instanceof ResearchRiskPolicy risk && !ranking.equals("power")) {
                         Set<Vm> group=Collections.newSetFromMap(new IdentityHashMap<>());
                         group.addAll(room.members);group.add(vm);
+                        int thirdHistory = Integer.getInteger("coe619.fullThirdHistorySteps", 0);
+                        if (thirdHistory > 0 && candidates.size() == 3
+                            && room.ram == vm.getRam().getCapacity()
+                            && !recentDemandFits(target, group, thirdHistory)) continue;
                         if (Boolean.getBoolean("coe619.fullFifthHistory") && candidates.size() == 5
                             && room.ram == vm.getRam().getCapacity() && !recentDemandFits(target, group, 5)) continue;
                         if (candidates.size() == 5 && Boolean.getBoolean("coe619.recentDemandGuard")

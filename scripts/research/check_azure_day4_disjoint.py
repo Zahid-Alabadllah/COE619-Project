@@ -10,8 +10,9 @@ cohort.add_argument("--day5", action="store_true")
 cohort.add_argument("--day6", action="store_true")
 cohort.add_argument("--day7", action="store_true")
 cohort.add_argument("--day8", action="store_true")
+cohort.add_argument("--day9", action="store_true")
 args = parser.parse_args()
-root = RESULTS / ("azure_day8" if args.day8 else "azure_day7" if args.day7 else "azure_day6" if args.day6 else "azure_day5" if args.day5 else "azure_day4")
+root = RESULTS / ("azure_day9" if args.day9 else "azure_day8" if args.day8 else "azure_day7" if args.day7 else "azure_day6" if args.day6 else "azure_day5" if args.day5 else "azure_day4")
 days = json.loads((root / "days.json").read_text())
 assert len(set(days)) == 3
 selected = {RESULTS / f"online_holdout_{day}" for day in days}
