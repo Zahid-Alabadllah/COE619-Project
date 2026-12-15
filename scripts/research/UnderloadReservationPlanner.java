@@ -339,7 +339,9 @@ public final class UnderloadReservationPlanner {
         int forecastTies = 0;
         int unrestrictedScore = baseline;
         boolean lowCost = Boolean.getBoolean("coe619.lowTransferCost");
+        boolean forecastPeakTie = Boolean.getBoolean("coe619.forecastPeakTie");
         double bestCost = lowCost ? transferCost(existing, best) : 0;
+        double bestPeak = forecastPeakTie ? projectedDestinationPeak(best) : 0;
         int tieChanges = 0;
         int evaluated = 1;
         for (Host first : policy.getDatacenter().getHostList()) {
@@ -350,9 +352,14 @@ public final class UnderloadReservationPlanner {
             int score = projectedServerSeconds(existing,candidate);
             evaluated++;
             double cost = lowCost ? transferCost(existing, candidate) : 0;
+            double peak = forecastPeakTie ? projectedDestinationPeak(candidate) : 0;
             unrestrictedScore = Math.min(unrestrictedScore, score);
             long count = tieOnly ? emptiedSources(existing, candidate) : 0;
-            boolean betterScore = score < bestScore || (score == bestScore && cost < bestCost);
+            boolean comparePeaks = forecastPeakTie && (!Boolean.getBoolean("coe619.largeBatchPeakTie")
+                || (candidate.size() - existing.size() >= 4 && best.size() - existing.size() >= 4));
+            boolean betterScore = score < bestScore || (score == bestScore
+                && ((comparePeaks && peak < bestPeak - 1e-9)
+                    || ((!comparePeaks || Math.abs(peak - bestPeak) <= 1e-9) && cost < bestCost)));
             boolean compareMoves = fewest && candidate.size() != best.size();
             boolean betterTie = compareMoves ? candidate.size() < best.size() : betterScore;
             if (count > bestCount || (count == bestCount && betterTie)) {
@@ -361,6 +368,7 @@ public final class UnderloadReservationPlanner {
                 bestCount = count;
                 if (score == bestScore) tieChanges++;
                 bestCost = cost;
+                bestPeak = peak;
                 bestScore = score;
                 best = candidate;
             }
@@ -408,6 +416,28 @@ public final class UnderloadReservationPlanner {
             if (!existing.containsKey(vm)) cost += demand(vm) * vm.getRam().getCapacity();
         }
         return cost;
+    }
+
+    private static double projectedDestinationPeak(Map<Vm, Host> plan) {
+        Map<Host, List<Vm>> placements = new LinkedHashMap<>();
+        plan.forEach((vm, target) -> placements.computeIfAbsent(target, host -> new ArrayList<>(
+            host.getVmList().stream().filter(resident -> !plan.containsKey(resident)).toList())).add(vm));
+        return placements.entrySet().stream().mapToDouble(entry ->
+            destinationPeak(entry.getKey(), entry.getValue()))
+            .max().orElse(0);
+    }
+
+    private static double destinationPeak(Host host, List<Vm> members) {
+        double peak = groupRiskForecast(host, members);
+        if (Boolean.getBoolean("coe619.recentPeakTie")) {
+            double now = host.getSimulation().clock();
+            for (int step = 0; step <= 4 && now >= step * 300; step++) {
+                double time = now - step * 300;
+                double observed = members.stream().mapToDouble(vm -> ConsolidationExperiment.rawVmDemand(vm, time)).sum();
+                peak = Math.max(peak, observed);
+            }
+        }
+        return peak / host.getTotalMipsCapacity();
     }
 
     // One five-minute interval, ignoring transfer time. Charge one server interval
@@ -586,6 +616,11 @@ public final class UnderloadReservationPlanner {
                                 && room.ram == vm.getRam().getCapacity()) {
                             // A full receiver cannot accept another VM to relieve a later spike elsewhere.
                             historySteps = Integer.getInteger("coe619.fullFourthHistorySteps", 5);
+                            if (Boolean.getBoolean("coe619.lowDemandFourthHistory")
+                                && admittedCpu <= 0.85 * capacity
+                                && groupRiskForecast(target, group) <= 0.85 * capacity) {
+                                historySteps = Math.min(historySteps, 2);
+                            }
                         } else if (Boolean.getBoolean("coe619.fullRamHistory") && candidates.size() == 4) {
                             historySteps = Integer.getInteger("coe619.openHistorySteps", historySteps);
                         }

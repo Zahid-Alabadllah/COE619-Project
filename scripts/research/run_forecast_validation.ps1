@@ -5,6 +5,10 @@ param(
     [switch]$CheckResidualDemand,
     [switch]$EarlyResidualDemand,
     [switch]$ResidualForecastHeadroom,
+    [switch]$ForecastPeakTie,
+    [switch]$LargeBatchPeakTie,
+    [switch]$LowDemandFourthHistory,
+    [switch]$RecentPeakTie,
     [switch]$AllowOneFullFourthOutlier,
     [switch]$StallHistory,
     [switch]$FullRamHistory,
@@ -402,6 +406,16 @@ try {
     if ($AllowOneFullFourthOutlier) {
         if (!$FullRamHistory) { throw 'Fourth outlier tolerance requires the memory-aware history check' }
         $properties += ' -Dcoe619.allowOneFullFourthOutlier=true'
+    }
+    if ($LowDemandFourthHistory) {
+        if (!$FullRamHistory) { throw 'Short low-demand history requires memory-aware placement' }
+        $properties += ' -Dcoe619.lowDemandFourthHistory=true'
+    }
+    if ($ForecastPeakTie) {
+        if (!$ForecastTieOnly) { throw 'The forecast peak tie-break requires the shutdown ranking' }
+        $properties += ' -Dcoe619.forecastPeakTie=true'
+        if ($RecentPeakTie) { $properties += ' -Dcoe619.recentPeakTie=true' }
+        if ($LargeBatchPeakTie) { $properties += ' -Dcoe619.largeBatchPeakTie=true' }
     }
     if ($ResidualForecastHeadroom) {
         if (!$CheckResidualDemand) { throw 'Forecast headroom requires the residual CPU check' }

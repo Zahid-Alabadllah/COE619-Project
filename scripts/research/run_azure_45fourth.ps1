@@ -16,6 +16,10 @@ param(
     [switch]$EarlyResidualDemand,
     [switch]$ResidualForecastHeadroom,
     [switch]$AllowOneFullFourthOutlier,
+    [switch]$ForecastPeakTie,
+    [switch]$LargeBatchPeakTie,
+    [switch]$LowDemandFourthHistory,
+    [switch]$RecentPeakTie,
     [ValidateRange(0,5)][int]$FullThirdHistorySteps = 0,
     [switch]$Day7Retest,
     [switch]$OrderFourthByRisk,
@@ -132,6 +136,24 @@ if ($AllowOneFullFourthOutlier) {
     $label = 'residual_day10_outlier'
     $auditLabel = $label
 }
+if ($LargeBatchPeakTie -or $RecentPeakTie) { $ForecastPeakTie = $true }
+if ($ForecastPeakTie) {
+    if (!$Day10 -or $AllowOneFullFourthOutlier -or $Day10FourthHistorySteps -ne 4 -or $Day10FifthHistorySteps -ne 5) {
+        throw 'Test the forecast tie-break with the frozen day-10 history windows'
+    }
+    $label = 'residual_day10_peaktie'
+    if ($LargeBatchPeakTie) { $label = 'residual_day10_largepeaktie' }
+    if ($RecentPeakTie) { $label = 'residual_day10_recentpeaktie' }
+    $auditLabel = $label
+}
+if ($LowDemandFourthHistory) {
+    if (!$Day10 -or $ForecastPeakTie -or $AllowOneFullFourthOutlier -or
+        $Day10FourthHistorySteps -ne 4 -or $Day10FifthHistorySteps -ne 5) {
+        throw 'Low-demand history uses the frozen day-10 comparison'
+    }
+    $label = 'residual_day10_lowhistory'
+    $auditLabel = $label
+}
 if ($Day6) {
     $development = Get-Content results/predictor_investigation/azure_day5/relief_target_history.json -Raw | ConvertFrom-Json
     foreach ($key in '20190350','20190365','20190380','20190450','20190465','20190480') {
@@ -190,6 +212,10 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         CheckResidualDemand = $CheckResidualDemand
         EarlyResidualDemand = $EarlyResidualDemand
         ResidualForecastHeadroom = $ResidualForecastHeadroom
+        ForecastPeakTie = $ForecastPeakTie
+        LargeBatchPeakTie = $LargeBatchPeakTie
+        LowDemandFourthHistory = $LowDemandFourthHistory
+        RecentPeakTie = $RecentPeakTie
         AllowOneFullFourthOutlier = $AllowOneFullFourthOutlier
         ForecastTieOnly = $true
         PhysicalTrigger = $true

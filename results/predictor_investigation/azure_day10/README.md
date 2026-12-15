@@ -26,3 +26,24 @@ Re-run the frozen candidate with scripts/research/run_azure_45fourth.ps1 -Day10 
 At minutes 1210 and 1240 the offline screen found placements that met current and forecast limits and missed the history check only once, at 8,181 and 8,083 MIPS respectively. The candidate allowed one past reading up to 5% above capacity for a four-VM move that fills a destination. Current and forecast CPU limits stayed in force.
 
 The change lowered middle energy from 18.889256 to 18.816783 kWh. That still exceeded the four-VM baseline of 18.628946 kWh. The candidate made 171 migrations versus 243 and missed 0.0107839% of requested work versus 0.0142714%. All nine simulations for this addition passed the checks. The setting remains experimental. Reproduce it using scripts/research/run_azure_45fourth.ps1 -Day10 -AllowOneFullFourthOutlier.
+
+## Why extra servers stayed on in hours 19–21
+
+The baseline emptied server 3 at minute 1125 and kept it empty until the end. It also emptied another server repeatedly while adjusting VM placement. The frozen candidate emptied server 2 at minute 1155, leaving two hosts with eight VMs each. At minute 1165 a relief move brought a third server into use. It briefly emptied again at minute 1175, then took VMs at 1180, 1185 and 1195. It remained occupied until minute 1315. The occupancy differences were +25.05, +20.00 and +15.05 server-minutes in hours 19, 20 and 21.
+
+Changing how the planner breaks ties between whole evacuation plans helped more than changing history length. When two plans offered the same number of shutdowns and the same forecast server time, one experiment preferred the plan with the lowest peak destination forecast. It saved 69.89 powered server-minutes in middle compared with the frozen candidate. In hours 19–21, the occupancy differences versus the four-VM baseline fell to +10.05, +5.00 and +5.05 server-minutes. The full-day gap still reached 19.29 powered server-minutes.
+
+| Group | Four-VM baseline to forecast peak tie-break energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.517620 to 15.603857 | 97 to 60 | 0.0066663% to 0.0063374% |
+| Middle | 18.628946 to 18.685358 | 243 to 181 | 0.0142714% to 0.0110225% |
+| Heavy | 24.438731 to 23.648816 | 215 to 185 | 0.0123566% to 0.0128292% |
+
+Restricting that comparison to larger plans preserved heavy's CPU gain but did not recover light's energy saving or meet middle's energy target. Shortening history when both current and forecast destination demand fit in 85% capacity left middle at 18.831078 kWh. Including the prior 20-minute demand peak in the tie-break left middle at 18.917921 kWh. All four variants ran on the same three groups, and all 36 policy simulations passed power, placement and continuous CPU work checks. Forecast replay matched exactly. Fresh validation was deferred because none passed every group.
+
+The bounds seen in the placement screen explain the remaining tradeoff. At minute 1125, the best screened placement would have needed 9,213 MIPS at the next reading even though the destination had only 8,000 MIPS of capacity. The time advantage of the baseline comes with associated CPU loss and relief moves. A useful redesign will need to shape placements earlier in the cycle or anticipate the length of the shutdown. Simply starting the same late evacuation earlier could recreate the overload.
+
+- [Late shutdown and occupancy audit](late_shutdown_audit.json)
+- [Matched results for all four variants](history_variants.json)
+
+Reproduce the experiments using scripts/research/run_azure_45fourth.ps1 -Day10 with one of -ForecastPeakTie, -LargeBatchPeakTie, -LowDemandFourthHistory or -RecentPeakTie.
