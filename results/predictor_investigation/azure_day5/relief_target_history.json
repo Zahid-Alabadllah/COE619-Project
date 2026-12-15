@@ -1,0 +1,149 @@
+{
+  "light_peak": [
+    {
+      "minute": 705,
+      "mips_without_vm_1": 2816.172535383571,
+      "mips_with_vm_1": 4760.758054395501
+    },
+    {
+      "minute": 710,
+      "mips_without_vm_1": 1404.094734332167,
+      "mips_with_vm_1": 3349.708226487754
+    },
+    {
+      "minute": 715,
+      "mips_without_vm_1": 1793.7526590513792,
+      "mips_with_vm_1": 3739.6568052648972
+    },
+    {
+      "minute": 720,
+      "mips_without_vm_1": 6056.605043554838,
+      "mips_with_vm_1": 8002.871115484593
+    },
+    {
+      "minute": 725,
+      "mips_without_vm_1": 7207.14309565007,
+      "mips_with_vm_1": 9153.103175240467
+    },
+    {
+      "minute": 730,
+      "mips_without_vm_1": 3414.9598678083007,
+      "mips_with_vm_1": 5360.1376641757715
+    },
+    {
+      "minute": 735,
+      "mips_without_vm_1": 8168.470984595592,
+      "mips_with_vm_1": 10114.069544988815
+    }
+  ],
+  "runs": {
+    "20190350": {
+      "baseline": {
+        "energy_kwh": 15.486825116666667,
+        "migrations": 99,
+        "missed_cpu_percent": 0.004796124559
+      },
+      "trial": {
+        "energy_kwh": 15.281294655555556,
+        "migrations": 51,
+        "missed_cpu_percent": 0.00280802434
+      },
+      "passed": true,
+      "frozen": {
+        "energy_kwh": 15.355113211111112,
+        "migrations": 77,
+        "missed_cpu_percent": 0.004341526355
+      }
+    },
+    "20190365": {
+      "baseline": {
+        "energy_kwh": 19.439302994444446,
+        "migrations": 177,
+        "missed_cpu_percent": 0.008223394965
+      },
+      "trial": {
+        "energy_kwh": 19.278261222222223,
+        "migrations": 128,
+        "missed_cpu_percent": 0.007968171934
+      },
+      "passed": true,
+      "frozen": {
+        "energy_kwh": 19.379570125,
+        "migrations": 124,
+        "missed_cpu_percent": 0.00750181198
+      }
+    },
+    "20190380": {
+      "baseline": {
+        "energy_kwh": 24.387892719444448,
+        "migrations": 281,
+        "missed_cpu_percent": 0.012378390869999999
+      },
+      "trial": {
+        "energy_kwh": 22.208052533333333,
+        "migrations": 59,
+        "missed_cpu_percent": 0.005472959698
+      },
+      "passed": true,
+      "frozen": {
+        "energy_kwh": 22.208052533333333,
+        "migrations": 59,
+        "missed_cpu_percent": 0.005472959698
+      }
+    },
+    "20190450": {
+      "baseline": {
+        "energy_kwh": 15.953107463888887,
+        "migrations": 174,
+        "missed_cpu_percent": 0.011686193170000001
+      },
+      "trial": {
+        "energy_kwh": 15.937036958333332,
+        "migrations": 95,
+        "missed_cpu_percent": 0.008708073317
+      },
+      "passed": true,
+      "frozen": {
+        "energy_kwh": 15.820889394444444,
+        "migrations": 129,
+        "missed_cpu_percent": 0.01188748598
+      }
+    },
+    "20190465": {
+      "baseline": {
+        "energy_kwh": 18.83565511666667,
+        "migrations": 130,
+        "missed_cpu_percent": 0.005970489455
+      },
+      "trial": {
+        "energy_kwh": 18.67401313888889,
+        "migrations": 93,
+        "missed_cpu_percent": 0.004901714132
+      },
+      "passed": true,
+      "frozen": {
+        "energy_kwh": 18.601375516666668,
+        "migrations": 95,
+        "missed_cpu_percent": 0.005764009157
+      }
+    },
+    "20190480": {
+      "baseline": {
+        "energy_kwh": 22.152746183333335,
+        "migrations": 76,
+        "missed_cpu_percent": 0.0036432454659999997
+      },
+      "trial": {
+        "energy_kwh": 22.151417461111112,
+        "migrations": 19,
+        "missed_cpu_percent": 0.001808315694
+      },
+      "passed": true,
+      "frozen": {
+        "energy_kwh": 22.151417461111112,
+        "migrations": 19,
+        "missed_cpu_percent": 0.001808315694
+      }
+    }
+  }
+}

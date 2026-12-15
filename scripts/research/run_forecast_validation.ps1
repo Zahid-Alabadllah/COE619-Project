@@ -5,6 +5,7 @@ param(
     [switch]$CheckResidualDemand,
     [switch]$StallHistory,
     [switch]$FullRamHistory,
+    [switch]$ReliefTargetHistory,
     [ValidatePattern('^[0-9]+(,[0-9]+/[0-9]+/[0-9]+)+$')][string]$TransferReplay,
     [switch]$StablePlanning,
     [switch]$ReadOnlyUnderload,
@@ -345,6 +346,10 @@ try {
     $log = "target/forecast-$Day-$Label.log"
     New-Item -ItemType Directory -Path target -Force | Out-Null
     $started = (Get-Date).ToUniversalTime().ToString('o')
+    if ($ReliefTargetHistory) {
+        if (!$FullRamHistory) { throw 'Relief target history requires the memory-aware rule' }
+        $properties += ' -Dcoe619.reliefTargetHistory=true'
+    }
     if ($FullRamHistory) {
         if (!$CheckResidualDemand -or !$HourDemandFourthOnly -or $HourDemandSteps -ne 4 -or $StallHistory) {
             throw 'Full RAM history requires four readings, four-VM checks and residual CPU relief'

@@ -882,3 +882,13 @@ The rule checks 20 minutes of CPU history for four-VM moves. It checks 25 minute
 Across the 3 groups, total energy fell from 56.9415 to 56.5737 kWh. The 0.65% saving came almost entirely from light and middle. Migrations fell from 380 to 243. For the same processing requests, the amount of CPU work missed fell 11.67%. Both rules use forecasts. This test compares complete policies, so the forecast's independent energy contribution remains open.
 
 In light, the new rule reduced CPU loss from copying VMs by about 20,570 million instructions (MI). CPU loss from competing demands rose by about 23,440 MI. The largest extra loss was 6,791 MI in the 5-minute interval starting at minute 735. At its start, the busiest server faced 10,114 MI per second with 8,000 available. Under the four-VM rule the busiest server faced 8,179. Investigate whether an earlier move put several VMs with simultaneous demand spikes on the same server. Treat this day as development data for any further tuning.
+
+## Check the recent CPU demand at overload relief destinations
+
+The day-5 light-group spike followed an overload move at minute 730. The receiving server had spare CPU then, but its VM group plus the new VM would have needed 9,153 MIPS five minutes earlier. It needed 10,114 MIPS at minute 735, against 8,000 available.
+
+The new candidate prefers an occupied destination when all of its VMs plus the arriving VM would have fit in each of the last five CPU readings. If no occupied destination passes, it uses the existing placement rule. The five readings cover 25 minutes. The new preference applies to overload relief. It uses only readings available when the decision is made.
+
+At minute 730 the candidate still moved VM 1, but chose server 1 instead of server 2. CPU work missed in the next five-minute interval fell from 7,898 to 1,122 million instructions. Day-5 light finished with 95 moves instead of the baseline's 174, 25.48% less CPU work missed, and 0.10% less energy. All six development groups beat the baseline on all three measures. Margins were small in some groups. Retesting day 5 measures the effect on the data used to design the change.
+
+Day 6 is the next independent check. Use Azure trace seconds [432000, 518400), VM identifier prefixes o through v, and files 33 through 39. Select 16 complete files per prior mean CPU band by descending variance. Verify identities and file hashes against all prior trials. The same code and five-reading choice apply to all groups. Compare each with the four-VM baseline across energy, migrations and missed CPU work.

@@ -14,7 +14,8 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     @Override
     public java.util.Map<Vm, Host> getOptimizedAllocationMap(java.util.List<? extends Vm> vms) {
         planningMigrations = Boolean.getBoolean("coe619.preferActiveRelief")
-            || Boolean.getBoolean("coe619.forecastReliefTarget");
+            || Boolean.getBoolean("coe619.forecastReliefTarget")
+            || Boolean.getBoolean("coe619.reliefTargetHistory");
         try {
             return super.getOptimizedAllocationMap(vms);
         } finally {
@@ -25,6 +26,15 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     @Override
     protected java.util.Optional<Host> findHostForVmInternal(
             Vm vm, java.util.function.Predicate<Host> eligible) {
+        if (planningMigrations && Boolean.getBoolean("coe619.reliefTargetHistory")) {
+            var historySafe = super.findHostForVmInternal(vm, host -> {
+                if (!host.isActive() || host.getVmList().isEmpty() || !eligible.test(host)) return false;
+                var members = new java.util.LinkedHashSet<Vm>(host.getVmList());
+                members.add(vm);
+                return UnderloadReservationPlanner.recentDemandFits(host, members, 5);
+            });
+            if (historySafe.isPresent()) return historySafe;
+        }
         if (planningMigrations && Boolean.getBoolean("coe619.forecastReliefTarget")) {
             var forecastSafe = super.findHostForVmInternal(vm, host -> {
                 if (!eligible.test(host)) return false;

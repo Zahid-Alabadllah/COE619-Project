@@ -28,3 +28,14 @@ The input check excluded all previous VM file names and content hashes, and chec
 Run `python -B scripts/research/compare_azure_history.py azure_day5` from the repository root to verify the saved logs. For a fresh simulation use a clean run directory with archived manifests, traces, provenance and the day-4 comparison in place. Run `./scripts/research/run_azure_45fourth.ps1 -FullRamHistory -Day5`. The runner protects existing experiments from overwrite.
 
 To reconstruct the inputs separately, place Azure V2 CPU files 26 through 33 in target as azure-26.gz through azure-33.gz. Run `python -B scripts/research/azure_day2.py extract_index --day5` once per file, replacing extract_index with its number, then run `python -B scripts/research/azure_day2.py prepare --day5` in a checkout without day-5 outputs. The selector uses trace seconds 345600 through 431999, VM ID prefixes g through n and the highest variance first.
+
+## Check the recent CPU demand at overload relief destinations
+
+The day-5 light-group spike followed an overload move at minute 730. The receiving server had spare CPU then, but its VM group plus the new VM would have needed 9,153 MIPS five minutes earlier. It needed 10,114 MIPS at minute 735, against 8,000 available.
+
+The new candidate prefers an occupied destination when all of its VMs plus the arriving VM would have fit in each of the last five CPU readings. If no occupied destination passes, it uses the existing placement rule. The five readings cover 25 minutes. The new preference applies to overload relief. It uses only readings available when the decision is made.
+
+At minute 730 the candidate still moved VM 1, but chose server 1 instead of server 2. CPU work missed in the next five-minute interval fell from 7,898 to 1,122 million instructions. Day-5 light finished with 95 moves instead of the baseline's 174, 25.48% less CPU work missed, and 0.10% less energy. All six development groups beat the baseline on all three measures. Margins were small in some groups. Retesting day 5 measures the effect on the data used to design the change.
+
+Day 6 is the next independent check. Use Azure trace seconds [432000, 518400), VM identifier prefixes o through v, and files 33 through 39. Select 16 complete files per prior mean CPU band by descending variance. Verify identities and file hashes against all prior trials. The same code and five-reading choice apply to all groups. Compare each with the four-VM baseline across energy, migrations and missed CPU work.
+[Six matched development comparisons](relief_target_history.json).

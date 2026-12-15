@@ -62,7 +62,7 @@ public final class UnderloadReservationPlanner {
         if(Boolean.getBoolean("coe619.fluidCpu"))return ConsolidationExperiment.rawVmDemand(vm,vm.getSimulation().clock());
         return vm.getCpuPercentRequested() * vm.getTotalMipsCapacity();
     }
-    private static boolean recentDemandFits(Host host, Set<Vm> group, int steps) {
+    static boolean recentDemandFits(Host host, Collection<Vm> group, int steps) {
         double now = host.getSimulation().clock();
         for (int offset = 1; offset <= steps; offset++) {
             double time = now - 300.0 * offset;
