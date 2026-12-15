@@ -924,3 +924,11 @@ The new variant also checks 25 minutes of CPU history when a five-VM move would 
 | Heavy | 22.237914 to 21.751072 | 200 to 20 | 0.0073027% to 0.0018332% |
 
 The 10-minute variant still used 0.073% more energy in middle, with 32 fewer migrations and 14.15% less CPU work missed. About 4.6 extra powered server-minutes remain. All 18 trial simulations passed the physical and CPU checks, and forecast replay matched exactly. Neither variant cleared all three groups, so fresh validation was deferred. Reproduce with scripts/research/run_azure_45fourth.ps1 -Day6 -OpenHistorySteps 2 -FullFifthHistory in a clean run directory. The first run is archived under residual_fullfifth.
+
+## Earlier four-VM shutdown and day-7 test plan
+
+The previous candidate had 4.73 extra powered server-minutes in middle. Its biggest occupancy gaps were 25 minutes in hour 1 and 30.05 minutes in hour 22, partly offset by earlier shutdowns elsewhere. During hour 1, the baseline emptied server 2 at minute 70 and the candidate did so at minute 95. The offline screen first found a four-VM evacuation passing estimated current and forecast demand plus four past readings at minute 90. The five-reading check first passed at minute 95.
+
+The trial checks 20 minutes of CPU history for four-VM moves that fill a destination. It still checks 10 minutes for four-VM moves that leave memory available, and 25 minutes for five-VM moves that fill a destination. The overload destination check remains in use. Against the four-VM baseline, all three groups used less energy, made fewer migrations and missed less CPU work. Middle's energy margin was 0.000751 kWh (0.004%). It made 118 migrations versus 150 and missed 0.0060978% of CPU work versus 0.0070965%. It missed slightly more work than the previous candidate, which missed 0.0060925%. Forecasts replayed exactly and the 9 simulations passed the checks.
+
+Freeze this rule before running day 7. Use Azure CPU shards 39 through 46, trace seconds [518400, 604800), and initial VM ID characters w, x, y, z, 0, 1, 2 or 3. Use the previous daily mean bands and select by highest variance. Require 16 complete VM CPU files per band with distinct identifiers and file hashes across all cohorts. Run the same 24-hour comparison against the four-VM baseline.

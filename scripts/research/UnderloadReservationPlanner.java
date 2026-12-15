@@ -558,7 +558,7 @@ public final class UnderloadReservationPlanner {
                         if (Boolean.getBoolean("coe619.fullRamHistory") && candidates.size() == 4
                                 && room.ram == vm.getRam().getCapacity()) {
                             // A full receiver cannot accept another VM to relieve a later spike elsewhere.
-                            historySteps = 5;
+                            historySteps = Integer.getInteger("coe619.fullFourthHistorySteps", 5);
                         } else if (Boolean.getBoolean("coe619.fullRamHistory") && candidates.size() == 4) {
                             historySteps = Integer.getInteger("coe619.openHistorySteps", historySteps);
                         }

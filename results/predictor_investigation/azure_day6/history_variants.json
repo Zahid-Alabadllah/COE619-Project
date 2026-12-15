@@ -61,6 +61,15 @@
       "cpu_work_loss_percent": 0.003530010939,
       "powered_host_hours": 70.50535021694915,
       "passed": true
+    },
+    "residual_fullfourth4": {
+      "energy_kwh": 15.901483577777778,
+      "migrations": 55,
+      "offered_mi": 1390659317.9804068,
+      "missed_mi": 49159.24360704422,
+      "cpu_work_loss_percent": 0.003534959495,
+      "powered_host_hours": 70.1720168918135,
+      "passed": true
     }
   },
   "20190565": {
@@ -125,6 +134,15 @@
       "cpu_work_loss_percent": 0.005958917118,
       "powered_host_hours": 82.10415734009658,
       "passed": false
+    },
+    "residual_fullfourth4": {
+      "energy_kwh": 18.92449425277778,
+      "migrations": 118,
+      "offered_mi": 1772114480.5119748,
+      "missed_mi": 108060.51197528839,
+      "cpu_work_loss_percent": 0.006097829072,
+      "powered_host_hours": 81.77082400396827,
+      "passed": true
     }
   },
   "20190580": {
@@ -188,6 +206,15 @@
       "missed_mi": 40155.622383117676,
       "cpu_work_loss_percent": 0.001836377696,
       "powered_host_hours": 91.67022421469476,
+      "passed": true
+    },
+    "residual_fullfourth4": {
+      "energy_kwh": 21.75107165,
+      "migrations": 20,
+      "offered_mi": 2186675566.261563,
+      "missed_mi": 40086.92411184311,
+      "cpu_work_loss_percent": 0.0018332360200000002,
+      "powered_host_hours": 91.75261955747841,
       "passed": true
     }
   }

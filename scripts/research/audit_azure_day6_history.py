@@ -1,14 +1,20 @@
 """Compare the day-6 history variants with the four-VM baseline."""
+import argparse
 import json
 
 from audit_plan_transfers import RESULTS, analyse
 
 
 def main():
-    output = RESULTS / "azure_day6"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--day7", action="store_true")
+    args = parser.parse_args()
+    output = RESULTS / ("azure_day7" if args.day7 else "azure_day6")
     runs = ("unseen_cap4", "residual_targethistory", "residual_shorthistory",
             "residual_open3", "residual_open2", "residual_open1",
-            "residual_fullfifth", "residual_fullfifth1")
+            "residual_fullfifth", "residual_fullfifth1", "residual_fullfourth4")
+    if args.day7:
+        runs = ("unseen_cap4", "residual_fullfourth4")
     report = {}
     for day in json.loads((output / "days.json").read_text()):
         metrics = {}
