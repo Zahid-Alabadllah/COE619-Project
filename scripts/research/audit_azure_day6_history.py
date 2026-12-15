@@ -10,8 +10,9 @@ def main():
     parser.add_argument("--day7", action="store_true")
     parser.add_argument("--day8", action="store_true")
     parser.add_argument("--day9", action="store_true")
+    parser.add_argument("--day10", action="store_true")
     args = parser.parse_args()
-    output = RESULTS / ("azure_day9" if args.day9 else "azure_day8" if args.day8 else "azure_day7" if args.day7 else "azure_day6")
+    output = RESULTS / next((f"azure_day{day}" for day in range(7, 11) if getattr(args, f"day{day}")), "azure_day6")
     runs = ("unseen_cap4", "residual_targethistory", "residual_shorthistory",
             "residual_open3", "residual_open2", "residual_open1",
             "residual_fullfifth", "residual_fullfifth1", "residual_fullfourth4")
@@ -21,7 +22,9 @@ def main():
     if args.day8:
         runs = ("unseen_cap4", "residual_fourthsearch", "residual_fullthird1", "residual_fullthird2", "residual_fullthird3")
     if args.day9:
-        runs = ("unseen_cap4", "residual_fullthird3")
+        runs = ("unseen_cap4", "residual_fullthird3", "residual_earlycpu", "residual_cpuheadroom")
+    if args.day10:
+        runs = ("unseen_cap4", "residual_cpuheadroom")
     report = {}
     for day in json.loads((output / "days.json").read_text()):
         metrics = {}

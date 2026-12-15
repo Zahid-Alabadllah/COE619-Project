@@ -3,6 +3,8 @@ param(
     [ValidateSet('online','half','control','online_guard','mean_guard','robust_guard')][string]$Model = 'online',
     [string]$Label = '',
     [switch]$CheckResidualDemand,
+    [switch]$EarlyResidualDemand,
+    [switch]$ResidualForecastHeadroom,
     [switch]$StallHistory,
     [switch]$FullRamHistory,
     [switch]$FullFifthHistory,
@@ -391,6 +393,14 @@ try {
             throw 'Stall history requires the residual CPU check and five readings for four-VM moves'
         }
         $properties += ' -Dcoe619.stallHistory=true'
+    }
+    if ($ResidualForecastHeadroom) {
+        if (!$CheckResidualDemand) { throw 'Forecast headroom requires the residual CPU check' }
+        $properties += ' -Dcoe619.residualForecastHeadroom=true'
+    }
+    if ($EarlyResidualDemand) {
+        if (!$CheckResidualDemand) { throw 'Early residual demand requires the residual CPU check' }
+        $properties += ' -Dcoe619.earlyResidualDemand=true'
     }
     if ($CheckResidualDemand) {
         if (!$FitRelief) { throw 'Checking residual demand requires FitRelief' }

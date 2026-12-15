@@ -140,10 +140,12 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
         if (Boolean.getBoolean("coe619.fitRelief")) {
             var fallback = new VmSelectionPolicyMinimumMigrationTime();
             return host -> {
-                if (!(host.getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy risk)
-                    || !risk.hasShutdownPlan() || !reliefReady(host)) return fallback.getVmToMigrate(host);
+                if (!(host.getDatacenter().getVmAllocationPolicy() instanceof ResearchRiskPolicy risk))
+                    return fallback.getVmToMigrate(host);
+                boolean reliefAllowed = risk.hasShutdownPlan() && reliefReady(host);
                 double now = host.getSimulation().clock();
                 if (Boolean.getBoolean("coe619.checkResidualDemand")
+                    && (reliefAllowed || Boolean.getBoolean("coe619.earlyResidualDemand"))
                     && ConsolidationExperiment.rawExecutingCpuFraction(host) > 1.0) {
                     var original = fallback.getVmToMigrate(host);
                     if (original.isPresent() && !leavesCpuRoom(host, original.get(), now)) {
@@ -154,6 +156,7 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
                         if (alternative.isPresent()) return alternative;
                     }
                 }
+                if (!reliefAllowed) return fallback.getVmToMigrate(host);
                 if (Boolean.getBoolean("coe619.selectiveRelief")) {
                     var original = fallback.getVmToMigrate(host);
                     double deficit = (ConsolidationExperiment.rawExecutingCpuFraction(host) - 1.0)
@@ -205,9 +208,11 @@ public final class ResearchRiskPolicy extends PredictiveLinearRegressionPolicy {
     private static boolean leavesCpuRoom(Host host, Vm removed, double now) {
         var remaining = host.getVmList().stream().filter(vm -> vm != removed).toList();
         double current = remaining.stream().mapToDouble(vm -> ConsolidationExperiment.rawVmDemand(vm, now)).sum();
+        double forecastLimit = host.getTotalMipsCapacity()
+            * (Boolean.getBoolean("coe619.residualForecastHeadroom") ? 0.90 : 1.0);
         return current <= host.getTotalMipsCapacity()
             && UnderloadReservationPlanner.groupRiskForecast(host, remaining)
-                <= host.getTotalMipsCapacity();
+                <= forecastLimit;
     }
     private static double recentRiseAllowance(Host host) {
         double now = host.getSimulation().clock();

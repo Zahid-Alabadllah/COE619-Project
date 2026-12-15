@@ -964,3 +964,7 @@ The 10-minute variant eliminated missed work at minute 185 and lowered full-day 
 | Heavy | 24.627149 to 23.632008 | 247 to 124 | 0.0099487% to 0.0064845% |
 
 The 27 policy runs passed the simulator checks and their forecasts replayed exactly. Day 8 is development data for this change. Use day 9 to test the frozen 15-minute rule. Select 16 complete CPU files per existing mean-demand band from trace seconds [691200, 777600) and VM IDs beginning with A through H. Select in descending CPU variance and exclude all prior trace hashes and VM IDs. The raw files are Azure V2 CPU shards 52 through 59.
+
+## Day-9 validation and minimum forecast headroom after relief
+
+The 15-minute check for three-VM moves passed all day-8 measures. On independent day 9, light saved energy and made fewer moves but missed about 345 more MI, an increase of 0.70%. Middle and heavy passed all measures. Day-9 diagnosis found a minute-115 move leaving 7,415 MIPS of forecast demand followed by 9,213 MIPS at minute 120. A 10% spare-CPU margin when selecting the outgoing VM passed all day-9 groups with the existing timing and fallback. The light group saved 0.098% energy, made 51 instead of 73 moves and missed 20.76% less CPU work. Freeze and test this candidate on day 10.
