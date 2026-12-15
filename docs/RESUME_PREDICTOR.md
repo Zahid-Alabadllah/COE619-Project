@@ -896,3 +896,17 @@ Day 6 is the next independent check. Use Azure trace seconds [432000, 518400), V
 ## Independent day-6 result for overload destination history
 
 The frozen rule beat the four-VM baseline across all three measures in six development groups. On 48 disjoint Azure day-6 VMs, aggregate energy fell 1.01%, migrations fell from 421 to 199, and missed CPU work fell 41.57%. Light and heavy passed all three measures. Middle made 34 fewer migrations and missed 15.43% less CPU work but used 0.38% more energy. It accumulated 24.62 extra powered server-minutes. The biggest occupancy gaps were in simulation hours 16 and 18. All 18 policy simulations passed the checks and forecasts replayed exactly. Day 6 must be treated as development data if used to tune the next change.
+
+## Middle-group shutdowns and shorter CPU history
+
+In hour 16 the baseline emptied server 1 at minute 990 for 15 minutes. The candidate kept four occupied servers, each with four VMs. At minutes 995 and 1000 the offline candidate placements fit the current and forecast demand but failed the four-reading history check. No screened plan would have moved the candidate at minute 990 within its current and forecast limits. In hour 18 the baseline had short shutdowns at minutes 1080 and 1100. The candidate first emptied a server at minute 1110. The offline check found earlier possible evacuations under current and forecast demand but none passing four readings until minute 1105. The forecast in this screen is estimated from the trace where the live forecast is unavailable. The results cannot establish which candidate would have run with different checks.
+
+We tested 15, 10 and 5 minutes of CPU history for receiving servers with RAM left after a move. Destinations that would fill their RAM kept the 25-minute check. The overload destination rule stayed the same. The 10-minute variant cut the middle group's excess powered time from 24.62 to about 14.7 server-minutes. Its hour 16 and 18 occupancy gaps fell from 15 to 5 minutes each. The 5-minute variant closed the hour 18 gap, but the full-day energy gap stayed about the same.
+
+| Azure day-6 group | Four-VM baseline to 10-minute energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.989284 to 15.799552 | 71 to 61 | 0.004048% to 0.003741% |
+| Middle | 18.925245 to 18.968098 | 150 to 113 | 0.007097% to 0.005807% |
+| Heavy | 22.237914 to 21.751072 | 200 to 20 | 0.007303% to 0.001833% |
+
+Middle still used 0.23% more energy, made 37 fewer migrations and missed 18.17% less CPU work. Its 15-minute variant used 0.53% more energy and the 5-minute variant used 0.23% more. Both preserved fewer migrations and lower CPU loss. All 27 policy runs passed simulator checks, and forecast replay matched exactly. Fresh testing was deferred because no variant passed all three groups. The 15-minute light and middle runs use the original residual_shorthistory flag. Heavy used residual_open3 after the equivalent setting became a parameter.

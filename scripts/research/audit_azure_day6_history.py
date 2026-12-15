@@ -1,0 +1,34 @@
+"""Compare the day-6 history variants with the four-VM baseline."""
+import json
+
+from audit_plan_transfers import RESULTS, analyse
+
+
+def main():
+    output = RESULTS / "azure_day6"
+    runs = ("unseen_cap4", "residual_targethistory", "residual_shorthistory",
+            "residual_open3", "residual_open2", "residual_open1")
+    report = {}
+    for day in json.loads((output / "days.json").read_text()):
+        metrics = {}
+        for label in runs:
+            run = RESULTS / f"online_holdout_{day}" / label
+            if not (run / "invariants.json").exists():
+                continue
+            assert json.loads((run / "invariants.json").read_text())["passed"]
+            row, _ = analyse(run)
+            trial = {key: row[key] for key in (
+                "energy_kwh", "migrations", "offered_mi", "missed_mi",
+                "cpu_work_loss_percent", "powered_host_hours")}
+            if label != "unseen_cap4":
+                baseline = metrics["unseen_cap4"]
+                assert abs(trial["offered_mi"] - baseline["offered_mi"]) < 0.01
+                trial["passed"] = all(trial[key] < baseline[key]
+                                      for key in ("energy_kwh", "migrations", "missed_mi"))
+            metrics[label] = trial
+        report[day] = metrics
+    (output / "history_variants.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

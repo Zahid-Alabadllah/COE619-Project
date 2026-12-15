@@ -2,6 +2,7 @@ param(
     [switch]$CheckResidualDemand,
     [switch]$FullRamHistory,
     [switch]$ReliefTargetHistory,
+    [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
     [switch]$Day5,
     [switch]$Day6
 )
@@ -16,6 +17,10 @@ $evidence = "results/predictor_investigation/$cohort"
 $steps = if ($FullRamHistory) { 4 } else { 9 }
 $ErrorActionPreference="Stop"
 $label = if ($ReliefTargetHistory) { 'residual_targethistory' } elseif ($FullRamHistory) { 'residual_fullram' } elseif ($CheckResidualDemand) { 'residual_cpu' } else { 'unseen_45fourth' }
+if ($OpenHistorySteps -lt 4) {
+    if (!$Day6) { throw 'The shorter history experiment uses the day-6 comparison' }
+    $label = "residual_open$OpenHistorySteps"
+}
 $auditLabel = if ($FullRamHistory) { $label } elseif ($CheckResidualDemand) { "residual_cpu" } else { "45fourth" }
 if ($Day6) {
     $development = Get-Content results/predictor_investigation/azure_day5/relief_target_history.json -Raw | ConvertFrom-Json
@@ -65,7 +70,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         WorkloadManifests = "$folder/manifests"
         Scenario = 'heavy'
     }
-    if ($Day6 -or ($Day5 -and !$ReliefTargetHistory)) {
+    if (($Day6 -and !(Test-Path "$folder/unseen_cap4/invariants.json")) -or ($Day5 -and !$ReliefTargetHistory)) {
         ./scripts/research/run_forecast_validation.ps1 @common -Label unseen_cap4
         if (!$? -or $LASTEXITCODE) { throw 'Baseline simulation failed' }
         python -B scripts/research/check_capacity_model.py "$folder/unseen_cap4" --output "$evidence/${day}_cap4_checks.json"
@@ -91,6 +96,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         HourDemandSteps = $steps
         FullRamHistory = $FullRamHistory
         ReliefTargetHistory = $ReliefTargetHistory
+        OpenHistorySteps = $OpenHistorySteps
         TriggerMargin = $true
     }
     ./scripts/research/run_forecast_validation.ps1 @common @candidate -Label $label
