@@ -21,6 +21,7 @@ param(
     [switch]$LowDemandFourthHistory,
     [switch]$RecentPeakTie,
     [switch]$BusyPeakTie,
+    [switch]$BusyPeakTransferCost,
     [ValidateRange(0.80,0.90)][double]$BusyPeakFraction = 0.90,
     [ValidateRange(0,5)][int]$FullThirdHistorySteps = 0,
     [switch]$Day7Retest,
@@ -149,6 +150,7 @@ if ($ForecastPeakTie) {
     if ($BusyPeakTie) { $label = 'residual_day10_busypeaktie' }
     if ($BusyPeakTie -and $BusyPeakFraction -ne 0.90) { $label += [int]($BusyPeakFraction * 100) }
     if ($AllowOneFullFourthOutlier) { $label += '_outlier' }
+    if ($BusyPeakTransferCost) { $label += '_cost' }
     $auditLabel = $label
 }
 if ($LowDemandFourthHistory) {
@@ -222,6 +224,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         LowDemandFourthHistory = $LowDemandFourthHistory
         RecentPeakTie = $RecentPeakTie
         BusyPeakTie = $BusyPeakTie
+        LowTransferCost = $BusyPeakTransferCost
         BusyPeakFraction = $BusyPeakFraction
         AllowOneFullFourthOutlier = $AllowOneFullFourthOutlier
         ForecastTieOnly = $true

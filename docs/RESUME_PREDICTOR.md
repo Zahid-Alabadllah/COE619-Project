@@ -1019,3 +1019,11 @@ Combining the 85% setting with the existing one-reading history allowance for a 
 All 36 simulations passed the run checks. Forecast replay matched exactly. None of the variants cleared all three groups, so no fresh validation was run. The next comparison should investigate the missed hour-3 and hour-18 evacuations, including the earlier placements that determined which VMs remained together.
 
 Reproduce with scripts/research/run_azure_45fourth.ps1 -Day10 -BusyPeakTie and optional -BusyPeakFraction 0.85 or 0.80. Add -AllowOneFullFourthOutlier to reproduce the combined candidate.
+
+## Earlier VM placements behind the remaining shutdown gap
+
+The middle-group baseline moved a VM from server 2 to server 3 at minute 180. That left the 4 VMs on server 0 eligible for the minute-195 evacuation. The candidate had sent three VMs from server 3 to server 1 at minutes 165 and 175. At minute 195 it still had 5 VMs on server 0 and 7,182 MIPS on server 3. Around minute 1095 the candidate emptied server 2, leaving 5 VMs on server 3. The baseline instead had 4 VMs there and emptied server 3 at minute 1125. See the [placement and migration trace](missed_shutdown_placements.json).
+
+The first peak tie-break changes in light and heavy occurred when forecast destination demand was already below 80%. We tested applying the tie-break only when the existing best plan had a destination over 90%, 85% or 80% forecast demand. We also tested the 85% setting with the existing small history allowance, with and without using migration cost for further ties. Every variant ran in all three groups. All 45 policy simulations passed the checks, and the forecast replay matched.
+
+The 90% setting preserved light's original energy and CPU gains and kept heavy below baseline on both. Middle used 18.757515 kWh against 18.628946 for the baseline. The 85% setting plus the history allowance matched the previous best middle result of 18.685358 kWh, leaving the 19.29 powered server-minute gap. It preserved light's energy saving and a small heavy CPU gain against the baseline. Adding migration cost raised middle energy to 18.845285 kWh. No setting beat the four-VM baseline on all three measures in every group, so the fresh test is still pending.

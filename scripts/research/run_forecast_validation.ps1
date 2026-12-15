@@ -307,7 +307,7 @@ try {
         $properties += ' -Dcoe619.fewestMoves=true'
     }
     if ($ForecastTieOnly) {
-        if ($DestinationRanking -ne 'forecast_plan' -or $RiskMode -ne 'blend_lad' -or $LowTransferCost -or $TransferBudget -or $Payback) {
+        if ($DestinationRanking -ne 'forecast_plan' -or $RiskMode -ne 'blend_lad' -or ($LowTransferCost -and !$BusyPeakTie) -or $TransferBudget -or $Payback) {
             throw 'Forecast tie-breaking requires LAD whole-plan ranking without other cost rules'
         }
         $properties += ' -Dcoe619.forecastTieOnly=true'
