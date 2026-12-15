@@ -20,3 +20,9 @@ All 18 paired policy simulations and 30 follow-up simulations passed the run che
 - [Day-9 development result](../azure_day9/README.md)
 
 Re-run the frozen candidate with scripts/research/run_azure_45fourth.ps1 -Day10 in a clean simulation directory containing the archived traces and manifests. The options -Day10FourthHistorySteps 2, -Day10FourthHistorySteps 3 and -Day10FifthHistorySteps 3 run the follow-up placement variants. The baseline and candidate take the same 24-hour input.
+
+## One small historical CPU exceedance
+
+At minutes 1210 and 1240 the offline screen found placements that met current and forecast limits and missed the history check only once, at 8,181 and 8,083 MIPS respectively. The candidate allowed one past reading up to 5% above capacity for a four-VM move that fills a destination. Current and forecast CPU limits stayed in force.
+
+The change lowered middle energy from 18.889256 to 18.816783 kWh. That still exceeded the four-VM baseline of 18.628946 kWh. The candidate made 171 migrations versus 243 and missed 0.0107839% of requested work versus 0.0142714%. All nine simulations for this addition passed the checks. The setting remains experimental. Reproduce it using scripts/research/run_azure_45fourth.ps1 -Day10 -AllowOneFullFourthOutlier.

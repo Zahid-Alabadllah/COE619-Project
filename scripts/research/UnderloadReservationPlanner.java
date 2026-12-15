@@ -63,7 +63,12 @@ public final class UnderloadReservationPlanner {
         return vm.getCpuPercentRequested() * vm.getTotalMipsCapacity();
     }
     static boolean recentDemandFits(Host host, Collection<Vm> group, int steps) {
+        return recentDemandFits(host, group, steps, false);
+    }
+
+    private static boolean recentDemandFits(Host host, Collection<Vm> group, int steps, boolean allowOneOutlier) {
         double now = host.getSimulation().clock();
+        boolean usedAllowance = false;
         for (int offset = 1; offset <= steps; offset++) {
             double time = now - 300.0 * offset;
             if (time < 0) return false;
@@ -72,7 +77,10 @@ public final class UnderloadReservationPlanner {
             double historicalLimit = host.getTotalMipsCapacity();
             if (steps == 7 && offset == steps && Boolean.getBoolean("coe619.relaxOldestDemand"))
                 historicalLimit *= 1.05;
-            if (total > historicalLimit) return false;
+            if (total > historicalLimit) {
+                if (!allowOneOutlier || usedAllowance || total > 1.05 * historicalLimit) return false;
+                usedAllowance = true;
+            }
         }
         return true;
     }
@@ -586,7 +594,9 @@ public final class UnderloadReservationPlanner {
                             && (!Boolean.getBoolean("coe619.hourDemandFourthOnly") || candidates.size() == 4)
                             && !recentDemandFits(target, group, risk.consolidationHistorySteps(
                                 historySteps, candidates.size(),
-                                target.getSimulation().clock()))) continue;
+                                target.getSimulation().clock()),
+                                Boolean.getBoolean("coe619.allowOneFullFourthOutlier") && candidates.size() == 4
+                                    && room.ram == vm.getRam().getCapacity())) continue;
                         double load=ranking.equals("forecast")?groupRiskForecast(target,group)
                             :group.stream().mapToDouble(UnderloadReservationPlanner::demand).sum();
                         cost=-load/capacity;

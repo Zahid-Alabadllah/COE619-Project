@@ -5,6 +5,7 @@ param(
     [switch]$CheckResidualDemand,
     [switch]$EarlyResidualDemand,
     [switch]$ResidualForecastHeadroom,
+    [switch]$AllowOneFullFourthOutlier,
     [switch]$StallHistory,
     [switch]$FullRamHistory,
     [switch]$FullFifthHistory,
@@ -397,6 +398,10 @@ try {
             throw 'Stall history requires the residual CPU check and five readings for four-VM moves'
         }
         $properties += ' -Dcoe619.stallHistory=true'
+    }
+    if ($AllowOneFullFourthOutlier) {
+        if (!$FullRamHistory) { throw 'Fourth outlier tolerance requires the memory-aware history check' }
+        $properties += ' -Dcoe619.allowOneFullFourthOutlier=true'
     }
     if ($ResidualForecastHeadroom) {
         if (!$CheckResidualDemand) { throw 'Forecast headroom requires the residual CPU check' }

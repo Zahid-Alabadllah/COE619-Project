@@ -15,6 +15,7 @@ param(
     [ValidateRange(2,5)][int]$Day10FifthHistorySteps = 5,
     [switch]$EarlyResidualDemand,
     [switch]$ResidualForecastHeadroom,
+    [switch]$AllowOneFullFourthOutlier,
     [ValidateRange(0,5)][int]$FullThirdHistorySteps = 0,
     [switch]$Day7Retest,
     [switch]$OrderFourthByRisk,
@@ -124,6 +125,13 @@ if ($ResidualForecastHeadroom) {
     }
     $auditLabel = $label
 }
+if ($AllowOneFullFourthOutlier) {
+    if (!$Day10 -or $Day10FourthHistorySteps -ne 4 -or $Day10FifthHistorySteps -ne 5) {
+        throw 'The outlier comparison keeps the frozen day-10 history windows'
+    }
+    $label = 'residual_day10_outlier'
+    $auditLabel = $label
+}
 if ($Day6) {
     $development = Get-Content results/predictor_investigation/azure_day5/relief_target_history.json -Raw | ConvertFrom-Json
     foreach ($key in '20190350','20190365','20190380','20190450','20190465','20190480') {
@@ -182,6 +190,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         CheckResidualDemand = $CheckResidualDemand
         EarlyResidualDemand = $EarlyResidualDemand
         ResidualForecastHeadroom = $ResidualForecastHeadroom
+        AllowOneFullFourthOutlier = $AllowOneFullFourthOutlier
         ForecastTieOnly = $true
         PhysicalTrigger = $true
         CheckReserve = $true

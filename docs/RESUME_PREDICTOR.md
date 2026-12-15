@@ -972,3 +972,9 @@ The 15-minute check for three-VM moves passed all day-8 measures. On independent
 ## Independent day-10 check and late shutdown diagnosis
 
 The frozen 90% forecast limit for residual source demand passed all groups on day 9. On 48 unused day-10 VMs it saved 0.58% energy overall, reduced migrations from 555 to 367 and cut missed CPU work 16.37%. Light and heavy passed all three measures. Middle made 87 fewer migrations and missed 29.66% less work but used 1.40% more energy. Removing the headroom check recovered about 40 of the 89 extra powered server-minutes, leaving a persistent energy gap. Tested shorter histories for four- and five-VM placements also missed middle's energy target. The largest occupancy gap occurred around hours 19 to 21. The next analysis should trace the individual late placements and subsequent relief moves instead of tuning history length again.
+
+## One small historical CPU exceedance
+
+At minutes 1210 and 1240 the offline screen found placements that met current and forecast limits and missed the history check only once, at 8,181 and 8,083 MIPS respectively. The candidate allowed one past reading up to 5% above capacity for a four-VM move that fills a destination. Current and forecast CPU limits stayed in force.
+
+The change lowered middle energy from 18.889256 to 18.816783 kWh. That still exceeded the four-VM baseline of 18.628946 kWh. The candidate made 171 migrations versus 243 and missed 0.0107839% of requested work versus 0.0142714%. All nine simulations for this addition passed the checks. The setting remains experimental. Reproduce it using scripts/research/run_azure_45fourth.ps1 -Day10 -AllowOneFullFourthOutlier.
