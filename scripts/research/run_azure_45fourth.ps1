@@ -20,6 +20,8 @@ param(
     [switch]$LargeBatchPeakTie,
     [switch]$LowDemandFourthHistory,
     [switch]$RecentPeakTie,
+    [switch]$BusyPeakTie,
+    [ValidateRange(0.80,0.90)][double]$BusyPeakFraction = 0.90,
     [ValidateRange(0,5)][int]$FullThirdHistorySteps = 0,
     [switch]$Day7Retest,
     [switch]$OrderFourthByRisk,
@@ -136,14 +138,17 @@ if ($AllowOneFullFourthOutlier) {
     $label = 'residual_day10_outlier'
     $auditLabel = $label
 }
-if ($LargeBatchPeakTie -or $RecentPeakTie) { $ForecastPeakTie = $true }
+if ($LargeBatchPeakTie -or $RecentPeakTie -or $BusyPeakTie) { $ForecastPeakTie = $true }
 if ($ForecastPeakTie) {
-    if (!$Day10 -or $AllowOneFullFourthOutlier -or $Day10FourthHistorySteps -ne 4 -or $Day10FifthHistorySteps -ne 5) {
+    if (!$Day10 -or $Day10FourthHistorySteps -ne 4 -or $Day10FifthHistorySteps -ne 5) {
         throw 'Test the forecast tie-break with the frozen day-10 history windows'
     }
     $label = 'residual_day10_peaktie'
     if ($LargeBatchPeakTie) { $label = 'residual_day10_largepeaktie' }
     if ($RecentPeakTie) { $label = 'residual_day10_recentpeaktie' }
+    if ($BusyPeakTie) { $label = 'residual_day10_busypeaktie' }
+    if ($BusyPeakTie -and $BusyPeakFraction -ne 0.90) { $label += [int]($BusyPeakFraction * 100) }
+    if ($AllowOneFullFourthOutlier) { $label += '_outlier' }
     $auditLabel = $label
 }
 if ($LowDemandFourthHistory) {
@@ -216,6 +221,8 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         LargeBatchPeakTie = $LargeBatchPeakTie
         LowDemandFourthHistory = $LowDemandFourthHistory
         RecentPeakTie = $RecentPeakTie
+        BusyPeakTie = $BusyPeakTie
+        BusyPeakFraction = $BusyPeakFraction
         AllowOneFullFourthOutlier = $AllowOneFullFourthOutlier
         ForecastTieOnly = $true
         PhysicalTrigger = $true

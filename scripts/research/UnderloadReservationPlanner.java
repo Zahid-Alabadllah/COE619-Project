@@ -340,6 +340,7 @@ public final class UnderloadReservationPlanner {
         int unrestrictedScore = baseline;
         boolean lowCost = Boolean.getBoolean("coe619.lowTransferCost");
         boolean forecastPeakTie = Boolean.getBoolean("coe619.forecastPeakTie");
+        double busyPeak = Double.parseDouble(System.getProperty("coe619.busyPeakFraction", "0.90"));
         double bestCost = lowCost ? transferCost(existing, best) : 0;
         double bestPeak = forecastPeakTie ? projectedDestinationPeak(best) : 0;
         int tieChanges = 0;
@@ -357,6 +358,7 @@ public final class UnderloadReservationPlanner {
             long count = tieOnly ? emptiedSources(existing, candidate) : 0;
             boolean comparePeaks = forecastPeakTie && (!Boolean.getBoolean("coe619.largeBatchPeakTie")
                 || (candidate.size() - existing.size() >= 4 && best.size() - existing.size() >= 4));
+            if (Boolean.getBoolean("coe619.busyPeakTie") && bestPeak <= busyPeak) comparePeaks = false;
             boolean betterScore = score < bestScore || (score == bestScore
                 && ((comparePeaks && peak < bestPeak - 1e-9)
                     || ((!comparePeaks || Math.abs(peak - bestPeak) <= 1e-9) && cost < bestCost)));

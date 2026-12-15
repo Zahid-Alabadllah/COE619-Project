@@ -1001,3 +1001,21 @@ The bounds seen in the placement screen explain the remaining tradeoff. At minut
 Reproduce the experiments using scripts/research/run_azure_45fourth.ps1 -Day10 with one of -ForecastPeakTie, -LargeBatchPeakTie, -LowDemandFourthHistory or -RecentPeakTie.
 
 Removing the 10% source headroom requirement while using the peak forecast tie-break was also tested across all three groups. Light and middle still missed the energy target at 15.647799 and 18.743562 kWh respectively. All nine simulation runs passed the checks. This diagnostic uses the same peak tie-break settings with only the residualForecastHeadroom flag omitted.
+
+## Restrict forecast tie-breaking to busy destinations
+
+The unrestricted tie-break left 19.29 extra powered server-minutes in middle. The biggest remaining occupied-time deficits were 15.00 minutes in hour 3 and 14.95 minutes in hour 18. In hour 3, the baseline emptied server 0 at minute 195 for 10 minutes and server 2 at minute 225 for 5 minutes. The candidate left those servers occupied. In hour 18, the baseline emptied server 3 at minute 1125 while server 2 was already empty. Other hours partly offset these differences.
+
+At the first decision changed by the unrestricted tie-break, middle's busiest destination forecast dropped from about 7,439 to 6,984 MIPS. The corresponding forecast peaks in light and heavy started at about 6,101 and 5,237 MIPS. We tested using the tie-break only when the best available plan's peak destination forecast exceeds 90%, 85% or 80%. The 90% setting preserved all three gains in light and heavy but left middle at 18.757515 kWh. The 85% and 80% settings preserved light energy savings and matched the former 19.29-minute middle gap. Both increased heavy CPU loss above baseline.
+
+Combining the 85% setting with the existing one-reading history allowance for a full four-VM destination reduced heavy's CPU loss below baseline, with a smaller gain than the frozen candidate. The allowance did not change middle's outcome.
+
+| Group | Baseline to combined candidate energy (kWh) | Migrations | Requested CPU work missed |
+|---|---:|---:|---:|
+| Light | 15.517620 to 15.458522 | 97 to 70 | 0.0066663% to 0.0057494% |
+| Middle | 18.628946 to 18.685358 | 243 to 181 | 0.0142714% to 0.0110225% |
+| Heavy | 24.438731 to 23.488106 | 215 to 162 | 0.0123566% to 0.0122736% |
+
+All 36 simulations passed the run checks. Forecast replay matched exactly. None of the variants cleared all three groups, so no fresh validation was run. The next comparison should investigate the missed hour-3 and hour-18 evacuations, including the earlier placements that determined which VMs remained together.
+
+Reproduce with scripts/research/run_azure_45fourth.ps1 -Day10 -BusyPeakTie and optional -BusyPeakFraction 0.85 or 0.80. Add -AllowOneFullFourthOutlier to reproduce the combined candidate.

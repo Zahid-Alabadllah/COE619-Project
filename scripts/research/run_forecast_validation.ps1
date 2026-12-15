@@ -9,6 +9,8 @@ param(
     [switch]$LargeBatchPeakTie,
     [switch]$LowDemandFourthHistory,
     [switch]$RecentPeakTie,
+    [switch]$BusyPeakTie,
+    [ValidateRange(0.80,0.90)][double]$BusyPeakFraction = 0.90,
     [switch]$AllowOneFullFourthOutlier,
     [switch]$StallHistory,
     [switch]$FullRamHistory,
@@ -415,6 +417,8 @@ try {
         if (!$ForecastTieOnly) { throw 'The forecast peak tie-break requires the shutdown ranking' }
         $properties += ' -Dcoe619.forecastPeakTie=true'
         if ($RecentPeakTie) { $properties += ' -Dcoe619.recentPeakTie=true' }
+        if ($BusyPeakTie) { $properties += ' -Dcoe619.busyPeakTie=true' }
+        if ($BusyPeakTie -and $BusyPeakFraction -ne 0.90) { $properties += " -Dcoe619.busyPeakFraction=$BusyPeakFraction" }
         if ($LargeBatchPeakTie) { $properties += ' -Dcoe619.largeBatchPeakTie=true' }
     }
     if ($ResidualForecastHeadroom) {

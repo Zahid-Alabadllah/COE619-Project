@@ -28,7 +28,9 @@ def main():
                 "residual_day10_fourth3", "residual_day10_fourth2", "residual_day10_fifth3",
                 "residual_day10_outlier", "residual_day10_peaktie", "residual_day10_largepeaktie",
                 "residual_day10_lowhistory", "residual_day10_recentpeaktie",
-                "residual_day10_peak_noheadroom")
+                "residual_day10_peak_noheadroom", "residual_day10_busypeaktie",
+                "residual_day10_busypeaktie85", "residual_day10_busypeaktie80",
+                "residual_day10_busypeaktie85_outlier")
     report = {}
     for day in json.loads((output / "days.json").read_text()):
         metrics = {}
