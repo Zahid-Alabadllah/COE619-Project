@@ -3,12 +3,14 @@ import gzip, hashlib, json, sys
 from prepare_azure_shutdown import ROOT, CACHE, RESULTS, SOURCE
 from audit_plan_transfers import analyse
 
+DAY8 = "--day8" in sys.argv
 DAY7 = "--day7" in sys.argv
 DAY6 = "--day6" in sys.argv
 DAY5 = "--day5" in sys.argv
 DAY4 = "--day4" in sys.argv
 DAY3 = "--day3" in sys.argv
 INDEX, PREVIOUS, START, PREFIX, TAG, PARTS = (
+    ("201907", "201906", 604800, b"456789+/", "day8", range(46, 53)) if DAY8 else
     ("201906", "201905", 518400, b"wxyz0123", "day7", range(39, 47)) if DAY7 else
     ("201905", "201904", 432000, b"opqrstuv", "day6", range(33, 40)) if DAY6 else
     ("201904", "201903", 345600, b"ghijklmn", "day5", range(26, 34)) if DAY5 else
@@ -33,7 +35,7 @@ def extract(i):
         json.dump({hashlib.sha256(k).hexdigest():v for k,v in rows.items()}, f)
 
 def prepare():
-    if (DAY5 or DAY6 or DAY7) and (OUT / "days.json").exists():
+    if (DAY5 or DAY6 or DAY7 or DAY8) and (OUT / "days.json").exists():
         raise FileExistsError(f"{TAG} workloads have already been selected")
     used = set()
     for path in RESULTS.glob("online_holdout_*/provenance.json"):
@@ -111,7 +113,7 @@ def compare():
 
 if __name__=="__main__":
     if sys.argv[1]=="compare":
-        if DAY5 or DAY6 or DAY7:
+        if DAY5 or DAY6 or DAY7 or DAY8:
             raise SystemExit("Use the dedicated history comparison for this cohort")
         compare()
     elif sys.argv[1]=="prepare":

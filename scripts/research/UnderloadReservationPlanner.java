@@ -481,18 +481,32 @@ public final class UnderloadReservationPlanner {
                 double budgetMi = 0.10 * 0.5 * source.getTotalMipsCapacity() * 8.0 * 2048 / linkMbps;
                 if (lostMi > budgetMi) continue;
             }
-            candidates.sort(Comparator.comparingDouble((Vm vm) -> vm.getTotalCpuMipsUtilization(source.getSimulation().clock()))
+            boolean orderByRisk = Boolean.getBoolean("coe619.orderFourthByRisk")
+                && policy instanceof ResearchRiskPolicy && candidates.size() == 4;
+            candidates.sort(Comparator.comparingDouble((Vm vm) -> orderByRisk
+                ? Math.max(demand(vm), riskForecast(vm, source))
+                : vm.getTotalCpuMipsUtilization(source.getSimulation().clock()))
                 .reversed().thenComparingLong(Vm::getId));
             Map<Host, Room> trial = new IdentityHashMap<>();
             for (Host host : hosts) trial.put(host, new Room(rooms.get(host)));
             Map<Vm, Host> proposal = new LinkedHashMap<>();
+            boolean searchAlternates = Boolean.getBoolean("coe619.searchFourthDestinations")
+                && policy instanceof ResearchRiskPolicy && candidates.size() == 4;
+            List<Set<Host>> rejected = new ArrayList<>();
+            List<Room> savedRooms = new ArrayList<>();
+            if (searchAlternates) {
+                for (int i = 0; i < candidates.size(); i++) rejected.add(new HashSet<>());
+            }
             boolean fits = true;
-            for (Vm vm : candidates) {
+            int index = 0;
+            while (index < candidates.size()) {
+                Vm vm = candidates.get(index);
                 Host best = Host.NULL;
                 double bestCost = Double.POSITIVE_INFINITY;
                 boolean preferReuse = policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.preferEvacuationReuse");
                 boolean bestReusesDestination = false;
                 for (Host target : hosts) {
+                    if (searchAlternates && rejected.get(index).contains(target)) continue;
                     Room room = trial.get(target);
                     if (policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.fourthActiveOnly") && candidates.size() == 4
                         && (!target.isActive() || target.getVmList().isEmpty())) continue;
@@ -594,8 +608,18 @@ public final class UnderloadReservationPlanner {
                         bestReusesDestination = reusesDestination;
                     }
                 }
-                if (best == Host.NULL) { fits=false; break; }
+                if (best == Host.NULL) {
+                    if (!searchAlternates || index == 0) { fits = false; break; }
+                    rejected.get(index).clear();
+                    index--;
+                    Host previous = proposal.remove(candidates.get(index));
+                    trial.put(previous, savedRooms.remove(index));
+                    rejected.get(index).add(previous);
+                    continue;
+                }
+                if (searchAlternates) savedRooms.add(new Room(trial.get(best)));
                 proposal.put(vm, best); trial.get(best).reserve(vm);
+                index++;
             }
             if (fits && !proposal.isEmpty()) {
                 if(logPlans && policy instanceof ResearchRiskPolicy && Boolean.getBoolean("coe619.forecastEvacuationOnly"))

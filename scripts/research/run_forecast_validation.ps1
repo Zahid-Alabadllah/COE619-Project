@@ -6,6 +6,8 @@ param(
     [switch]$StallHistory,
     [switch]$FullRamHistory,
     [switch]$FullFifthHistory,
+    [switch]$OrderFourthByRisk,
+    [switch]$SearchFourthDestinations,
     [ValidateRange(3,5)][int]$FullFourthHistorySteps = 5,
     [switch]$ReliefTargetHistory,
     [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
@@ -356,6 +358,14 @@ try {
     if ($ReliefTargetHistory) {
         if (!$FullRamHistory) { throw 'Relief target history requires the memory-aware rule' }
         $properties += ' -Dcoe619.reliefTargetHistory=true'
+    }
+    if ($SearchFourthDestinations) {
+        if (!$FullFifthHistory -or $OrderFourthByRisk) { throw 'Alternative destinations require the frozen batch ordering' }
+        $properties += ' -Dcoe619.searchFourthDestinations=true'
+    }
+    if ($OrderFourthByRisk) {
+        if (!$FullFifthHistory) { throw 'Risk ordering requires the five-VM history comparison' }
+        $properties += ' -Dcoe619.orderFourthByRisk=true'
     }
     if ($FullFourthHistorySteps -ne 5) {
         if (!$FullFifthHistory) { throw 'Four-VM memory history comparison requires the five-VM history check' }

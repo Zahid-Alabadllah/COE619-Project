@@ -17,3 +17,13 @@ The candidate was frozen in commit 1a8386e before selecting the day-7 workload. 
 - [Input overlap audit](disjointness.json)
 
 To reproduce with the archived input files, run scripts/research/run_azure_45fourth.ps1 -Day7 in a clean simulation directory. Run python -B scripts/research/audit_azure_day6_history.py --day7 to verify the saved logs and comparison.
+
+## Try other destinations when the first assignment fails
+
+The 15-minute history test and ordering VMs by the larger of current or predicted CPU demand each left the middle group's results unchanged. At minute 820 the offline screen found a feasible assignment for the four VMs on server 1 under the existing history checks. That led to testing alternate destinations in the simulator.
+
+For an optional group of four, the planner starts with the original destination ranking. If it cannot place a later VM, it restores the previous reservation and tries the next eligible destination. Every attempt uses the same resource, forecast and history checks. The experiment uses the existing VM order.
+
+In middle, the simulator emptied server 1 at minute 820. The earlier candidate emptied server 3 at minute 825. The new plan also changed later placements. Over the whole day, the new rule used 18.348426 kWh versus 18.378766 for the four-VM baseline, made 158 migrations versus 219 and missed 0.0091819% of requested work versus 0.0114885%. Powered time fell by 10.44 server-minutes versus the baseline. Light and heavy retained the frozen rule's passing results. All three variants passed the simulator checks and replayed their forecasts exactly.
+
+Day 7 is development data for this change. Freeze the rule before testing day 8. Use trace seconds [604800, 691200), Azure V2 CPU files 46 through 52, and VM ID prefixes 4 through 9, + and /. Use the existing 16-VM count, mean CPU bands, highest-variance selection and overlap checks. Compare energy, migrations and missed CPU work in each group.

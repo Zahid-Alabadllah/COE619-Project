@@ -7,10 +7,35 @@ param(
     [ValidateRange(1,4)][int]$OpenHistorySteps = 4,
     [switch]$Day5,
     [switch]$Day6,
-    [switch]$Day7
+    [switch]$Day7,
+    [switch]$Day8,
+    [switch]$Day7Retest,
+    [switch]$OrderFourthByRisk,
+    [switch]$SearchFourthDestinations
 )
 
-if (@($Day5, $Day6, $Day7).Where({$_}).Count -gt 1) { throw 'Choose one workload day' }
+if (@($Day5, $Day6, $Day7, $Day7Retest, $Day8).Where({$_}).Count -gt 1) { throw 'Choose one workload day' }
+if ($Day8) {
+    $SearchFourthDestinations = $true
+    $FullFifthHistory = $true
+    $FullFourthHistorySteps = 4
+    $OpenHistorySteps = 2
+    $ReliefTargetHistory = $true
+    $development = Get-Content results/predictor_investigation/azure_day7/history_variants.json -Raw | ConvertFrom-Json
+    foreach ($key in '20190650','20190665','20190680') {
+        if ($development.$key.residual_fourthsearch.passed -ne $true) { throw "Development gate failed for $key" }
+    }
+    python -B scripts/research/check_azure_day4_disjoint.py --day8
+    if ($LASTEXITCODE) { throw 'Trace verification failed' }
+}
+if ($Day7Retest) {
+    $FullFifthHistory = $true
+    $FullFourthHistorySteps = if ($OrderFourthByRisk -or $SearchFourthDestinations) { 4 } else { 3 }
+    $OpenHistorySteps = 2
+    $ReliefTargetHistory = $true
+    python -B scripts/research/check_azure_day4_disjoint.py --day7
+    if ($LASTEXITCODE) { throw 'Trace verification failed' }
+}
 if ($Day7) {
     $FullFifthHistory = $true
     $FullFourthHistorySteps = 4
@@ -27,21 +52,31 @@ if ($Day6) { $ReliefTargetHistory = $true }
 if ($ReliefTargetHistory) { $FullRamHistory = $true }
 if ($FullRamHistory) { $CheckResidualDemand = $true }
 if ($Day5 -and !$FullRamHistory) { throw 'Day 5 is reserved for the frozen RAM history rule' }
-$cohort = if ($Day7) { 'azure_day7' } elseif ($Day6) { 'azure_day6' } elseif ($Day5) { 'azure_day5' } else { 'azure_day4' }
+$cohort = if ($Day8) { 'azure_day8' } elseif ($Day7 -or $Day7Retest) { 'azure_day7' } elseif ($Day6) { 'azure_day6' } elseif ($Day5) { 'azure_day5' } else { 'azure_day4' }
 $evidence = "results/predictor_investigation/$cohort"
 $steps = if ($FullRamHistory) { 4 } else { 9 }
 $ErrorActionPreference="Stop"
 $label = if ($ReliefTargetHistory) { 'residual_targethistory' } elseif ($FullRamHistory) { 'residual_fullram' } elseif ($CheckResidualDemand) { 'residual_cpu' } else { 'unseen_45fourth' }
 if ($OpenHistorySteps -lt 4) {
-    if (!$Day6 -and !$Day7) { throw 'The shorter history experiment requires day 6 or day 7' }
+    if (!$Day6 -and !$Day7 -and !$Day7Retest -and !$Day8) { throw 'The shorter history experiment requires day 6 or later' }
     $label = "residual_open$OpenHistorySteps"
 }
 if ($FullFifthHistory) {
-    if (!$Day6 -and !$Day7) { throw 'Five-VM placement history requires day 6 or day 7' }
+    if (!$Day6 -and !$Day7 -and !$Day7Retest -and !$Day8) { throw 'Five-VM placement history requires day 6 or later' }
     $label = "residual_fullfifth$OpenHistorySteps"
     if ($FullFourthHistorySteps -ne 5) { $label = "residual_fullfourth$FullFourthHistorySteps" }
 }
 $auditLabel = if ($FullRamHistory) { $label } elseif ($CheckResidualDemand) { "residual_cpu" } else { "45fourth" }
+if ($OrderFourthByRisk) {
+    if (!$Day7Retest) { throw 'Risk ordering uses the day-7 retest' }
+    $label = 'residual_fourthrisk'
+    $auditLabel = $label
+}
+if ($SearchFourthDestinations) {
+    if (!$Day7Retest -and !$Day8) { throw 'Alternative destinations require the day-7 retest or day-8 validation' }
+    $label = 'residual_fourthsearch'
+    $auditLabel = $label
+}
 if ($Day6) {
     $development = Get-Content results/predictor_investigation/azure_day5/relief_target_history.json -Raw | ConvertFrom-Json
     foreach ($key in '20190350','20190365','20190380','20190450','20190465','20190480') {
@@ -90,7 +125,7 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         WorkloadManifests = "$folder/manifests"
         Scenario = 'heavy'
     }
-    if ((($Day6 -or $Day7) -and !(Test-Path "$folder/unseen_cap4/invariants.json")) -or ($Day5 -and !$ReliefTargetHistory)) {
+    if ((($Day6 -or $Day7 -or $Day8) -and !(Test-Path "$folder/unseen_cap4/invariants.json")) -or ($Day5 -and !$ReliefTargetHistory)) {
         ./scripts/research/run_forecast_validation.ps1 @common -Label unseen_cap4
         if (!$? -or $LASTEXITCODE) { throw 'Baseline simulation failed' }
         python -B scripts/research/check_capacity_model.py "$folder/unseen_cap4" --output "$evidence/${day}_cap4_checks.json"
@@ -116,6 +151,8 @@ foreach ($day in (Get-Content "$evidence/days.json" -Raw | ConvertFrom-Json)) {
         HourDemandSteps = $steps
         FullRamHistory = $FullRamHistory
         FullFifthHistory = $FullFifthHistory
+        OrderFourthByRisk = $OrderFourthByRisk
+        SearchFourthDestinations = $SearchFourthDestinations
         FullFourthHistorySteps = $FullFourthHistorySteps
         ReliefTargetHistory = $ReliefTargetHistory
         OpenHistorySteps = $OpenHistorySteps
